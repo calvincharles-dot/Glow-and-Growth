@@ -262,3 +262,52 @@ footer{background:#edf2ef;color:#59696d;font-family:'Source Sans 3',sans-serif;f
 .theme-button:hover{border-color:#789b98}
 :root[data-theme="dark"] .theme-button{background:#263639;color:#e5eceb;border-color:#46595b}
 @media(max-width:700px){.topbar-actions{gap:5px}.theme-button{min-height:38px;padding:7px 9px;font-size:12px}}
+
+
+/* WELCOME INTRO — polished animated first impression */
+html.welcome-lock,html.welcome-lock body{overflow:hidden}
+.welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;padding:34px 22px;background:radial-gradient(ellipse at 50% 38%,rgba(78,135,123,.34),transparent 36%),linear-gradient(135deg,#101f27 0%,#17383b 52%,#10262e 100%);color:#f5f8f5;isolation:isolate;animation:welcome-fade-in .7s ease both}
+.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(204,231,218,.11);border-radius:50%;width:min(82vw,850px);aspect-ratio:1;z-index:-1}
+.welcome-screen:before{transform:translate(-34%,-18%);animation:welcome-drift 18s ease-in-out infinite alternate}
+.welcome-screen:after{width:min(110vw,1120px);transform:translate(34%,22%);animation:welcome-drift 23s ease-in-out infinite alternate-reverse}
+.welcome-content{position:relative;z-index:2;width:min(720px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.welcome-brand{display:flex;align-items:center;gap:12px;margin-bottom:5px;animation:welcome-rise .8s .1s both}
+.welcome-logo{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(220,239,225,.42);border-radius:13px;background:rgba(255,255,255,.07);font:700 17px 'DM Mono',monospace;letter-spacing:-2px;color:#e7f2e9;box-shadow:0 8px 30px rgba(0,0,0,.16)}
+.welcome-logo span{color:#9bc9b1}
+.welcome-brand-name{font:600 12px 'DM Mono',monospace;letter-spacing:2.5px;color:#dbe9e1}
+.welcome-brand-name b{color:#a9d2ba;font-weight:500}
+.welcome-art{position:relative;width:190px;height:155px;margin:19px 0 4px;display:grid;place-items:center;animation:welcome-rise .9s .2s both}
+.welcome-art-ring{position:absolute;width:144px;height:144px;border:1px solid rgba(183,220,199,.27);border-radius:50%;box-shadow:0 0 55px rgba(119,184,155,.12),inset 0 0 35px rgba(119,184,155,.08);animation:welcome-ring 12s linear infinite}
+.welcome-art-ring:before,.welcome-art-ring:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#b3d8bd;box-shadow:0 0 18px #a6d7b8}
+.welcome-art-ring:before{top:18px;left:20px}.welcome-art-ring:after{right:7px;bottom:35px;width:5px;height:5px}
+.welcome-book{position:relative;width:86px;height:91px;display:grid;place-items:center;border:1px solid rgba(230,241,230,.55);border-radius:9px 17px 17px 9px;background:linear-gradient(145deg,#dce9d9,#8eb6a0);color:#1c4944;box-shadow:0 18px 45px rgba(0,0,0,.25),inset 5px 0 0 rgba(255,255,255,.24);transform:rotate(-7deg);animation:welcome-float 4s ease-in-out infinite}
+.welcome-book span:first-child{position:absolute;top:8px;right:12px;font-size:12px;color:#507e6a}
+.welcome-book span:last-child{font-size:43px;filter:saturate(.65)}
+.welcome-spark{position:absolute;color:#c8e5d0;text-shadow:0 0 16px rgba(184,226,194,.7)}
+.welcome-spark-one{top:16px;right:24px;font-size:24px;animation:welcome-twinkle 2.5s infinite}
+.welcome-spark-two{left:20px;bottom:30px;font-size:13px;animation:welcome-twinkle 2s .5s infinite}
+.welcome-spark-three{right:8px;bottom:23px;font-size:17px;animation:welcome-twinkle 3s 1s infinite}
+.welcome-kicker{margin:8px 0 15px;color:#a9cbbb;font:600 10px 'DM Mono',monospace;letter-spacing:3px;animation:welcome-rise .8s .32s both}
+.welcome-content h1{margin:0;color:#f5f7f2;font:500 clamp(30px,6vw,53px)/1.18 'Libre Baskerville',Georgia,serif;letter-spacing:-1.5px;animation:welcome-rise .8s .4s both}
+.welcome-content h1 span{color:#b5d8bf;font-style:italic}
+.welcome-description{max-width:490px;margin:18px auto 27px;color:#c4d4cf;font-size:16px;line-height:1.8;animation:welcome-rise .8s .5s both}
+.welcome-enter{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-width:205px;padding:15px 22px;border:1px solid #c2dfc9;border-radius:7px;background:linear-gradient(135deg,#d9eadb,#a9cdb6);color:#183a39;font-weight:800;font-size:15px;letter-spacing:.2px;box-shadow:0 12px 32px rgba(0,0,0,.2);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;animation:welcome-rise .8s .58s both}
+.welcome-enter span{font-size:20px;transition:transform .25s ease}
+.welcome-enter:hover{transform:translateY(-3px);box-shadow:0 17px 38px rgba(0,0,0,.28);background:#edf5e9}
+.welcome-enter:hover span{transform:translateX(5px)}
+.welcome-footer{position:absolute;top:calc(100% + 55px);left:0;right:0;display:flex;justify-content:space-between;gap:12px;color:rgba(204,224,215,.48);font:9px 'DM Mono',monospace;letter-spacing:1.1px}
+.welcome-orbit{position:absolute;z-index:-1;border:1px solid rgba(184,219,198,.09);border-radius:50%;pointer-events:none}
+.welcome-orbit-one{width:540px;height:540px;right:-300px;top:-280px;animation:welcome-drift 22s ease-in-out infinite alternate}
+.welcome-orbit-two{width:430px;height:430px;left:-280px;bottom:-250px;animation:welcome-drift 17s ease-in-out infinite alternate-reverse}
+.welcome-glow{position:absolute;z-index:-1;width:260px;height:260px;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(116,177,143,.09);filter:blur(65px)}
+.welcome-screen-leaving{animation:welcome-exit .62s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+@keyframes welcome-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes welcome-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes welcome-float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(-4deg)}}
+@keyframes welcome-ring{to{transform:rotate(360deg)}}
+@keyframes welcome-twinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes welcome-drift{from{translate:-10px -8px}to{translate:18px 15px}}
+@keyframes welcome-exit{to{opacity:0;transform:scale(1.035);visibility:hidden}}
+@media(max-width:600px){.welcome-screen{padding:25px 20px}.welcome-art{height:135px;margin-top:12px}.welcome-art-ring{width:125px;height:125px}.welcome-book{width:76px;height:82px}.welcome-content h1{font-size:clamp(29px,8vw,40px)}.welcome-description{font-size:14px;max-width:330px;margin:14px auto 23px}.welcome-footer{top:calc(100% + 38px);font-size:8px;letter-spacing:.6px}}
+@media(max-height:700px){.welcome-art{height:112px;margin:5px 0}.welcome-art-ring{width:105px;height:105px}.welcome-book{width:65px;height:70px}.welcome-book span:last-child{font-size:34px}.welcome-kicker{margin:5px 0 10px}.welcome-description{margin:12px auto 17px}.welcome-footer{top:calc(100% + 23px)}}
+@media(prefers-reduced-motion:reduce){.welcome-screen,.welcome-screen *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
