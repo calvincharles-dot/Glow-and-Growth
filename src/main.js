@@ -1249,6 +1249,7 @@ const BIBLE_SOURCES = {
 
 let bibleDataCache = {};
 let bibleDownloadMessage = '';
+let bibleDownloadInProgress = false;
 
 function openBibleDB() {
   return new Promise((resolve, reject) => {
@@ -1291,39 +1292,71 @@ async function saveBibleToDevice(version, data) {
 
 function getBibleBooksData(data) {
   const root = data?.books ?? data;
-  if (!Array.isArray(root) || root.length < 66) {
-    throw new Error('Muundo wa Biblia haujakamilika au haujatambulika.');
+  if (!Array.isArray(root) || root.length !== 66) {
+    throw new Error('Muundo wa Biblia haujakamilika: vitabu 66 vinahitajika.');
   }
+
+  for (let bookIndex = 0; bookIndex < 66; bookIndex++) {
+    const chapters = root[bookIndex];
+    if (!Array.isArray(chapters) || chapters.length !== books[bookIndex][3]) {
+      throw new Error('Muundo wa kitabu ' + (bookIndex + 1) + ' haujakamilika.');
+    }
+    if (chapters.some(chapter => !Array.isArray(chapter))) {
+      throw new Error('Baadhi ya sura za Biblia hazijasomeka.');
+    }
+  }
+
+  if (!root[0][0].length) {
+    throw new Error('Maandishi ya Mwanzo sura ya kwanza hayapo.');
+  }
+
   return root;
 }
 
 async function downloadBible(version) {
   const source = BIBLE_SOURCES[version];
   const status = document.getElementById('bible-download-status');
-  if (!source || !status) return;
+  if (!source || !status || bibleDownloadInProgress) return;
+
+  bibleDownloadInProgress = true;
+  const buttons = [
+    document.getElementById('bible-download-sw'),
+    document.getElementById('bible-download-en'),
+    document.getElementById('bible-download-selected')
+  ].filter(Boolean);
+  buttons.forEach(button => { button.disabled = true; });
 
   status.textContent = language === 'sw'
-    ? 'Inapakua Biblia. Tafadhali subiri...'
-    : 'Downloading Bible. Please wait...';
+    ? 'Inapakua Biblia nzima. Tafadhali usifunge ukurasa...'
+    : 'Downloading the complete Bible. Please keep this page open...';
 
   try {
-    const response = await fetch(source.url);
+    const response = await fetch(source.url, { cache: 'no-cache' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
+
     const data = await response.json();
-    const bookData = getBibleBooksData(data);
-    if (!Array.isArray(bookData[0]) || !Array.isArray(bookData[0][0])) {
-      throw new Error('Muundo wa maandiko haujathibitishwa.');
+    getBibleBooksData(data);
+
+    if (navigator.storage?.persist) {
+      try { await navigator.storage.persist(); } catch (storageError) {
+        console.warn('Persistent storage request was not granted:', storageError);
+      }
     }
+
     await saveBibleToDevice(version, data);
     bibleDownloadMessage = language === 'sw'
-      ? source.label + ' limehifadhiwa kwenye kifaa hiki kwa matumizi bila intaneti.'
-      : source.label + ' is saved on this device for offline reading.';
+      ? source.label + ' limehifadhiwa kwenye kifaa hiki. Sasa unaweza kusoma bila intaneti.'
+      : source.label + ' has been saved on this device. You can now read it offline.';
+    bibleDownloadInProgress = false;
     render();
   } catch (error) {
     console.error('Bible download failed:', error);
-    status.textContent = language === 'sw'
-      ? 'Upakuaji haukufanikiwa. Hakikisha intaneti ipo kisha jaribu tena.'
-      : 'Download failed. Check your internet connection and try again.';
+    bibleDownloadInProgress = false;
+    const message = language === 'sw'
+      ? 'Upakuaji haukufanikiwa. Angalia intaneti kisha jaribu tena. Maelezo: '
+      : 'Download failed. Check your internet connection and try again. Details: ';
+    status.textContent = message + (error?.message || 'Unknown error');
+    buttons.forEach(button => { button.disabled = false; });
   }
 }
 
