@@ -2822,7 +2822,7 @@ function renderCommunity(t) {
       <button class="back-button" data-section="home">← ${t.back}</button>
       <span class="eyebrow">GOOD TIME WITH · COMMUNITY</span>
       <h1>${isSw ? 'Jamii ya Good Time With' : 'Good Time With Community'}</h1>
-      <p class="section-description">${isSw ? 'Uliza swali, shiriki uzoefu na jifunze kutoka kwa wengine. Unaweza kushiriki bila kufungua akaunti.' : 'Ask a question, share experience and learn from others. You can participate without creating an account.'}</p>
+      <p class="section-description">${isSw ? 'Uliza swali bila akaunti. Maswali yanaonekana kwa kila mtu; kujibu kunahitaji akaunti ya Good Time With.' : 'Ask without an account. Questions are public; replying requires a Good Time With account.'}</p>
       <div class="community-compose panel">
         <h2>${isSw ? 'Shiriki swali lako' : 'Share your question'}</h2>
         <form id="community-question-form">
@@ -2864,11 +2864,11 @@ async function loadCommunity() {
         <div class="community-meta"><strong>${escapeHtml(q.nickname || (isSw ? 'Mgeni' : 'Guest'))}</strong><span>${new Date(q.created_at).toLocaleDateString(isSw ? 'sw-TZ' : 'en-US')}</span></div>
         <h3>${escapeHtml(q.question)}</h3>
         <div class="community-replies">${questionReplies.map(r => `<div class="community-reply"><strong>${escapeHtml(r.nickname || (isSw ? 'Mshiriki' : 'Member'))}</strong><p>${escapeHtml(r.reply)}</p></div>`).join('')}</div>
-        <form class="community-reply-form" data-question-id="${q.id}">
-          <input name="nickname" maxlength="60" placeholder="${isSw ? 'Jina (hiari)' : 'Name (optional)'}">
+        ${currentUser ? `<form class="community-reply-form" data-question-id="${q.id}">
+          <input name="nickname" maxlength="60" placeholder="${isSw ? 'Jina la kuonyesha (hiari)' : 'Display name (optional)'}" value="${escapeHtml(currentUser.user_metadata?.full_name || '')}">
           <textarea name="reply" rows="2" maxlength="2000" required placeholder="${isSw ? 'Andika jibu lako...' : 'Write your reply...'}"></textarea>
-          <button type="submit">${isSw ? 'Jibu' : 'Reply'}</button>
-        </form></article>`;
+          <button type="submit">${isSw ? 'Tuma jibu' : 'Post reply'}</button>
+        </form>` : `<div class="community-login-prompt"><p>${isSw ? 'Unahitaji akaunti ya Good Time With ili kujibu swali.' : 'You need a Good Time With account to reply.'}</p><button type="button" data-section="space">${isSw ? 'Ingia au jisajili' : 'Log in or sign up'}</button></div>`}`</article>`;
     }).join('');
   } catch (error) {
     console.error('Community loading error:', error);
@@ -2879,17 +2879,30 @@ async function submitCommunityQuestion(form) {
   const data = new FormData(form);
   const message = document.getElementById('community-message');
   if (message) message.textContent = language === 'sw' ? 'Inatuma swali...' : 'Submitting question...';
-  const { error } = await supabase.from('community_questions').insert({ nickname: String(data.get('nickname') || '').trim() || (language === 'sw' ? 'Mgeni' : 'Guest'), question: String(data.get('question') || '').trim(), status: 'pending' });
+  const { error } = await supabase.from('community_questions').insert({ nickname: String(data.get('nickname') || '').trim() || (language === 'sw' ? 'Mgeni' : 'Guest'), question: String(data.get('question') || '').trim(), status: 'approved' });
   if (error) { if (message) message.textContent = (language === 'sw' ? 'Imeshindikana: ' : 'Could not submit: ') + error.message; return; }
   form.reset();
-  if (message) message.textContent = language === 'sw' ? 'Swali limetumwa. Litaonekana baada ya kuidhinishwa.' : 'Question submitted. It will appear after approval.';
+  if (message) message.textContent = language === 'sw' ? 'Swali lako limechapishwa na linaonekana kwa kila mtu.' : 'Your question is now visible to everyone.';
+  await loadCommunity();
 }
 async function submitCommunityReply(form) {
+  if (!currentUser) {
+    alert(language === 'sw' ? 'Ingia au jisajili kwanza ili kujibu.' : 'Please log in or create an account to reply.');
+    active = 'space';
+    render();
+    return;
+  }
   const data = new FormData(form);
-  const { error } = await supabase.from('community_replies').insert({ question_id: form.dataset.questionId, nickname: String(data.get('nickname') || '').trim() || (language === 'sw' ? 'Mgeni' : 'Guest'), reply: String(data.get('reply') || '').trim(), status: 'pending' });
+  const { error } = await supabase.from('community_replies').insert({
+    question_id: form.dataset.questionId,
+    user_id: currentUser.id,
+    nickname: String(data.get('nickname') || '').trim() || currentUser.user_metadata?.full_name || currentUser.email?.split('@')[0] || (language === 'sw' ? 'Mwanachama' : 'Member'),
+    reply: String(data.get('reply') || '').trim(),
+    status: 'approved'
+  });
   if (error) { alert((language === 'sw' ? 'Jibu halikutumwa: ' : 'Reply not submitted: ') + error.message); return; }
   form.reset();
-  alert(language === 'sw' ? 'Jibu limetumwa na litaonekana baada ya kuidhinishwa.' : 'Reply submitted and will appear after approval.');
+  await loadCommunity();
 }
 
 async function initializeApp() {
