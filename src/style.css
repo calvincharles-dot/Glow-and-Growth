@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 :root{font-family:'DM Sans',sans-serif;color:#172b25;background:#f6f8f7;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#172b25;--muted:#718078;--green:#176b52;--green-dark:#104b3a;--mint:#e9f4ef;--line:#e4ebe7;--surface:#fff;--shadow:0 16px 44px rgba(19,54,41,.08)}
 *{box-sizing:border-box}
@@ -173,7 +173,6 @@ footer{background:#ebeae3;border-top-color:#d6dbd4;color:#6c7772;font-family:'DM
 
 
 /* ACCESSIBLE READING THEME — calm colors and comfortable typography */
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 :root{
   color-scheme:light;
   --ink:#26343a;
@@ -183,7 +182,7 @@ footer{background:#ebeae3;border-top-color:#d6dbd4;color:#6c7772;font-family:'DM
   --mint:#e8f0ef;
   --line:#dce4e2;
   --surface:#fbfcfa;
-  --shadow:0 8px 26px rgba(39, sixty, 64, .06);
+  --shadow:0 8px 26px rgba(39,60,64,.06);
 }
 html,body{background:#f4f7f5;color:var(--ink);font-family:'Atkinson Hyperlegible','Source Sans 3',sans-serif;font-size:17px;line-height:1.72}
 body{background:#f4f7f5}
