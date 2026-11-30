@@ -2694,6 +2694,13 @@ if (active === 'space') {
     app.querySelectorAll('[data-community-reply-open]').forEach(button => {
       button.addEventListener('click', () => {
         const questionId = button.dataset.communityReplyOpen;
+        if (!currentUser) {
+          pendingReplyQuestionId = questionId;
+          active = 'space';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         openReplyQuestionId = questionId;
         render();
         const replyBox = app.querySelector(`.community-reply-form[data-question-id="${questionId}"] textarea[name="reply"]`);
@@ -2843,7 +2850,7 @@ function renderCommunity(t) {
       <button class="back-button" data-section="home">← ${t.back}</button>
       <span class="eyebrow">GOOD TIME WITH · COMMUNITY</span>
       <h1>${isSw ? 'Jamii ya Good Time With' : 'Good Time With Community'}</h1>
-      <p class="section-description">${isSw ? 'Uliza swali au jibu mjadala wowote bila kufungua akaunti. Shiriki mawazo yako na ujifunze kutoka kwa wengine.' : 'Ask a question or reply to any discussion without creating an account. Share ideas and learn from others.'}</p>
+      <p class="section-description">${isSw ? 'Uliza swali bila akaunti. Ili kujibu mjadala, ingia au fungua akaunti ya Good Time With.' : 'Ask a question without an account. To reply to a discussion, log in or create a Good Time With account.'}</p>
       <div class="community-compose panel">
         <h2>${isSw ? 'Shiriki swali lako' : 'Share your question'}</h2>
         <form id="community-question-form">
@@ -2886,7 +2893,7 @@ async function loadCommunity() {
         <h3>${escapeHtml(q.question)}</h3>
         <div class="community-replies">${questionReplies.map(r => `<div class="community-reply"><strong>${escapeHtml(r.nickname || (isSw ? 'Mshiriki' : 'Member'))}</strong><p>${escapeHtml(r.reply)}</p></div>`).join('')}</div>
         <button type="button" class="community-reply-open" data-community-reply-open="${q.id}">${isSw ? '↩ Jibu' : '↩ Reply'}</button>
-        ${openReplyQuestionId === q.id ? `<form class="community-reply-form" data-question-id="${q.id}">
+        ${currentUser && openReplyQuestionId === q.id ? `<form class="community-reply-form" data-question-id="${q.id}">
           <input name="nickname" maxlength="60" placeholder="${isSw ? 'Jina lako (hiari)' : 'Your name (optional)'}" value="${escapeHtml(currentUser?.user_metadata?.full_name || '')}">
           <textarea name="reply" rows="2" maxlength="2000" required placeholder="${isSw ? 'Andika jibu lako...' : 'Write your reply...'}"></textarea>
           <button type="submit">${isSw ? 'Tuma jibu' : 'Post reply'}</button>
@@ -2908,6 +2915,12 @@ async function submitCommunityQuestion(form) {
   await loadCommunity();
 }
 async function submitCommunityReply(form) {
+  if (!currentUser) {
+    pendingReplyQuestionId = form.dataset.questionId;
+    active = 'space';
+    render();
+    return;
+  }
   const data = new FormData(form);
   const typedName = String(data.get('nickname') || '').trim();
   const { error } = await supabase.from('community_replies').insert({
