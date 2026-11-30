@@ -2432,6 +2432,7 @@ if (active === 'space') {
   }
 
 render();
+}
 
 function renderAdvice(t) {
   const isSw = language === 'sw';
