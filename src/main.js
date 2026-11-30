@@ -1594,7 +1594,7 @@ async function searchArchiveBooks() {
   archiveResults = [];
   render();
   try {
-    const safeTerms = term.split(/\\s+/).map(word => word.replace(/[^\\p{L}\\p{N}-]/gu, '')).filter(Boolean);
+    const safeTerms = term.split(/\s+/).map(word => word.replace(/[^\p{L}\p{N}-]/gu, '')).filter(Boolean);
     if (!safeTerms.length) throw new Error('Search phrase is not valid.');
     const titleQuery = safeTerms.map(word => 'title:' + JSON.stringify(word)).join(' AND ');
     const query = 'mediatype:text AND (' + titleQuery + ') AND (licenseurl:*creativecommons.org* OR rights:*Public*Domain* OR rights:*CC0*)';
