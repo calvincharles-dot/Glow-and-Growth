@@ -47,14 +47,6 @@ let savedBooks = [];
 let savedBooksLoaded = false;
 let savedBooksLoading = false;
 let savedBooksMessage = '';
-let archiveSearch = '';
-let archiveResults = [];
-let archiveSearchLoading = false;
-let archiveSearchMessage = '';
-let archiveOpenBook = null;
-let savedArchiveBooks = [];
-let savedArchiveBooksLoaded = false;
-let savedArchiveBooksLoading = false;
 
 let learningCategory = 'all';
 let learningOpenArticle = null;
@@ -1582,119 +1574,6 @@ async function removeSavedBook(bookId) {
   render();
 }
 
-async function searchArchiveBooks() {
-  const term = archiveSearch.trim();
-  if (!term) {
-    archiveSearchMessage = language === 'sw' ? 'Andika jina la kitabu au mada unayotafuta.' : 'Enter a book title or topic to search.';
-    render();
-    return;
-  }
-  archiveSearchLoading = true;
-  archiveSearchMessage = language === 'sw' ? 'Inatafuta vitabu vyenye ruhusa inayotambulika...' : 'Searching for books with identified reuse licences...';
-  archiveResults = [];
-  render();
-  try {
-    const safeTerms = term.split(/\s+/).map(word => word.replace(/[^\p{L}\p{N}-]/gu, '')).filter(Boolean);
-    if (!safeTerms.length) throw new Error('Search phrase is not valid.');
-    const titleQuery = safeTerms.map(word => '(title:' + JSON.stringify(word) + ' OR creator:' + JSON.stringify(word) + ' OR subject:' + JSON.stringify(word) + ')').join(' AND ');
-    const query = 'mediatype:texts AND (' + titleQuery + ')';
-    const params = new URLSearchParams();
-    params.set('q', query);
-    ['identifier','title','creator','subject','year','language','licenseurl','rights','access-restricted-item'].forEach(field => params.append('fl[]', field));
-    params.set('rows', '30');
-    params.set('page', '1');
-    params.set('output', 'json');
-    const response = await fetch('https://archive.org/advancedsearch.php?' + params.toString(), { headers: { 'Accept': 'application/json' } });
-    if (!response.ok) throw new Error('Archive.org returned HTTP ' + response.status);
-    const payload = await response.json();
-    const docs = payload?.response?.docs || [];
-    const allowed = docs.filter(item => {
-      const license = String(item.licenseurl || '').toLowerCase();
-      const rights = String(item.rights || '').toLowerCase();
-      const publicDomain = rights.includes('public domain') || rights.includes('cc0');
-      const approvedCreativeCommons =
-        license.includes('creativecommons.org/publicdomain/zero') ||
-        license.includes('creativecommons.org/licenses/by/') ||
-        license.includes('creativecommons.org/licenses/by-sa/');
-      const restricted = String(item['access-restricted-item'] || '').toLowerCase() === 'true';
-      const excluded = license.includes('by-nc') || license.includes('by-nd');
-      return item.identifier && !restricted && !excluded && (publicDomain || approvedCreativeCommons);
-    });
-    archiveResults = allowed.map(item => ({
-      identifier: String(item.identifier),
-      title: String(item.title || item.identifier),
-      creator: Array.isArray(item.creator) ? item.creator.join(', ') : String(item.creator || 'Internet Archive contributor'),
-      year: String(item.year || ''),
-      language: Array.isArray(item.language) ? item.language.join(', ') : String(item.language || ''),
-      license_url: String(item.licenseurl || ''),
-      item_url: 'https://archive.org/details/' + encodeURIComponent(item.identifier),
-      embed_url: 'https://archive.org/embed/' + encodeURIComponent(item.identifier)
-    }));
-    archiveSearchMessage = archiveResults.length
-      ? (language === 'sw' ? 'Vitabu ' + archiveResults.length + ' vimepatikana vyenye ruhusa inayotambulika.' : archiveResults.length + ' books found with an identified reusable licence.')
-      : (language === 'sw' ? 'Hakuna kitabu chenye ruhusa inayotambulika kilichopatikana. Jaribu neno jingine.' : 'No books with an identified reusable licence were found. Try another search.');
-  } catch (error) {
-    console.error('Internet Archive search failed:', error);
-    archiveSearchMessage = language === 'sw'
-      ? 'Utafutaji haukufanikiwa. Hakikisha intaneti ipo kisha jaribu tena. ' + (error?.message || '')
-      : 'Search failed. Check your internet connection and try again. ' + (error?.message || '');
-  } finally {
-    archiveSearchLoading = false;
-    render();
-  }
-}
-
-async function loadSavedArchiveBooks(force = false) {
-  if (!currentUser || (savedArchiveBooksLoaded && !force) || savedArchiveBooksLoading) return;
-  savedArchiveBooksLoading = true;
-  try {
-    const { data, error } = await supabase.from('saved_archive_books')
-      .select('identifier,title,creator,language,license_url,item_url,embed_url,created_at')
-      .eq('user_id', currentUser.id).order('created_at', { ascending: false });
-    if (error) throw error;
-    savedArchiveBooks = data || [];
-    savedArchiveBooksLoaded = true;
-  } catch (error) {
-    console.error('Saved Archive books could not be loaded:', error);
-  } finally {
-    savedArchiveBooksLoading = false;
-    if (active === 'space') render();
-  }
-}
-
-async function saveArchiveBook(book) {
-  if (!currentUser) {
-    alert(language === 'sw' ? 'Ingia kwanza ili kuhifadhi kitabu kwenye wasifu wako.' : 'Please sign in to save this book to your profile.');
-    active = 'space';
-    render();
-    return;
-  }
-  const { error } = await supabase.from('saved_archive_books').upsert({
-    user_id: currentUser.id, identifier: book.identifier, title: book.title,
-    creator: book.creator, language: book.language, license_url: book.license_url,
-    item_url: book.item_url, embed_url: book.embed_url
-  }, { onConflict: 'user_id,identifier', ignoreDuplicates: true });
-  if (error) {
-    alert((language === 'sw' ? 'Imeshindikana kuhifadhi kitabu: ' : 'Could not save book: ') + error.message);
-    return;
-  }
-  savedArchiveBooksLoaded = false;
-  await loadSavedArchiveBooks(true);
-  alert(language === 'sw' ? 'Kitabu kimehifadhiwa kwenye Vitabu Vyangu.' : 'Book saved to My Books.');
-}
-
-async function removeSavedArchiveBook(identifier) {
-  if (!currentUser) return;
-  const { error } = await supabase.from('saved_archive_books').delete()
-    .eq('user_id', currentUser.id).eq('identifier', identifier);
-  if (error) {
-    alert((language === 'sw' ? 'Imeshindikana kuondoa kitabu: ' : 'Could not remove book: ') + error.message);
-    return;
-  }
-  savedArchiveBooks = savedArchiveBooks.filter(book => book.identifier !== identifier);
-  render();
-}
-
 function renderLibrary(t) {
   const categories = [
     ['all', language === 'sw' ? 'Vitabu vyote' : 'All books'],
@@ -1709,22 +1588,6 @@ function renderLibrary(t) {
     : null;
 
   const isSw = language === 'sw';
-
-  if (archiveOpenBook) {
-    return `
-      <section class="section-page">
-        <button class="back-button" id="archive-library-back">← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}</button>
-        <div class="building-panel" style="margin:18px 0;">
-          <h1>${escapeHtml(archiveOpenBook.title)}</h1>
-          <p>${escapeHtml(archiveOpenBook.creator || 'Internet Archive')}</p>
-          <p style="font-size:13px;">${isSw ? 'Chanzo: Internet Archive. Ruhusa:' : 'Source: Internet Archive. Licence:'} ${escapeHtml(archiveOpenBook.license_url || 'Public domain')}</p>
-          ${currentUser ? `<button type="button" data-save-archive-book="${escapeHtml(archiveOpenBook.identifier)}">${isSw ? '🔖 Hifadhi kwenye Vitabu Vyangu' : '🔖 Save to My Books'}</button>` : `<p>${isSw ? 'Ingia ili kuhifadhi kitabu hiki kwenye wasifu wako.' : 'Sign in to save this book to your profile.'}</p>`}
-        </div>
-        <iframe src="${escapeHtml(archiveOpenBook.embed_url)}" title="${escapeHtml(archiveOpenBook.title)}" allow="fullscreen" loading="lazy" style="width:100%;height:78vh;border:1px solid var(--line);border-radius:12px;background:white;"></iframe>
-        <p><a href="${escapeHtml(archiveOpenBook.item_url)}" target="_blank" rel="noopener noreferrer">${isSw ? 'Tazama ukurasa wa kitabu kwenye Archive.org' : 'View this book on Archive.org'}</a></p>
-      </section>
-    `;
-  }
 
   if (book) {
     const pdfUrl = book.pdf_path || '';
@@ -1869,25 +1732,13 @@ function renderLibrary(t) {
       >
 
       <div class="building-panel" style="margin:24px 0;">
-        <h2>${isSw ? 'Tafuta vitabu kutoka Archive.org' : 'Discover books from Archive.org'}</h2>
-        <p>${isSw ? 'Tafuta vitabu vya kidijitali vyenye ruhusa inayotambulika ya kusomwa na kushirikishwa. Vitabu vyenye masharti yasiyo wazi havitaonyeshwa.' : 'Search digital books with identifiable reuse permissions. Items with unclear licences are excluded.'}</p>
-        <form id="archive-search-form" style="display:flex;flex-wrap:wrap;gap:10px;max-width:none;">
-          <input id="archive-search-input" type="search" value="${escapeHtml(archiveSearch)}" placeholder="${isSw ? 'Tafuta kitabu, mwandishi au mada...' : 'Search title, author or topic...'}" style="flex:1;min-width:220px;">
-          <button type="submit" ${archiveSearchLoading ? 'disabled' : ''}>${archiveSearchLoading ? (isSw ? 'Inatafuta...' : 'Searching...') : (isSw ? 'Tafuta vitabu' : 'Search books')}</button>
-        </form>
-        <p style="font-size:13px;color:var(--muted);">${escapeHtml(archiveSearchMessage)}</p>
-        ${archiveResults.length ? `
-          <div class="library-books" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
-            ${archiveResults.map((item, index) => `
-              <button type="button" class="service-card" data-open-archive-book="${index}" style="text-align:left;padding:16px;min-height:160px;">
-                <div style="font-size:32px;">🌐📘</div>
-                <strong>${escapeHtml(item.title)}</strong>
-                <span style="display:block;font-size:13px;color:var(--muted);">${escapeHtml(item.creator)} ${escapeHtml(item.year)}</span>
-                <span style="display:block;font-size:12px;margin-top:8px;">${isSw ? 'Soma ndani ya app' : 'Read inside the app'}</span>
-              </button>
-            `).join('')}
-          </div>
-        ` : ''}
+        <h2>📚 ${isSw ? 'Vyanzo vya Vitabu vya Bure' : 'Free Book Sources'}</h2>
+        <p>${isSw ? 'Tafuta vitabu kwenye maktaba zenye vitabu vya public domain au leseni wazi. Kila kitabu kina masharti yake; hakikisha ruhusa yake kabla ya kunakili au kusambaza.' : 'Discover books in libraries offering public-domain or openly licensed works. Each title has its own terms; verify permissions before copying or redistributing.'}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+          <a class="service-card" href="https://www.gutenberg.org/ebooks/search/?query=${encodeURIComponent(librarySearch.trim())}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;text-decoration:none;"><strong>Project Gutenberg</strong><p style="font-size:13px;color:var(--muted);">${isSw ? 'Vitabu vingi vya public domain, hasa kwa Kiingereza.' : 'A large collection of public-domain books, especially in English.'}</p><span>${isSw ? 'Tafuta vitabu →' : 'Search books →'}</span></a>
+          <a class="service-card" href="https://en.wikisource.org/wiki/Special:Search?search=${encodeURIComponent(librarySearch.trim())}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;text-decoration:none;"><strong>Wikisource</strong><p style="font-size:13px;color:var(--muted);">${isSw ? 'Maandishi ya kihistoria na kazi zilizo huru; lugha hutegemea kitabu.' : 'Historical texts and freely available works in multiple languages.'}</p><span>${isSw ? 'Tafuta maandiko →' : 'Search texts →'}</span></a>
+          <a class="service-card" href="https://openstax.org/subjects" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;text-decoration:none;"><strong>OpenStax</strong><p style="font-size:13px;color:var(--muted);">${isSw ? 'Vitabu vya masomo vya wazi kwa elimu.' : 'Openly licensed textbooks for education.'}</p><span>${isSw ? 'Angalia vitabu →' : 'Browse textbooks →'}</span></a>
+        </div>
       </div>
 
       <div class="library-categories" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;">
@@ -2426,7 +2277,6 @@ function render() {
     content = renderCommunity(t);
   } else if (active === 'space' && currentUser) {
   if (!savedBooksLoaded && !savedBooksLoading) loadSavedBooks();
-  if (!savedArchiveBooksLoaded && !savedArchiveBooksLoading) loadSavedArchiveBooks();
   content = `
     <section class="section-page">
       <div class="section-symbol">👤</div>
@@ -2457,20 +2307,6 @@ function render() {
             </div>
           `).join('') : (!savedBooksLoading ? `<p>${language === 'sw' ? 'Bado hujahifadhi kitabu. Fungua kitabu Maktabani kisha bonyeza “Hifadhi kwenye My Profile”.' : 'You have not saved any books yet. Open a book in the Library and choose “Save to My Profile”.'}</p>` : '')}
         </div>
-      </div>
-
-      <div class="building-panel">
-        <h2>🌐 ${language === 'sw' ? 'Vitabu Vyangu kutoka Archive.org' : 'My Archive.org Books'}</h2>
-        <p>${language === 'sw' ? 'Vitabu ulivyohifadhi kutoka Archive.org ili uendelee kuvisoma.' : 'Archive.org books you saved to read later.'}</p>
-        ${savedArchiveBooksLoading ? '<p>Inapakia...</p>' : ''}
-        ${savedArchiveBooks.length ? savedArchiveBooks.map(book => `
-          <div style="padding:13px 0;border-bottom:1px solid var(--line);">
-            <strong>${escapeHtml(book.title)}</strong>
-            <p style="font-size:13px;color:var(--muted);margin:3px 0;">${escapeHtml(book.creator || '')}</p>
-            <button type="button" data-open-saved-archive="${escapeHtml(book.identifier)}">${language === 'sw' ? 'Soma kitabu' : 'Read book'}</button>
-            <button type="button" data-remove-saved-archive="${escapeHtml(book.identifier)}" style="margin-left:8px;">${language === 'sw' ? 'Ondoa' : 'Remove'}</button>
-          </div>
-        `).join('') : (!savedArchiveBooksLoading ? `<p>${language === 'sw' ? 'Bado hujahifadhi kitabu kutoka Archive.org.' : 'You have not saved an Archive.org book yet.'}</p>` : '')}
       </div>
 
       <button id="user-logout-button">${language === 'sw' ? 'Toka kwenye akaunti' : 'Sign Out'}</button>
@@ -2932,47 +2768,6 @@ if (active === 'space') {
       return;
     }
 
-    const archiveOpenButton = event.target.closest('[data-open-archive-book]');
-    if (archiveOpenButton) {
-      event.preventDefault();
-      archiveOpenBook = archiveResults[Number(archiveOpenButton.dataset.openArchiveBook)] || null;
-      if (archiveOpenBook) render();
-      return;
-    }
-
-    const saveArchiveButton = event.target.closest('[data-save-archive-book]');
-    if (saveArchiveButton) {
-      event.preventDefault();
-      if (archiveOpenBook && archiveOpenBook.identifier === saveArchiveButton.dataset.saveArchiveBook) saveArchiveBook(archiveOpenBook);
-      return;
-    }
-
-    const openSavedArchiveButton = event.target.closest('[data-open-saved-archive]');
-    if (openSavedArchiveButton) {
-      event.preventDefault();
-      const saved = savedArchiveBooks.find(item => item.identifier === openSavedArchiveButton.dataset.openSavedArchive);
-      if (saved) {
-        archiveOpenBook = { ...saved };
-        active = 'library';
-        render();
-      }
-      return;
-    }
-
-    const removeSavedArchiveButton = event.target.closest('[data-remove-saved-archive]');
-    if (removeSavedArchiveButton) {
-      event.preventDefault();
-      removeSavedArchiveBook(removeSavedArchiveButton.dataset.removeSavedArchive);
-      return;
-    }
-
-    if (event.target.closest('#archive-library-back')) {
-      event.preventDefault();
-      archiveOpenBook = null;
-      render();
-      return;
-    }
-
     const saveButton = event.target.closest('[data-save-book]');
     if (saveButton) {
       event.preventDefault();
@@ -3065,13 +2860,6 @@ if (active === 'space') {
   // Community forms are rendered asynchronously; handle their submit events
   // at the app container so newly loaded reply forms always work.
   app.onsubmit = async event => {
-    const archiveForm = event.target.closest('#archive-search-form');
-    if (archiveForm) {
-      event.preventDefault();
-      archiveSearch = archiveForm.querySelector('#archive-search-input')?.value || '';
-      await searchArchiveBooks();
-      return;
-    }
     const questionForm = event.target.closest('#community-question-form');
     const replyForm = event.target.closest('.community-reply-form');
     if (!questionForm && !replyForm) return;
