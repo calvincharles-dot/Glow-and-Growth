@@ -1372,10 +1372,9 @@ function getBibleChapterText() {
 function renderBibleText() {
   const verses = getBibleChapterText();
   if (!verses) {
-    return `<div class="bible-download-panel">
-      <h2>${language === 'sw' ? 'Biblia haijahifadhiwa kwenye kifaa hiki' : 'Bible not saved on this device yet'}</h2>
-      <p>${language === 'sw' ? 'Pakua toleo unalotaka ukiwa na intaneti. Baada ya kuhifadhiwa, utaweza kusoma bila intaneti.' : 'Download the version you want while online. Once saved, you can read it without internet.'}</p>
-      <button id="bible-download-selected">${language === 'sw' ? 'Pakua toleo hili' : 'Download this version'}</button>
+    return `<div class="bible-download-panel" role="status">
+      <h2>${language === 'sw' ? 'Tunafungua maandiko...' : 'Opening the Bible...'}</h2>
+      <p>${language === 'sw' ? 'Tafadhali subiri maandiko yapakiwe. Yakishahifadhiwa, yatafunguka moja kwa moja hata bila intaneti.' : 'Please wait while the Bible text loads. Once saved, it will open automatically, including offline.'}</p>
     </div>`;
   }
   if (!verses.length) {
@@ -1430,8 +1429,11 @@ function bindBibleControls() {
   document.getElementById('bible-next').addEventListener('click',()=>moveBible(1));
   document.getElementById('bible-download-sw').addEventListener('click',()=>downloadBible('swhonen'));
   document.getElementById('bible-download-en').addEventListener('click',()=>downloadBible('kjv'));
-  const selectedDownload = document.getElementById('bible-download-selected');
-  if (selectedDownload) selectedDownload.addEventListener('click',()=>downloadBible(bibleLanguage));
+  // Fungua maandiko moja kwa moja: pakua toleo lililochaguliwa mara ya kwanza tu.
+  // Baada ya kuhifadhiwa, renderBibleText hutumia nakala ya kifaa bila intaneti.
+  if (!bibleDataCache[bibleLanguage] && !bibleDownloadInProgress) {
+    downloadBible(bibleLanguage);
+  }
 }
 
 function renderBibleNav(){
