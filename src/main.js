@@ -2634,6 +2634,15 @@ async function initializeApp() {
     }
   });
 
+  try {
+    await Promise.all([
+      readBibleFromDevice('swhonen'),
+      readBibleFromDevice('kjv')
+    ]);
+  } catch (error) {
+    console.warn('Offline Bible storage is not available yet:', error);
+  }
+
   render();
 }
 
