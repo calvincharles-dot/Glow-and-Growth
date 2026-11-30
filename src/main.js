@@ -43,6 +43,10 @@ let libraryOpenBook = null;
 let libraryOpenChapter = 0;
 let libraryBooksLoaded = false;
 let libraryBooksLoading = false;
+let savedBooks = [];
+let savedBooksLoaded = false;
+let savedBooksLoading = false;
+let savedBooksMessage = '';
 
 let learningCategory = 'all';
 let learningOpenArticle = null;
@@ -1499,6 +1503,77 @@ async function loadLibraryBooks() {
   }
 }
 
+async function loadSavedBooks(force = false) {
+  if (!currentUser || (savedBooksLoaded && !force) || savedBooksLoading) return;
+  savedBooksLoading = true;
+  try {
+    const { data, error } = await supabase
+      .from('saved_books')
+      .select('book_id, created_at')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+
+    const ids = (data || []).map(row => row.book_id);
+    if (!ids.length) {
+      savedBooks = [];
+    } else {
+      const { data: booksData, error: booksError } = await supabase
+        .from('library_books')
+        .select('*')
+        .in('id', ids)
+        .eq('published', true);
+      if (booksError) throw booksError;
+      const byId = new Map((booksData || []).map(book => [String(book.id), book]));
+      savedBooks = (data || []).map(row => byId.get(String(row.book_id))).filter(Boolean);
+    }
+    savedBooksLoaded = true;
+    savedBooksMessage = '';
+    if (active === 'space' && currentUser) render();
+  } catch (error) {
+    console.error('Saved books could not be loaded:', error.message);
+    savedBooksMessage = language === 'sw'
+      ? 'Imeshindikana kupakia vitabu vilivyohifadhiwa.'
+      : 'Could not load your saved books.';
+    if (active === 'space' && currentUser) render();
+  } finally {
+    savedBooksLoading = false;
+  }
+}
+
+async function saveBookToProfile(bookId) {
+  if (!currentUser) {
+    active = 'space';
+    render();
+    return;
+  }
+  const { error } = await supabase.from('saved_books').upsert(
+    { user_id: currentUser.id, book_id: bookId },
+    { onConflict: 'user_id,book_id', ignoreDuplicates: true }
+  );
+  if (error) {
+    alert((language === 'sw' ? 'Imeshindikana kuhifadhi kitabu: ' : 'Could not save book: ') + error.message);
+    return;
+  }
+  savedBooksLoaded = false;
+  await loadSavedBooks(true);
+  alert(language === 'sw' ? 'Kitabu kimehifadhiwa kwenye Vitabu Vyangu.' : 'Book saved to My Books.');
+}
+
+async function removeSavedBook(bookId) {
+  if (!currentUser) return;
+  const { error } = await supabase.from('saved_books')
+    .delete()
+    .eq('user_id', currentUser.id)
+    .eq('book_id', bookId);
+  if (error) {
+    alert((language === 'sw' ? 'Imeshindikana kuondoa kitabu: ' : 'Could not remove book: ') + error.message);
+    return;
+  }
+  savedBooks = savedBooks.filter(book => String(book.id) !== String(bookId));
+  render();
+}
+
 function renderLibrary(t) {
   const categories = [
     ['all', language === 'sw' ? 'Vitabu vyote' : 'All books'],
@@ -1529,7 +1604,11 @@ function renderLibrary(t) {
             <h1 style="color:white;margin:12px 0;">${escapeHtml(book.title)}</h1>
             <p style="color:#e2eee9;">${escapeHtml(book.author || 'Good Time With')}</p>
           </div>
-
+          ${book.isUploaded && book.id ? `
+            <button type="button" data-save-book="${escapeHtml(book.id)}" style="margin:0 0 16px;padding:12px 18px;border:0;border-radius:10px;background:#28745e;color:white;cursor:pointer;">
+              🔖 ${isSw ? 'Hifadhi kwenye My Profile' : 'Save to My Profile'}
+            </button>
+          ` : ''}
           <iframe
             src="${escapeHtml(pdfUrl)}"
             title="${escapeHtml(book.title)}"
@@ -1565,6 +1644,11 @@ function renderLibrary(t) {
             ${chapters.length} ${isSw ? 'Sura' : 'Chapters'}
           </p>
         </div>
+        ${book.isUploaded && book.id ? `
+          <button type="button" data-save-book="${escapeHtml(book.id)}" style="margin:0 0 18px;padding:12px 18px;border:0;border-radius:10px;background:#28745e;color:white;cursor:pointer;">
+            🔖 ${isSw ? 'Hifadhi kwenye My Profile' : 'Save to My Profile'}
+          </button>
+        ` : ''}
 
         <div style="background:#f3f7f5;padding:20px;border-radius:16px;margin-bottom:22px;">
           <h2 style="color:#205b49;margin-top:0;">
@@ -2182,19 +2266,40 @@ function render() {
   } else if (active === 'community') {
     content = renderCommunity(t);
   } else if (active === 'space' && currentUser) {
+  if (!savedBooksLoaded && !savedBooksLoading) loadSavedBooks();
   content = `
     <section class="section-page">
       <div class="section-symbol">👤</div>
-      <h1>${language === 'sw' ? 'Karibu kwenye Sehemu Yangu' : 'Welcome to My Space'}</h1>
-      <p>${currentUser.email}</p>
+      <h1>${language === 'sw' ? 'Sehemu Yangu' : 'My Profile'}</h1>
+      <p>${escapeHtml(currentUser.email || '')}</p>
 
       <div class="building-panel">
         <h2>${language === 'sw' ? 'Akaunti Yangu' : 'My Account'}</h2>
         <p>${language === 'sw' ? 'Umeingia kikamilifu.' : 'You are successfully signed in.'}</p>
-        <button id="user-logout-button">
-          ${language === 'sw' ? 'Toka kwenye akaunti' : 'Sign Out'}
-        </button>
       </div>
+
+      <div class="building-panel">
+        <h2>📚 ${language === 'sw' ? 'Vitabu Vyangu' : 'My Books'}</h2>
+        <p>${language === 'sw' ? 'Vitabu ulivyohifadhi ili uendelee kusoma baadaye.' : 'Books you saved to continue reading later.'}</p>
+        ${savedBooksLoading ? '<p>Inapakia...</p>' : ''}
+        ${savedBooksMessage ? `<p>${escapeHtml(savedBooksMessage)}</p>` : ''}
+        <div class="library-books" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
+          ${savedBooks.length ? savedBooks.map(book => `
+            <div class="service-card" style="padding:16px;border:1px solid #e0e8e2;border-radius:14px;">
+              <button type="button" data-open-saved-book="${escapeHtml(book.id)}" style="display:block;width:100%;border:0;background:transparent;text-align:left;cursor:pointer;">
+                <div style="font-size:34px;">📘</div>
+                <strong>${escapeHtml(book.title || '')}</strong>
+                <span style="display:block;font-size:13px;color:#718078;">${escapeHtml(book.author || '')}</span>
+              </button>
+              <button type="button" data-remove-saved-book="${escapeHtml(book.id)}" style="margin-top:10px;padding:8px 12px;border:1px solid #d8e2dc;border-radius:8px;background:white;cursor:pointer;">
+                ${language === 'sw' ? 'Ondoa kwenye Vitabu Vyangu' : 'Remove from My Books'}
+              </button>
+            </div>
+          `).join('') : (!savedBooksLoading ? `<p>${language === 'sw' ? 'Bado hujahifadhi kitabu. Fungua kitabu Maktabani kisha bonyeza “Hifadhi kwenye My Profile”.' : 'You have not saved any books yet. Open a book in the Library and choose “Save to My Profile”.'}</p>` : '')}
+        </div>
+      </div>
+
+      <button id="user-logout-button">${language === 'sw' ? 'Toka kwenye akaunti' : 'Sign Out'}</button>
     </section>
   `;
 
@@ -2650,6 +2755,40 @@ if (active === 'space') {
       render();
       const replyBox = app.querySelector(`.community-reply-form[data-question-id="${questionId}"] textarea[name="reply"]`);
       if (replyBox) replyBox.focus();
+      return;
+    }
+
+    const saveButton = event.target.closest('[data-save-book]');
+    if (saveButton) {
+      event.preventDefault();
+      saveBookToProfile(saveButton.dataset.saveBook);
+      return;
+    }
+
+    const openSavedButton = event.target.closest('[data-open-saved-book]');
+    if (openSavedButton) {
+      event.preventDefault();
+      const savedBook = savedBooks.find(book => String(book.id) === String(openSavedButton.dataset.openSavedBook));
+      if (savedBook) {
+        const index = libraryBooks.findIndex(book => String(book.id) === String(savedBook.id));
+        if (index >= 0) {
+          libraryOpenBook = index;
+          active = 'library';
+          render();
+        } else {
+          libraryBooks.push({ ...savedBook, sw: savedBook.content_sw || savedBook.description || '', en: savedBook.content_en || savedBook.description || '', isUploaded: true });
+          libraryOpenBook = libraryBooks.length - 1;
+          active = 'library';
+          render();
+        }
+      }
+      return;
+    }
+
+    const removeSavedButton = event.target.closest('[data-remove-saved-book]');
+    if (removeSavedButton) {
+      event.preventDefault();
+      removeSavedBook(removeSavedButton.dataset.removeSavedBook);
       return;
     }
 
