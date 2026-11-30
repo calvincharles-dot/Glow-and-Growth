@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 :root{font-family:'DM Sans',sans-serif;color:#172b25;background:#f6f8f7;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#172b25;--muted:#718078;--green:#176b52;--green-dark:#104b3a;--mint:#e9f4ef;--line:#e4ebe7;--surface:#fff;--shadow:0 16px 44px rgba(19,54,41,.08)}
 *{box-sizing:border-box}
@@ -106,7 +106,6 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px clamp(18
 
 
 /* CLASSIC ACADEMIC / DEVELOPER EDITION */
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 :root{font-family:'Source Sans 3',sans-serif;color:#202b35;background:#f3f1eb;--ink:#202b35;--muted:#697681;--green:#244b46;--green-dark:#173632;--mint:#e7eee9;--line:#d9ded9;--surface:#fffefa;--shadow:0 12px 34px rgba(30,43,48,.07)}
 body{background:#f3f1eb;color:var(--ink);font-family:'Source Sans 3',sans-serif;line-height:1.72}
 .topbar{background:rgba(250,249,245,.96);border-bottom:1px solid #d8ddd7;box-shadow:0 3px 16px rgba(33,48,47,.035);padding-top:16px;padding-bottom:16px}
