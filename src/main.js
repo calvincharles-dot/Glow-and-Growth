@@ -1234,33 +1234,41 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function getBibleChapterUrl() {
+  const book = books[currentBook];
+  const chapter = String(currentChapter);
+  if (bibleLanguage === 'suv') {
+    return `https://www.bible.com/bible/164/${book[0]}.${chapter}.SUV`;
+  }
+  const chapterNo = book[0] === 'PSA' ? chapter.padStart(3, '0') : chapter.padStart(2, '0');
+  return `https://ebible.org/eng-kjv2006/${book[0]}${chapterNo}.htm`;
+}
+
 function renderBible(t) {
   const book = books[currentBook];
   const bookOptions = books.map((b,i)=>`<option value="${i}" ${i===currentBook?'selected':''}>${language==='sw'?b[1]:b[2]}</option>`).join('');
   const chapterOptions = Array.from({length:book[3]},(_,i)=>`<option value="${i+1}" ${i+1===currentChapter?'selected':''}>${language==='sw'?'Sura ya':'Chapter'} ${i+1}</option>`).join('');
-  const chapterNo = book[0] === 'PSA' ? String(currentChapter).padStart(3,'0') : String(currentChapter).padStart(2,'0');
-  const src = `https://ebible.org/eng-kjv2006/${book[0]}${chapterNo}.htm`;
+  const chapterUrl = getBibleChapterUrl();
 
   return `<section class="bible-page">
     <button class="back-button" data-section="home">← ${t.back}</button>
-    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Chagua lugha, kitabu na sura ili kusoma Biblia mtandaoni.':'Choose a language, book and chapter to read the Bible online.'}</p></div><span class="offline-pill">● ONLINE</span></div>
+    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Chagua toleo, kitabu na sura ili kusoma Biblia.':'Choose a version, book and chapter to read the Bible.'}</p></div><span class="offline-pill">● ONLINE</span></div>
     <div class="reader-controls">
-      <label>${language==='sw'?'Lugha':'Language'}<select id="bible-language"><option value="suv" ${bibleLanguage==='suv'?'selected':''}>Kiswahili — SUV</option><option value="kjv" ${bibleLanguage==='kjv'?'selected':''}>English — King James Version (KJV)</option></select></label>
+      <label>${language==='sw'?'Toleo':'Version'}<select id="bible-language"><option value="suv" ${bibleLanguage==='suv'?'selected':''}>Kiswahili — SUV</option><option value="kjv" ${bibleLanguage==='kjv'?'selected':''}>English — King James Version (KJV)</option></select></label>
       <label>${language==='sw'?'Kitabu':'Book'}<select id="bible-book">${bookOptions}</select></label>
       <label>${language==='sw'?'Sura':'Chapter'}<select id="bible-chapter">${chapterOptions}</select></label>
     </div>
     <div class="reader-actions"><button id="bible-prev" ${currentBook===0&&currentChapter===1?'disabled':''}>← ${language==='sw'?'Sura iliyopita':'Previous'}</button><span>${language==='sw'?book[1]:book[2]} ${currentChapter}</span><button id="bible-next" ${currentBook===65&&currentChapter===book[3]?'disabled':''}>${language==='sw'?'Sura inayofuata':'Next'} →</button></div>
+    <iframe class="bible-frame" id="bible-frame" title="${bibleLanguage==='suv'?'Swahili Union Version':'King James Version'}" src="${chapterUrl}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     ${bibleLanguage==='suv'
-      ? `<div class="suv-external-panel"><h2>${language==='sw'?'Swahili Union Version (SUV)':'Swahili Union Version (SUV)'}</h2><p>${language==='sw'?'Toleo hili linasomwa kupitia tovuti ya Bible.com kwa kuheshimu hakimiliki ya Chama cha Biblia cha Tanzania na Kenya.':'This translation opens on Bible.com to respect its copyright.'}</p><a class="primary-button" href="https://www.bible.com/versions/164-suv-swahili-union-version" target="_blank" rel="noopener noreferrer">${language==='sw'?'Fungua Biblia ya SUV':'Open SUV Bible'} ↗</a></div>`
-      : `<iframe class="bible-frame" id="bible-frame" title="King James Bible chapter" src="${src}"></iframe><p class="license-note">King James Version (KJV), Public Domain. <a href="https://ebible.org/eng-kjv2006/" target="_blank" rel="noreferrer">${language==='sw'?'Chanzo cha Biblia':'Bible source'}</a></p>`}
+      ? `<p class="license-note">SUV © Chama cha Biblia cha Tanzania na Chama cha Biblia cha Kenya. Haki zote zimehifadhiwa. <a href="${chapterUrl}" target="_blank" rel="noopener noreferrer">${language==='sw'?'Fungua sura hii kwenye Bible.com ikiwa haisomeki hapa':'Open this chapter on Bible.com if it does not display here'} ↗</a></p>`
+      : `<p class="license-note">King James Version (KJV), Public Domain. <a href="https://ebible.org/eng-kjv2006/" target="_blank" rel="noreferrer">${language==='sw'?'Chanzo cha Biblia':'Bible source'}</a></p>`}
   </section>`;
 }
 
 function loadBibleChapter() {
-  const b=books[currentBook];
-  const n=b[0]==='PSA'?String(currentChapter).padStart(3,'0'):String(currentChapter).padStart(2,'0');
   const frame = document.getElementById('bible-frame');
-  if (frame && bibleLanguage === 'kjv') frame.src = `https://ebible.org/eng-kjv2006/${b[0]}${n}.htm`;
+  if (frame) frame.src = getBibleChapterUrl();
 }
 
 function bindBibleControls() {
