@@ -14,6 +14,7 @@ const sections = {
 let language = localStorage.getItem('gtw-language') || 'sw';
 let colorTheme = localStorage.getItem('gtw-theme') || 'light';
 let active = 'home';
+let showWelcomeScreen = new URLSearchParams(window.location.search).get('admin') !== '1';
 
 if (new URLSearchParams(window.location.search).get('admin') === '1') {
   active = 'admin';
@@ -2136,6 +2137,7 @@ async function replyToCommunity(form, questionId) {
 
 function render() {
   document.documentElement.setAttribute('data-theme', colorTheme);
+  document.documentElement.classList.toggle('welcome-lock', showWelcomeScreen);
   const app = document.querySelector('#app');
   const t = copy[language];
 
@@ -2311,7 +2313,36 @@ function render() {
       <button data-section="advice" class="${active === 'advice' ? 'selected' : ''}" title="${sections.advice[language]}"><span>💡</span>${language === 'sw' ? 'Ushauri' : 'Advice'}</button>
       <button data-section="community" class="${active === 'community' ? 'selected' : ''}" title="${sections.community[language]}"><span>🤝</span>${language === 'sw' ? 'Jamii' : 'Community'}</button>
       <button data-section="space" class="${active === 'space' ? 'selected' : ''}" title="${sections.space[language]}"><span>👤</span>${language === 'sw' ? 'Akaunti' : 'Account'}</button>
-    </nav>`;
+
+    </nav>
+    ${showWelcomeScreen ? `
+      <section class="welcome-screen" id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="welcome-orbit welcome-orbit-one"></div>
+        <div class="welcome-orbit welcome-orbit-two"></div>
+        <div class="welcome-glow"></div>
+        <div class="welcome-content">
+          <div class="welcome-brand">
+            <span class="welcome-logo">G<span>W</span></span>
+            <span class="welcome-brand-name">GOOD TIME <b>WITH</b></span>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="welcome-art-ring"></div>
+            <div class="welcome-book"><span>✦</span><span>📖</span></div>
+            <span class="welcome-spark welcome-spark-one">✧</span>
+            <span class="welcome-spark welcome-spark-two">✦</span>
+            <span class="welcome-spark welcome-spark-three">✧</span>
+          </div>
+          <p class="welcome-kicker">${language === 'sw' ? 'SOMA  ·  JIFUNZE  ·  KUA' : 'READ  ·  LEARN  ·  GROW'}</p>
+          <h1 id="welcome-title">WELCOME TO<br><span>GOOD TIME WITH</span></h1>
+          <p class="welcome-description">${language === 'sw' ? 'Karibu kwenye nafasi ya kusoma, kujifunza, kupata mwongozo na kukua pamoja.' : 'A welcoming space to read, learn, find guidance and grow together.'}</p>
+          <button class="welcome-enter" id="welcome-enter" type="button">
+            ${language === 'sw' ? 'Anza safari' : 'Explore the experience'} <span aria-hidden="true">→</span>
+          </button>
+          <div class="welcome-footer"><span>THOUGHTFUL MOMENTS. MEANINGFUL GROWTH.</span><span>EST. 2026</span></div>
+        </div>
+      </section>
+    ` : ''}
+`;
 
   bindBibleControls();
 
@@ -2675,6 +2706,19 @@ if (active === 'space') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+
+  const welcomeEnter = app.querySelector('#welcome-enter');
+  if (welcomeEnter) {
+    welcomeEnter.addEventListener('click', () => {
+      showWelcomeScreen = false;
+      document.documentElement.classList.remove('welcome-lock');
+      const welcomeScreen = app.querySelector('#welcome-screen');
+      if (welcomeScreen) {
+        welcomeScreen.classList.add('welcome-screen-leaving');
+        window.setTimeout(() => welcomeScreen.remove(), 650);
+      }
+    });
+  }
 
   const themeButton = app.querySelector('#theme-toggle');
   if (themeButton) {
