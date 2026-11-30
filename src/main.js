@@ -28,7 +28,7 @@ let adminLoading = false;
 let adminStatus = '';
 let adminEditingId = null;
 
-let bibleLanguage = 'suv';
+let bibleLanguage = 'swhonen';
 let currentBook = 0;
 let currentChapter = 1;
 
@@ -1234,41 +1234,156 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function getBibleChapterUrl() {
-  const book = books[currentBook];
-  const chapter = String(currentChapter);
-  if (bibleLanguage === 'suv') {
-    return `https://www.bible.com/bible/164/${book[0]}.${chapter}.SUV`;
+const BIBLE_SOURCES = {
+  swhonen: {
+    label: 'Kiswahili — Toleo Wazi Neno (2015)',
+    url: 'https://raw.githubusercontent.com/MyatToe/kuic-worship-app/main/bible/swhonen.json',
+    attribution: 'Biblica® Toleo Wazi Neno: Bibilia Takatifu™. Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc. Used under CC BY-SA 4.0. Source: eBible.org. This app copy is converted to JSON and has notes/cross-references removed; changes are not endorsed by Biblica.'
+  },
+  kjv: {
+    label: 'English — King James Version (KJV)',
+    url: 'https://raw.githubusercontent.com/MyatToe/kuic-worship-app/main/bible/kjv.json',
+    attribution: 'King James Version (1769 text), Public Domain outside the United Kingdom.'
   }
-  const chapterNo = book[0] === 'PSA' ? chapter.padStart(3, '0') : chapter.padStart(2, '0');
-  return `https://ebible.org/eng-kjv2006/${book[0]}${chapterNo}.htm`;
+};
+
+let bibleDataCache = {};
+let bibleDownloadMessage = '';
+
+function openBibleDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('good-time-with-bible', 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains('translations')) {
+        request.result.createObjectStore('translations');
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function readBibleFromDevice(version) {
+  if (bibleDataCache[version]) return bibleDataCache[version];
+  const db = await openBibleDB();
+  const data = await new Promise((resolve, reject) => {
+    const request = db.transaction('translations', 'readonly')
+      .objectStore('translations').get(version);
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error);
+  });
+  db.close();
+  if (data) bibleDataCache[version] = data;
+  return data;
+}
+
+async function saveBibleToDevice(version, data) {
+  const db = await openBibleDB();
+  await new Promise((resolve, reject) => {
+    const request = db.transaction('translations', 'readwrite')
+      .objectStore('translations').put(data, version);
+    request.onsuccess = resolve;
+    request.onerror = () => reject(request.error);
+  });
+  db.close();
+  bibleDataCache[version] = data;
+}
+
+function getBibleBooksData(data) {
+  const root = data?.books ?? data;
+  if (!Array.isArray(root) || root.length < 66) {
+    throw new Error('Muundo wa Biblia haujakamilika au haujatambulika.');
+  }
+  return root;
+}
+
+async function downloadBible(version) {
+  const source = BIBLE_SOURCES[version];
+  const status = document.getElementById('bible-download-status');
+  if (!source || !status) return;
+
+  status.textContent = language === 'sw'
+    ? 'Inapakua Biblia. Tafadhali subiri...'
+    : 'Downloading Bible. Please wait...';
+
+  try {
+    const response = await fetch(source.url);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    const bookData = getBibleBooksData(data);
+    if (!Array.isArray(bookData[0]) || !Array.isArray(bookData[0][0])) {
+      throw new Error('Muundo wa maandiko haujathibitishwa.');
+    }
+    await saveBibleToDevice(version, data);
+    bibleDownloadMessage = language === 'sw'
+      ? source.label + ' limehifadhiwa kwenye kifaa hiki kwa matumizi bila intaneti.'
+      : source.label + ' is saved on this device for offline reading.';
+    render();
+  } catch (error) {
+    console.error('Bible download failed:', error);
+    status.textContent = language === 'sw'
+      ? 'Upakuaji haukufanikiwa. Hakikisha intaneti ipo kisha jaribu tena.'
+      : 'Download failed. Check your internet connection and try again.';
+  }
+}
+
+function getBibleChapterText() {
+  const data = bibleDataCache[bibleLanguage];
+  if (!data) return null;
+  const allBooks = getBibleBooksData(data);
+  const chapter = allBooks[currentBook]?.[currentChapter - 1];
+  if (!Array.isArray(chapter)) return [];
+  return chapter;
+}
+
+function renderBibleText() {
+  const verses = getBibleChapterText();
+  if (!verses) {
+    return `<div class="bible-download-panel">
+      <h2>${language === 'sw' ? 'Biblia haijahifadhiwa kwenye kifaa hiki' : 'Bible not saved on this device yet'}</h2>
+      <p>${language === 'sw' ? 'Pakua toleo unalotaka ukiwa na intaneti. Baada ya kuhifadhiwa, utaweza kusoma bila intaneti.' : 'Download the version you want while online. Once saved, you can read it without internet.'}</p>
+      <button id="bible-download-selected">${language === 'sw' ? 'Pakua toleo hili' : 'Download this version'}</button>
+    </div>`;
+  }
+  if (!verses.length) {
+    return `<div class="bible-download-panel"><p>${language === 'sw' ? 'Sura hii haipatikani kwenye data iliyohifadhiwa.' : 'This chapter is not available in the saved data.'}</p></div>`;
+  }
+  return `<article class="bible-text">${verses.map((verse, index) => {
+    const text = typeof verse === 'string' ? verse : (verse?.text || '');
+    return text ? `<p><sup>${index + 1}</sup> ${escapeHtml(text)}</p>` : '';
+  }).join('')}</article>`;
 }
 
 function renderBible(t) {
   const book = books[currentBook];
   const bookOptions = books.map((b,i)=>`<option value="${i}" ${i===currentBook?'selected':''}>${language==='sw'?b[1]:b[2]}</option>`).join('');
   const chapterOptions = Array.from({length:book[3]},(_,i)=>`<option value="${i+1}" ${i+1===currentChapter?'selected':''}>${language==='sw'?'Sura ya':'Chapter'} ${i+1}</option>`).join('');
-  const chapterUrl = getBibleChapterUrl();
+  const savedSw = Boolean(bibleDataCache.swhonen);
+  const savedKjv = Boolean(bibleDataCache.kjv);
+  const selectedName = BIBLE_SOURCES[bibleLanguage].label;
 
   return `<section class="bible-page">
     <button class="back-button" data-section="home">← ${t.back}</button>
-    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Chagua toleo, kitabu na sura ili kusoma Biblia.':'Choose a version, book and chapter to read the Bible.'}</p></div><span class="offline-pill">● ONLINE</span></div>
+    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Soma Biblia ndani ya programu, hata bila intaneti baada ya kupakua.':'Read the Bible inside the app, even offline after downloading.'}</p></div><span class="offline-pill">● ${(bibleLanguage==='swhonen'?savedSw:savedKjv)?'OFFLINE':'READY TO DOWNLOAD'}</span></div>
     <div class="reader-controls">
-      <label>${language==='sw'?'Toleo':'Version'}<select id="bible-language"><option value="suv" ${bibleLanguage==='suv'?'selected':''}>Kiswahili — SUV</option><option value="kjv" ${bibleLanguage==='kjv'?'selected':''}>English — King James Version (KJV)</option></select></label>
+      <label>${language==='sw'?'Toleo':'Version'}<select id="bible-language"><option value="swhonen" ${bibleLanguage==='swhonen'?'selected':''}>Kiswahili — Toleo Wazi Neno (2015)</option><option value="kjv" ${bibleLanguage==='kjv'?'selected':''}>English — King James Version (KJV)</option></select></label>
       <label>${language==='sw'?'Kitabu':'Book'}<select id="bible-book">${bookOptions}</select></label>
       <label>${language==='sw'?'Sura':'Chapter'}<select id="bible-chapter">${chapterOptions}</select></label>
     </div>
+    <div class="bible-download-actions">
+      <button id="bible-download-sw">${savedSw?'✓ ':'⬇ '}${language==='sw'?'Hifadhi Biblia ya Kiswahili':'Save Swahili Bible'}</button>
+      <button id="bible-download-en">${savedKjv?'✓ ':'⬇ '}${language==='sw'?'Hifadhi Biblia ya Kiingereza':'Save English Bible'}</button>
+    </div>
+    <p id="bible-download-status" role="status">${escapeHtml(bibleDownloadMessage || (language==='sw'?'Hifadhi tafsiri zote mbili ili uweze kuzisoma bila intaneti.':'Save both translations to read them offline.'))}</p>
     <div class="reader-actions"><button id="bible-prev" ${currentBook===0&&currentChapter===1?'disabled':''}>← ${language==='sw'?'Sura iliyopita':'Previous'}</button><span>${language==='sw'?book[1]:book[2]} ${currentChapter}</span><button id="bible-next" ${currentBook===65&&currentChapter===book[3]?'disabled':''}>${language==='sw'?'Sura inayofuata':'Next'} →</button></div>
-    <iframe class="bible-frame" id="bible-frame" title="${bibleLanguage==='suv'?'Swahili Union Version':'King James Version'}" src="${chapterUrl}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    ${bibleLanguage==='suv'
-      ? `<p class="license-note">SUV © Chama cha Biblia cha Tanzania na Chama cha Biblia cha Kenya. Haki zote zimehifadhiwa. <a href="${chapterUrl}" target="_blank" rel="noopener noreferrer">${language==='sw'?'Fungua sura hii kwenye Bible.com ikiwa haisomeki hapa':'Open this chapter on Bible.com if it does not display here'} ↗</a></p>`
-      : `<p class="license-note">King James Version (KJV), Public Domain. <a href="https://ebible.org/eng-kjv2006/" target="_blank" rel="noreferrer">${language==='sw'?'Chanzo cha Biblia':'Bible source'}</a></p>`}
+    <div id="bible-chapter-content" class="bible-chapter-content">${renderBibleText()}</div>
+    <p class="license-note">${escapeHtml(BIBLE_SOURCES[bibleLanguage].attribution)}</p>
   </section>`;
 }
 
 function loadBibleChapter() {
-  const frame = document.getElementById('bible-frame');
-  if (frame) frame.src = getBibleChapterUrl();
+  const content = document.getElementById('bible-chapter-content');
+  if (content) content.innerHTML = renderBibleText();
 }
 
 function bindBibleControls() {
@@ -1280,6 +1395,10 @@ function bindBibleControls() {
   document.getElementById('bible-chapter').addEventListener('change',e=>{currentChapter=Number(e.target.value);loadBibleChapter();renderBibleNav();});
   document.getElementById('bible-prev').addEventListener('click',()=>moveBible(-1));
   document.getElementById('bible-next').addEventListener('click',()=>moveBible(1));
+  document.getElementById('bible-download-sw').addEventListener('click',()=>downloadBible('swhonen'));
+  document.getElementById('bible-download-en').addEventListener('click',()=>downloadBible('kjv'));
+  const selectedDownload = document.getElementById('bible-download-selected');
+  if (selectedDownload) selectedDownload.addEventListener('click',()=>downloadBible(bibleLanguage));
 }
 
 function renderBibleNav(){
