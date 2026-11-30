@@ -1,0 +1,10 @@
+{
+  "name": "Good Time With",
+  "short_name": "Good Time",
+  "description": "Read, learn and grow together.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#205b49",
+  "icons": []
+}
