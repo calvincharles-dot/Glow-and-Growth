@@ -2635,6 +2635,24 @@ if (active === 'space') {
 
   /* LIBRARY EVENTS — delegated click handling */
   app.onclick = event => {
+    const replyButton = event.target.closest('[data-community-reply-open]');
+    if (replyButton) {
+      event.preventDefault();
+      const questionId = replyButton.dataset.communityReplyOpen;
+      if (!currentUser) {
+        pendingReplyQuestionId = questionId;
+        active = 'space';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      openReplyQuestionId = questionId;
+      render();
+      const replyBox = app.querySelector(`.community-reply-form[data-question-id="${questionId}"] textarea[name="reply"]`);
+      if (replyBox) replyBox.focus();
+      return;
+    }
+
     const bookButton = event.target.closest('[data-library-book]');
     if (bookButton) {
       event.preventDefault();
@@ -2690,41 +2708,20 @@ if (active === 'space') {
   }
 
 
-  if (active === 'community') {
-    app.querySelectorAll('[data-community-reply-open]').forEach(button => {
-      button.addEventListener('click', () => {
-        const questionId = button.dataset.communityReplyOpen;
-        if (!currentUser) {
-          pendingReplyQuestionId = questionId;
-          active = 'space';
-          render();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        openReplyQuestionId = questionId;
-        render();
-        const replyBox = app.querySelector(`.community-reply-form[data-question-id="${questionId}"] textarea[name="reply"]`);
-        if (replyBox) replyBox.focus();
-      });
-    });
-    const questionForm = app.querySelector('#community-question-form');
-    if (questionForm) questionForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const submit = questionForm.querySelector('button[type="submit"]');
-      if (submit) submit.disabled = true;
-      await submitCommunityQuestion(questionForm);
-      if (submit) submit.disabled = false;
-    });
-    app.querySelectorAll('.community-reply-form').forEach(form => {
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        const submit = form.querySelector('button[type="submit"]');
-        if (submit) submit.disabled = true;
-        await submitCommunityReply(form);
-        if (submit) submit.disabled = false;
-      });
-    });
-  }
+  // Community forms are rendered asynchronously; handle their submit events
+  // at the app container so newly loaded reply forms always work.
+  app.onsubmit = async event => {
+    const questionForm = event.target.closest('#community-question-form');
+    const replyForm = event.target.closest('.community-reply-form');
+    if (!questionForm && !replyForm) return;
+    event.preventDefault();
+    const form = questionForm || replyForm;
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) submit.disabled = true;
+    if (questionForm) await submitCommunityQuestion(form);
+    else await submitCommunityReply(form);
+    if (submit) submit.disabled = false;
+  };
 
   /* GENERAL NAVIGATION */
   app.querySelectorAll('[data-section]').forEach(button => {
