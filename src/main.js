@@ -2868,7 +2868,7 @@ async function loadCommunity() {
           <input name="nickname" maxlength="60" placeholder="${isSw ? 'Jina la kuonyesha (hiari)' : 'Display name (optional)'}" value="${escapeHtml(currentUser.user_metadata?.full_name || '')}">
           <textarea name="reply" rows="2" maxlength="2000" required placeholder="${isSw ? 'Andika jibu lako...' : 'Write your reply...'}"></textarea>
           <button type="submit">${isSw ? 'Tuma jibu' : 'Post reply'}</button>
-        </form>` : `<div class="community-login-prompt"><p>${isSw ? 'Unahitaji akaunti ya Good Time With ili kujibu swali.' : 'You need a Good Time With account to reply.'}</p><button type="button" data-section="space">${isSw ? 'Ingia au jisajili' : 'Log in or sign up'}</button></div>`}`</article>`;
+        </form>` : `<div class="community-login-prompt"><p>${isSw ? 'Unahitaji akaunti ya Good Time With ili kujibu swali.' : 'You need a Good Time With account to reply.'}</p><button type="button" data-section="space">${isSw ? 'Ingia au jisajili' : 'Log in or sign up'}</button></div>`}</article>`;
     }).join('');
   } catch (error) {
     console.error('Community loading error:', error);
