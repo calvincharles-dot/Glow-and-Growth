@@ -1591,6 +1591,9 @@ function renderLibrary(t) {
 
   if (book) {
     const pdfUrl = book.pdf_path || '';
+    const readerUrl = /maktaba\\.org/i.test(pdfUrl)
+      ? `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}`
+      : pdfUrl;
 
     if (pdfUrl) {
       return `
@@ -1610,10 +1613,17 @@ function renderLibrary(t) {
             </button>
           ` : ''}
           <iframe
-            src="${escapeHtml(pdfUrl)}"
+            src="${escapeHtml(readerUrl)}"
             title="${escapeHtml(book.title)}"
             style="width:100%;height:75vh;border:1px solid #ddd;border-radius:14px;background:white;"
           ></iframe>
+
+          <p style="margin:10px 0 16px;font-size:13px;">
+            ${isSw ? 'Ikiwa kitabu hakionekani, ' : 'If the book does not appear, '}
+            <a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">
+              ${isSw ? 'fungua PDF moja kwa moja hapa' : 'open the PDF directly here'}
+            </a>.
+          </p>
 
           <p style="color:var(--muted);font-size:13px;">${escapeHtml(book.description || '')}</p>
         </section>
