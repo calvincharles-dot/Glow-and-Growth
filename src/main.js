@@ -42,6 +42,8 @@ let libraryBooksLoading = false;
 let learningCategory = 'all';
 let learningOpenArticle = null;
 let learningSearch = '';
+let learningDbLoaded = false;
+let learningDbLoading = false;
    
 const learningArticles = [
   {
@@ -1677,6 +1679,37 @@ function renderLibrary(t) {
   `;
 }
 
+
+async function loadLearningLessons() {
+  if (learningDbLoaded || learningDbLoading) return;
+  learningDbLoading = true;
+  try {
+    const { data, error } = await supabase.from('learning_lessons')
+      .select('*').eq('published', true).order('created_at', { ascending: false });
+    if (error) throw error;
+    const existing = new Set(learningArticles.filter(a => a.id && String(a.id).startsWith('db-')).map(a => a.id));
+    (data || []).forEach(row => {
+      const id = 'db-' + row.id;
+      if (existing.has(id)) return;
+      learningArticles.push({
+        id,
+        category: row.category || 'life',
+        title: row.language === 'sw' ? row.title : row.title,
+        enTitle: row.language === 'en' ? row.title : row.title,
+        language: row.language || 'sw',
+        sw: row.language === 'sw' ? row.content : '',
+        en: row.language === 'en' ? row.content : ''
+      });
+    });
+    learningDbLoaded = true;
+    if (active === 'learning') render();
+  } catch (error) {
+    console.error('Learning lessons could not be loaded:', error);
+  } finally {
+    learningDbLoading = false;
+  }
+}
+
 function renderLearning(t) {
   const categories = [
     ['all', language === 'sw' ? 'Masomo yote' : 'All lessons'],
@@ -1686,7 +1719,8 @@ function renderLearning(t) {
     ['relationships', language === 'sw' ? 'Mahusiano' : 'Relationships']
   ];
 
-  const article = learningArticles.find(a => a.id === learningOpenArticle);
+  if (!learningDbLoaded && !learningDbLoading) setTimeout(() => loadLearningLessons(), 0);
+  const article = learningArticles.find(a => String(a.id) === String(learningOpenArticle));
 
   if (article) {
     return `<section class="section-page">
@@ -1697,6 +1731,7 @@ function renderLearning(t) {
   }
 
   const filtered = learningArticles.filter(a =>
+    (!a.language || a.language === language) &&
     (learningCategory === 'all' || a.category === learningCategory) &&
     (language === 'sw' ? a.title : a.enTitle).toLowerCase().includes(learningSearch.toLowerCase())
   );
@@ -1711,7 +1746,7 @@ function renderLearning(t) {
     </div>
     <div class="library-books">
       ${filtered.length ? filtered.map(a => `
-        <button class="service-card" data-learning-article="${a.id}">
+        <button class="service-card" data-learning-article="${escapeHtml(a.id)}">
           <span class="service-icon">📘</span>
           <span class="service-title">${language === 'sw' ? a.title : a.enTitle}</span>
           <span class="service-desc">${language === 'sw' ? 'Fungua na usome' : 'Open and read'}</span>
@@ -2546,7 +2581,7 @@ if (active === 'space') {
 
     app.querySelectorAll('[data-learning-article]').forEach(button => {
       button.addEventListener('click', () => {
-        learningOpenArticle = Number(button.dataset.learningArticle);
+        learningOpenArticle = button.dataset.learningArticle;
         render();
       });
     });
