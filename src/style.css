@@ -162,3 +162,11 @@ footer{background:#ebeae3;border-top-color:#d6dbd4;color:#6c7772;font-family:'DM
 .community-reply-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 #community-message{color:#496c60;font-size:13px}
 @media(max-width:700px){main{width:min(100% - 28px,640px);padding:26px 0 96px}.hero{border-radius:8px}.service-card{border-radius:8px}.community-question{padding:17px}.bible-text p{font-size:15px;line-height:1.95}}
+
+/* Compact seven-destination mobile dock */
+@media(max-width:700px){
+  .mobile-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;gap:1px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));border-radius:12px}
+  .mobile-nav button{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:6px 1px;font-size:9px;line-height:1.15;gap:4px}
+  .mobile-nav button span{font-size:15px;line-height:1.1}
+  .mobile-nav button.selected{border-radius:6px}
+}
