@@ -1471,8 +1471,8 @@ async function loadLibraryBooks() {
 
     const uploadedBooks = (data || []).map(book => ({
       ...book,
-      sw: book.description || '',
-      en: book.description || '',
+      sw: book.content_sw || book.description || '',
+      en: book.content_en || book.description || '',
       isUploaded: true
     }));
 
@@ -1778,8 +1778,12 @@ function renderAdminDashboard() {
           <option value="knowledge" ${current?.category === 'knowledge' ? 'selected' : ''}>Knowledge</option>
           <option value="personal" ${current?.category === 'personal' ? 'selected' : ''}>Personal Development</option>
         </select>
-        <label>Maelezo</label>
-        <textarea name="description" rows="3">${escapeHtml(current?.description || '')}</textarea>
+        <label>Maelezo mafupi</label>
+        <textarea name="description" rows="2">${escapeHtml(current?.description || '')}</textarea>
+        <label>Maudhui ya kitabu kwa Kiswahili (unaweza kuweka sura kwa kutumia &lt;h2&gt;)</label>
+        <textarea name="content_sw" rows="8" placeholder="Andika sura na maudhui ya kitabu...">${escapeHtml(current?.content_sw || '')}</textarea>
+        <label>Book content in English (optional)</label>
+        <textarea name="content_en" rows="8" placeholder="Write the chapters and book content...">${escapeHtml(current?.content_en || '')}</textarea>
         <label>Lugha</label>
         <select name="language">
           <option value="sw" ${current?.language === 'sw' ? 'selected' : ''}>Kiswahili</option>
@@ -1940,6 +1944,8 @@ async function saveAdminContent(form) {
       category: data.get('category'),
       description: data.get('description'),
       language: data.get('language'),
+      content_sw: data.get('content_sw') || null,
+      content_en: data.get('content_en') || null,
       published
     };
 
@@ -2008,12 +2014,25 @@ async function saveAdminContent(form) {
 async function deleteAdminRecord(id) {
   if (!confirm('Una uhakika unataka kufuta taarifa hii?')) return;
 
+  let storageWarning = '';
+  if (adminTab === 'books') {
+    const book = adminRows.find(row => String(row.id) === String(id));
+    const publicUrl = book?.pdf_path || '';
+    const marker = '/storage/v1/object/public/library-pdfs/';
+    const markerIndex = publicUrl.indexOf(marker);
+    if (markerIndex >= 0) {
+      const filePath = decodeURIComponent(publicUrl.slice(markerIndex + marker.length));
+      const { error: storageError } = await supabase.storage.from('library-pdfs').remove([filePath]);
+      if (storageError) storageWarning = ' (PDF ya zamani haikuondolewa kwenye hifadhi: ' + storageError.message + ')';
+    }
+  }
+
   const { error } = await supabase.from(getAdminTable()).delete().eq('id', id);
 
   if (error) {
     adminStatus = 'Imeshindikana kufuta: ' + error.message;
   } else {
-    adminStatus = 'Taarifa imefutwa.';
+    adminStatus = 'Taarifa imefutwa.' + storageWarning;
     adminEditingId = null;
   }
 
