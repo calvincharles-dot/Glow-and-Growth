@@ -1750,7 +1750,7 @@ function getAdminTable() {
   return {
     books: 'library_books',
     lessons: 'learning_lessons',
-    advice: 'advice_posts',
+    advice: 'advice',
     community: 'community_questions'
   }[adminTab];
 }
@@ -2112,7 +2112,11 @@ function render() {
     content = renderLibrary(t);
  } else if (active === 'learning') {
     content = renderLearning(t);
-} else if (active === 'space' && currentUser) {
+} else if (active === 'advice') {
+    content = renderAdvice(t);
+  } else if (active === 'community') {
+    content = renderCommunity(t);
+  } else if (active === 'space' && currentUser) {
   content = `
     <section class="section-page">
       <div class="section-symbol">👤</div>
@@ -2570,6 +2574,27 @@ if (active === 'space') {
     }
   }
 
+
+  if (active === 'community') {
+    const questionForm = app.querySelector('#community-question-form');
+    if (questionForm) questionForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const submit = questionForm.querySelector('button[type="submit"]');
+      if (submit) submit.disabled = true;
+      await submitCommunityQuestion(questionForm);
+      if (submit) submit.disabled = false;
+    });
+    app.querySelectorAll('.community-reply-form').forEach(form => {
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const submit = form.querySelector('button[type="submit"]');
+        if (submit) submit.disabled = true;
+        await submitCommunityReply(form);
+        if (submit) submit.disabled = false;
+      });
+    });
+  }
+
   /* GENERAL NAVIGATION */
   app.querySelectorAll('[data-section]').forEach(button => {
     button.addEventListener('click', () => {
@@ -2662,6 +2687,85 @@ async function loadAdvice() {
   }
 }
 
+
+
+function renderCommunity(t) {
+  const isSw = language === 'sw';
+  setTimeout(() => loadCommunity(), 0);
+  return `
+    <section class="section-page community-page">
+      <button class="back-button" data-section="home">← ${t.back}</button>
+      <span class="eyebrow">GOOD TIME WITH · COMMUNITY</span>
+      <h1>${isSw ? 'Jamii ya Good Time With' : 'Good Time With Community'}</h1>
+      <p class="section-description">${isSw ? 'Uliza swali, shiriki uzoefu na jifunze kutoka kwa wengine. Unaweza kushiriki bila kufungua akaunti.' : 'Ask a question, share experience and learn from others. You can participate without creating an account.'}</p>
+      <div class="community-compose panel">
+        <h2>${isSw ? 'Shiriki swali lako' : 'Share your question'}</h2>
+        <form id="community-question-form">
+          <label>${isSw ? 'Jina (hiari)' : 'Name (optional)'}</label>
+          <input name="nickname" maxlength="60" placeholder="${isSw ? 'Andika jina au acha wazi' : 'Enter a name or leave blank'}">
+          <label>${isSw ? 'Swali au mada yako' : 'Your question or topic'}</label>
+          <textarea name="question" rows="4" maxlength="2000" required placeholder="${isSw ? 'Andika swali lako hapa...' : 'Write your question here...'}"></textarea>
+          <button type="submit">${isSw ? 'Tuma swali' : 'Submit question'}</button>
+          <p id="community-message" role="status"></p>
+        </form>
+      </div>
+      <div class="community-feed">
+        <div class="section-heading"><div><span class="eyebrow">${isSw ? 'MAJADILIANO' : 'DISCUSSIONS'}</span><h2>${isSw ? 'Maswali ya jamii' : 'Community questions'}</h2></div></div>
+        <div id="community-list"><p>${isSw ? 'Inapakia maswali...' : 'Loading questions...'}</p></div>
+      </div>
+    </section>`;
+}
+async function loadCommunity() {
+  const list = document.getElementById('community-list');
+  if (!list) return;
+  const isSw = language === 'sw';
+  try {
+    const { data: questions, error } = await supabase.from('community_questions').select('*').eq('status', 'approved').order('created_at', { ascending: false });
+    if (error) throw error;
+    const ids = (questions || []).map(q => q.id);
+    let replies = [];
+    if (ids.length) {
+      const result = await supabase.from('community_replies').select('*').in('question_id', ids).eq('status', 'approved').order('created_at', { ascending: true });
+      if (result.error) throw result.error;
+      replies = result.data || [];
+    }
+    if (!questions?.length) {
+      list.innerHTML = '<div class="panel"><h3>' + (isSw ? 'Bado hakuna majadiliano' : 'No discussions yet') + '</h3><p>' + (isSw ? 'Kuwa wa kwanza kuuliza swali.' : 'Be the first to ask a question.') + '</p></div>';
+      return;
+    }
+    list.innerHTML = questions.map(q => {
+      const questionReplies = replies.filter(r => r.question_id === q.id);
+      return `<article class="community-question panel">
+        <div class="community-meta"><strong>${escapeHtml(q.nickname || (isSw ? 'Mgeni' : 'Guest'))}</strong><span>${new Date(q.created_at).toLocaleDateString(isSw ? 'sw-TZ' : 'en-US')}</span></div>
+        <h3>${escapeHtml(q.question)}</h3>
+        <div class="community-replies">${questionReplies.map(r => `<div class="community-reply"><strong>${escapeHtml(r.nickname || (isSw ? 'Mshiriki' : 'Member'))}</strong><p>${escapeHtml(r.reply)}</p></div>`).join('')}</div>
+        <form class="community-reply-form" data-question-id="${q.id}">
+          <input name="nickname" maxlength="60" placeholder="${isSw ? 'Jina (hiari)' : 'Name (optional)'}">
+          <textarea name="reply" rows="2" maxlength="2000" required placeholder="${isSw ? 'Andika jibu lako...' : 'Write your reply...'}"></textarea>
+          <button type="submit">${isSw ? 'Jibu' : 'Reply'}</button>
+        </form></article>`;
+    }).join('');
+  } catch (error) {
+    console.error('Community loading error:', error);
+    list.innerHTML = '<div class="panel"><h3>' + (isSw ? 'Imeshindikana kupakia jamii' : 'Could not load community') + '</h3><p>' + escapeHtml(error.message) + '</p></div>';
+  }
+}
+async function submitCommunityQuestion(form) {
+  const data = new FormData(form);
+  const message = document.getElementById('community-message');
+  if (message) message.textContent = language === 'sw' ? 'Inatuma swali...' : 'Submitting question...';
+  const { error } = await supabase.from('community_questions').insert({ nickname: String(data.get('nickname') || '').trim() || (language === 'sw' ? 'Mgeni' : 'Guest'), question: String(data.get('question') || '').trim(), status: 'pending' });
+  if (error) { if (message) message.textContent = (language === 'sw' ? 'Imeshindikana: ' : 'Could not submit: ') + error.message; return; }
+  form.reset();
+  if (message) message.textContent = language === 'sw' ? 'Swali limetumwa. Litaonekana baada ya kuidhinishwa.' : 'Question submitted. It will appear after approval.';
+}
+async function submitCommunityReply(form) {
+  const data = new FormData(form);
+  const { error } = await supabase.from('community_replies').insert({ question_id: form.dataset.questionId, nickname: String(data.get('nickname') || '').trim() || (language === 'sw' ? 'Mgeni' : 'Guest'), reply: String(data.get('reply') || '').trim(), status: 'pending' });
+  if (error) { alert((language === 'sw' ? 'Jibu halikutumwa: ' : 'Reply not submitted: ') + error.message); return; }
+  form.reset();
+  alert(language === 'sw' ? 'Jibu limetumwa na litaonekana baada ya kuidhinishwa.' : 'Reply submitted and will appear after approval.');
+}
 
 async function initializeApp() {
   const { data, error } = await supabase.auth.getSession();
