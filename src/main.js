@@ -997,4 +997,1540 @@ let libraryBooks = [
 
     <br><br><h2>Sura ya 6: Mipaka na Heshima</h2>
     Mipaka ni makubaliano au maamuzi yanayosaidia kulinda nafasi, muda, hisia na usalama wa mtu. Kuweka mipaka hakumaanishi kutowapenda wengine; ni njia ya kujenga mahusiano yenye heshima.
+    <br><br>    Ni muhimu kujifunza kusema hapana kwa jambo lisilo sahihi au linalokuvuka mipaka. Vilevile, heshimu maamuzi na nafasi za wengine. Mahusiano yenye afya hayapaswi kujengwa kwa vitisho, udhalilishaji au kulazimishana.
     <br><br>
+    **Funzo la sura:** Heshimu mipaka yako na ya wengine, na tafuta msaada ikiwa uhusiano unaweka usalama wako hatarini.
+
+    <br><br><h2>Sura ya 7: Urafiki wa Kweli</h2>
+    Urafiki wa kweli hujengwa kwa uaminifu, kusaidiana na kuheshimiana. Rafiki mzuri si yule anayekubaliana na kila jambo, bali ni yule anayekushauri kwa nia njema na kukusaidia kukua.
+    <br><br>
+    Chagua marafiki wanaoheshimu malengo yako na kukutia moyo kufanya yaliyo sahihi. Na wewe pia uwe rafiki anayesikiliza, anayejali na anayeheshimu tofauti.
+    <br><br>
+    **Funzo la sura:** Kuwa rafiki mwema na chagua urafiki unaochangia ukuaji na amani.
+
+    <br><br><h2>Sura ya 8: Kujenga Mahusiano ya Kudumu</h2>
+    Mahusiano ya kudumu yanahitaji juhudi za kila siku. Upendo na urafiki huimarishwa kwa mawasiliano, kusameheana, kusaidiana na kutenga muda kwa ajili ya watu muhimu.
+    <br><br>
+    Usisubiri matatizo yatokee ndipo uanze kuwasiliana. Onyesha kuthamini, uliza hali za watu na timiza ahadi zako. Kubali pia kwamba watu hubadilika na mahusiano yanahitaji kujifunza na kurekebisha mwenendo.
+    <br><br>
+    **Funzo la sura:** Tunza mahusiano kwa matendo madogo ya heshima, upendo na uwajibikaji.
+    `,
+    en: `
+    <h2>Chapter 1: The Foundation of Relationships</h2>
+    Relationships are built between people through communication, trust, respect and care. Healthy relationships can exist in families, friendships, marriages, workplaces and communities.
+    <br><br>
+    No relationship becomes strong without effort from both sides. Each person should recognize the value of the other and understand that people have different views and needs.
+    <br><br>
+    **Chapter lesson:** Build relationships through respect, honesty and consideration for other people's feelings.
+
+    <br><br><h2>Chapter 2: Good Communication</h2>
+    Good communication is the ability to express thoughts and feelings clearly while listening to another person. Many conflicts happen not because people dislike each other, but because they misunderstand one another.
+    <br><br>
+    Speak calmly, avoid insults and do not make conclusions before listening. Use words that explain your feelings without attacking the other person. For example, you could say, "I felt hurt when you arrived late without informing me."
+    <br><br>
+    **Chapter lesson:** Listen to understand, not merely to wait for your turn to speak.
+
+    <br><br><h2>Chapter 3: Trust</h2>
+    Trust is a foundation of healthy relationships. It is strengthened by telling the truth, keeping promises, respecting privacy and acting honestly.
+    <br><br>
+    Trust can be damaged when someone lies, breaks promises or misuses another person's information. Rebuilding it requires admitting mistakes, apologizing and showing change through consistent actions over time.
+    <br><br>
+    **Chapter lesson:** Be a person whose actions match their words.
+
+    <br><br><h2>Chapter 4: Resolving Conflict</h2>
+    Conflict can happen when people have different opinions, needs or expectations. Disagreement does not necessarily mean a relationship has failed. The way we handle differences is what matters.
+    <br><br>
+    Choose a good time to talk, explain the problem without insults and listen to the other person's side. Look for a solution that respects everyone's needs. If the discussion becomes heated, take a break and return later.
+    <br><br>
+    **Chapter lesson:** Address the problem instead of attacking the person.
+
+    <br><br><h2>Chapter 5: A United Family</h2>
+    A strong family is built through love, cooperation, responsibility and communication. Every family member can contribute to an environment of peace and safety.
+    <br><br>
+    Parents and guardians should listen to children and guide them with care. Children can also learn to respect others and share responsibilities according to their abilities. Spending time together and helping one another strengthens family unity.
+    <br><br>
+    **Chapter lesson:** Make time for family, cooperate and discuss challenges respectfully.
+
+    <br><br><h2>Chapter 6: Boundaries and Respect</h2>
+    Boundaries are agreements or decisions that help protect a person's space, time, feelings and safety. Setting boundaries does not mean that you do not love others; it is a way of building respectful relationships.
+    <br><br>
+    It is important to learn to say no to something that is wrong or crosses your limits. At the same time, respect other people's decisions and personal space. Healthy relationships should not be built on threats, humiliation or force.
+    <br><br>
+    **Chapter lesson:** Respect your boundaries and those of others, and seek help if a relationship puts your safety at risk.
+
+    <br><br><h2>Chapter 7: True Friendship</h2>
+    True friendship is built through trust, support and respect. A good friend is not someone who agrees with everything, but someone who gives sincere advice and helps you grow.
+    <br><br>
+    Choose friends who respect your goals and encourage you to do what is right. You should also be a friend who listens, cares and respects differences.
+    <br><br>
+    **Chapter lesson:** Be a good friend and choose friendships that contribute to growth and peace.
+
+    <br><br><h2>Chapter 8: Building Lasting Relationships</h2>
+    Lasting relationships require daily effort. Love and friendship are strengthened through communication, forgiveness, support and making time for important people.
+    <br><br>
+    Do not wait for problems before communicating. Show appreciation, ask how people are doing and keep your promises. Also accept that people change and relationships require learning and adjustment.
+    <br><br>
+    **Chapter lesson:** Care for relationships through small acts of respect, love and responsibility.
+    `
+  },
+  {
+    id: 6,
+    title: 'Historia na Maarifa ya Dunia',
+    category: 'history',
+    sw: `
+    <h2>Sura ya 1: Kwa Nini Tujifunze Historia?</h2>
+    Historia hutusaidia kuelewa maisha ya watu wa zamani, maendeleo ya jamii na sababu zilizochangia dunia tuliyo nayo leo. Kupitia historia tunaweza kujifunza kuhusu mafanikio, makosa, migogoro na uvumbuzi wa vizazi vilivyotutangulia.
+    <br><br>
+    Kwa mfano, kujifunza kuhusu mabadiliko ya kilimo, biashara na elimu hutusaidia kuelewa jinsi jamii zilivyobadilika. Historia pia hutufundisha kuchunguza ushahidi badala ya kuamini kila simulizi bila maswali.
+    <br><br>
+    **Funzo la sura:** Jifunze yaliyopita ili kuelewa sasa na kufanya maamuzi bora kwa siku zijazo.
+
+    <br><br><h2>Sura ya 2: Mwanzo wa Jamii za Binadamu</h2>
+    Katika vipindi vya kale, binadamu wengi waliishi kwa kuwinda wanyama na kukusanya matunda, mizizi na mimea. Baadaye, baadhi ya jamii zilianza kulima, kufuga wanyama na kujenga makazi ya kudumu.
+    <br><br>
+    Kilimo kilisaidia watu kupata chakula kwa utaratibu zaidi na kuwezesha baadhi ya jamii kukua. Makazi yalipoongezeka, watu walianza kufanya biashara, kugawana kazi na kujenga mifumo ya uongozi.
+    <br><br>
+    **Funzo la sura:** Mabadiliko ya maisha ya binadamu yametokana na uvumbuzi, ushirikiano na kukabiliana na mazingira.
+
+    <br><br><h2>Sura ya 3: Historia ya Afrika</h2>
+    Afrika ina historia ndefu yenye falme, miji, jamii za wafugaji na wakulima, biashara na mifumo mbalimbali ya elimu. Maeneo mbalimbali ya Afrika yalikuwa na vituo vya biashara na maarifa vilivyovutia watu kutoka sehemu tofauti.
+    <br><br>
+    Katika Afrika Mashariki, biashara ya pwani iliunganisha watu wa maeneo ya bara na bahari ya Hindi. Miji ya pwani kama Kilwa na Zanzibar ilikuwa sehemu muhimu katika historia ya biashara na mwingiliano wa tamaduni. Historia ya Afrika pia inahusisha mapambano dhidi ya ukoloni na juhudi za kujenga mataifa huru.
+    <br><br>
+    **Funzo la sura:** Thamini historia na urithi wa Afrika na jifunze kutoka katika mchango wa jamii mbalimbali.
+
+    <br><br><h2>Sura ya 4: Biashara na Uhamiaji</h2>
+    Biashara iliunganisha jamii kwa kubadilishana bidhaa, huduma na maarifa. Watu walisafirisha chumvi, dhahabu, nguo, vyakula na bidhaa nyingine kutoka eneo moja kwenda jingine.
+    <br><br>
+    Uhamiaji nao ulihusisha watu kuhama kutoka sehemu moja kwenda nyingine kwa sababu za biashara, usalama, kazi, mazingira au familia. Mikutano hii ya watu ilichangia kuenea kwa lugha, vyakula, dini, teknolojia na tamaduni.
+    <br><br>
+    **Funzo la sura:** Biashara na uhamiaji vinaweza kuleta maendeleo na mwingiliano wa tamaduni, lakini vinahitaji kuheshimu haki za watu.
+
+    <br><br><h2>Sura ya 5: Sayansi na Ugunduzi</h2>
+    Sayansi ni njia ya kutafuta maarifa kuhusu ulimwengu kwa kutumia uchunguzi, maswali, majaribio na ushahidi. Ugunduzi mwingi umeanza kwa mtu kutambua tatizo na kutafuta maelezo yake.
+    <br><br>
+    Katika kilimo, sayansi husaidia kuboresha mbegu na kuelewa udongo. Katika afya, utafiti husaidia kutengeneza njia za kuzuia na kutibu magonjwa. Katika mawasiliano, uvumbuzi umewezesha watu kuwasiliana kwa umbali mfupi wa muda.
+    <br><br>
+    **Funzo la sura:** Kuwa mdadisi, uliza maswali na tafuta ushahidi kabla ya kukubali madai.
+
+    <br><br><h2>Sura ya 6: Elimu Katika Jamii</h2>
+    Elimu humsaidia mtu kupata maarifa, ujuzi na uwezo wa kufikiri kwa kina. Inamwezesha kuelewa mazingira yake, kushiriki katika jamii na kufanya maamuzi yenye taarifa sahihi.
+    <br><br>
+    Elimu haipatikani shuleni pekee. Mtu anaweza kujifunza kupitia familia, kazi, vitabu, mafunzo ya ufundi na uzoefu wa maisha. Jamii inayowekeza katika elimu huongeza nafasi za watu kushiriki katika maendeleo.
+    <br><br>
+    **Funzo la sura:** Thamini elimu rasmi na isiyo rasmi, na usiache kujifunza katika hatua yoyote ya maisha.
+
+    <br><br><h2>Sura ya 7: Mazingira na Mustakabali</h2>
+    Mazingira yanajumuisha hewa, maji, ardhi, mimea, wanyama na mifumo yote ya asili inayotuwezesha kuishi. Binadamu hutegemea mazingira kwa chakula, maji, nishati na malighafi.
+    <br><br>
+    Ukataji wa misitu bila mpango, uchafuzi wa maji na matumizi mabaya ya rasilimali vinaweza kuleta madhara kwa watu na viumbe wengine. Tunahitaji kutunza vyanzo vya maji, kupanda miti, kupunguza taka na kutumia rasilimali kwa uangalifu.
+    <br><br>
+    **Funzo la sura:** Linda mazingira kwa vitendo vidogo vya kila siku na ushiriki katika juhudi za jamii.
+
+    <br><br><h2>Sura ya 8: Maarifa kwa Maisha ya Kesho</h2>
+    Maarifa yana thamani kubwa yanapotumiwa kutatua matatizo na kuboresha maisha. Dunia inabadilika katika teknolojia, uchumi, mazingira na namna watu wanavyofanya kazi. Hivyo, kujifunza na kubadilika ni muhimu.
+    <br><br>
+    Unaweza kujiandaa kwa kesho kwa kusoma, kujifunza ujuzi mpya, kutumia taarifa kwa busara na kushirikiana na wengine. Maarifa yanaposhirikishwa, jamii nzima inaweza kunufaika.
+    <br><br>
+    **Funzo la sura:** Endelea kujifunza na tumia maarifa yako kujenga maisha bora na jamii yenye maendeleo.
+    `,
+    en: `
+    <h2>Chapter 1: Why Study History?</h2>
+    History helps us understand the lives of people in the past, the development of societies and the reasons behind the world we live in today. Through history, we learn about achievements, mistakes, conflicts and discoveries made by earlier generations.
+    <br><br>
+    For example, learning about changes in agriculture, trade and education helps us understand how societies developed. History also teaches us to examine evidence instead of accepting every story without questions.
+    <br><br>
+    **Chapter lesson:** Study the past to understand the present and make better decisions for the future.
+
+    <br><br><h2>Chapter 2: Early Human Societies</h2>
+    In ancient times, many humans lived by hunting animals and gathering fruits, roots and plants. Later, some communities began farming, keeping animals and building permanent settlements.
+    <br><br>
+    Agriculture helped people produce food more regularly and allowed some communities to grow. As settlements expanded, people began trading, sharing work and developing systems of leadership.
+    <br><br>
+    **Chapter lesson:** Changes in human life have been shaped by innovation, cooperation and adaptation to the environment.
+
+    <br><br><h2>Chapter 3: African History</h2>
+    Africa has a long history of kingdoms, cities, pastoral and farming communities, trade and different systems of learning. Various regions of Africa had centres of trade and knowledge that attracted people from different places.
+    <br><br>
+    In East Africa, coastal trade connected people from inland regions with the Indian Ocean. Coastal towns such as Kilwa and Zanzibar played important roles in trade and cultural interaction. African history also includes struggles against colonial rule and efforts to build independent nations.
+    <br><br>
+    **Chapter lesson:** Value Africa's history and heritage, and learn from the contributions of its many communities.
+
+    <br><br><h2>Chapter 4: Trade and Migration</h2>
+    Trade connected communities through the exchange of goods, services and knowledge. People transported salt, gold, textiles, food and other products from one region to another.
+    <br><br>
+    Migration involved people moving from one place to another for trade, safety, employment, environmental conditions or family reasons. These interactions helped spread languages, food, religions, technology and cultural practices.
+    <br><br>
+    **Chapter lesson:** Trade and migration can support development and cultural exchange, but they must respect people's rights.
+
+    <br><br><h2>Chapter 5: Science and Discovery</h2>
+    Science is a way of developing knowledge about the world through observation, questions, experiments and evidence. Many discoveries begin when someone identifies a problem and searches for an explanation.
+    <br><br>
+    In agriculture, science helps improve seeds and understand soil. In healthcare, research supports methods of preventing and treating diseases. In communication, innovation has made it possible for people to connect across great distances in very little time.
+    <br><br>
+    **Chapter lesson:** Stay curious, ask questions and look for evidence before accepting claims.
+
+    <br><br><h2>Chapter 6: Education in Society</h2>
+    Education helps people gain knowledge, skills and the ability to think critically. It enables individuals to understand their surroundings, participate in society and make informed decisions.
+    <br><br>
+    Education does not take place only in schools. People can learn through families, work, books, vocational training and life experiences. A society that invests in education increases opportunities for people to contribute to development.
+    <br><br>
+    **Chapter lesson:** Value both formal and informal education, and never stop learning at any stage of life.
+
+    <br><br><h2>Chapter 7: The Environment and the Future</h2>
+    The environment includes air, water, land, plants, animals and all natural systems that support life. Human beings depend on the environment for food, water, energy and raw materials.
+    <br><br>
+    Unplanned deforestation, water pollution and careless use of resources can harm people and other living things. We need to protect water sources, plant trees, reduce waste and use resources responsibly.
+    <br><br>
+    **Chapter lesson:** Protect the environment through small daily actions and participate in community efforts.
+
+    <br><br><h2>Chapter 8: Knowledge for Tomorrow</h2>
+    Knowledge becomes valuable when it is used to solve problems and improve lives. The world is changing in technology, the economy, the environment and the way people work. Learning and adapting are therefore important.
+    <br><br>
+    You can prepare for tomorrow by reading, learning new skills, using information wisely and cooperating with others. When knowledge is shared, the whole community can benefit.
+    <br><br>
+    **Chapter lesson:** Keep learning and use your knowledge to build better lives and a thriving community.
+    `
+  }
+];
+
+
+const books = [
+['GEN','Mwanzo','Genesis',50],['EXO','Kutoka','Exodus',40],['LEV','Mambo ya Walawi','Leviticus',27],['NUM','Hesabu','Numbers',36],['DEU','Kumbukumbu la Torati','Deuteronomy',34],['JOS','Yoshua','Joshua',24],['JDG','Waamuzi','Judges',21],['RUT','Ruthu','Ruth',4],['1SA','1 Samweli','1 Samuel',31],['2SA','2 Samweli','2 Samuel',24],['1KI','1 Wafalme','1 Kings',22],['2KI','2 Wafalme','2 Kings',25],['1CH','1 Mambo ya Nyakati','1 Chronicles',29],['2CH','2 Mambo ya Nyakati','2 Chronicles',36],['EZR','Ezra','Ezra',10],['NEH','Nehemia','Nehemiah',13],['EST','Esta','Esther',10],['JOB','Ayubu','Job',42],['PSA','Zaburi','Psalms',150],['PRO','Mithali','Proverbs',31],['ECC','Mhubiri','Ecclesiastes',12],['SNG','Wimbo Ulio Bora','Song of Solomon',8],['ISA','Isaya','Isaiah',66],['JER','Yeremia','Jeremiah',52],['LAM','Maombolezo','Lamentations',5],['EZK','Ezekieli','Ezekiel',48],['DAN','Danieli','Daniel',12],['HOS','Hosea','Hosea',14],['JOL','Yoeli','Joel',3],['AMO','Amosi','Amos',9],['OBA','Obadia','Obadiah',1],['JON','Yona','Jonah',4],['MIC','Mika','Micah',7],['NAM','Nahumu','Nahum',3],['HAB','Habakuki','Habakkuk',3],['ZEP','Sefania','Zephaniah',3],['HAG','Hagai','Haggai',2],['ZEC','Zekaria','Zechariah',14],['MAL','Malaki','Malachi',4],['MAT','Mathayo','Matthew',28],['MRK','Marko','Mark',16],['LUK','Luka','Luke',24],['JHN','Yohana','John',21],['ACT','Matendo ya Mitume','Acts',28],['ROM','Warumi','Romans',16],['1CO','1 Wakorintho','1 Corinthians',16],['2CO','2 Wakorintho','2 Corinthians',13],['GAL','Wagalatia','Galatians',6],['EPH','Waefeso','Ephesians',6],['PHP','Wafilipi','Philippians',4],['COL','Wakolosai','Colossians',4],['1TH','1 Wathesalonike','1 Thessalonians',5],['2TH','2 Wathesalonike','2 Thessalonians',3],['1TI','1 Timotheo','1 Timothy',6],['2TI','2 Timotheo','2 Timothy',4],['TIT','Tito','Titus',3],['PHM','Filemoni','Philemon',1],['HEB','Waebrania','Hebrews',13],['JAS','Yakobo','James',5],['1PE','1 Petro','1 Peter',5],['2PE','2 Petro','2 Peter',3],['1JN','1 Yohana','1 John',5],['2JN','2 Yohana','2 John',1],['3JN','3 Yohana','3 John',1],['JUD','Yuda','Jude',1],['REV','Ufunuo','Revelation',22]
+];
+
+const copy = {
+  sw: {
+    tagline: 'SOMA • JIFUNZE • KUA',
+    welcome: 'Soma, jifunze na ukue kila siku.',
+    intro: 'Mahali pamoja pa kusoma, kupata maarifa, kuomba ushauri na kushirikiana.',
+    explore: 'Huduma zetu',
+    home: 'Mwanzo',
+    coming: 'Sehemu hii inajengwa',
+    comingText: 'Huduma hii itaongezwa na kuunganishwa hapa katika hatua zinazofuata.',
+    back: 'Rudi mwanzo',
+    footer: 'Jukwaa la kusoma, kujifunza na kukua pamoja.'
+  },
+  en: {
+    tagline: 'READ • LEARN • GROW',
+    welcome: 'Read, learn and grow every day.',
+    intro: 'One place to read, gain knowledge, get guidance and connect with others.',
+    explore: 'Explore our services',
+    home: 'Home',
+    coming: 'This section is being built',
+    comingText: 'This service will be added and connected here in the next development stages.',
+    back: 'Back to home',
+    footer: 'A place to read, learn and grow together.'
+  }
+};
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[char]);
+}
+
+function renderBible(t) {
+  const book = books[currentBook];
+  const bookOptions = books.map((b,i)=>`<option value="${i}" ${i===currentBook?'selected':''}>${language==='sw'?b[1]:b[2]}</option>`).join('');
+  const chapterOptions = Array.from({length:book[3]},(_,i)=>`<option value="${i+1}" ${i+1===currentChapter?'selected':''}>${language==='sw'?'Sura ya':'Chapter'} ${i+1}</option>`).join('');
+  const chapterNo = book[0] === 'PSA' ? String(currentChapter).padStart(3,'0') : String(currentChapter).padStart(2,'0');
+  const folder = bibleLanguage === 'swhonen' ? 'bible-sw' : 'bible-en';
+  const src = `/${folder}/${book[0]}${chapterNo}.htm`;
+
+  return `<section class="bible-page">
+    <button class="back-button" data-section="home">← ${t.back}</button>
+    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Soma bila intaneti. Chagua lugha, kitabu na sura.':'Read offline. Choose a language, book and chapter.'}</p></div><span class="offline-pill">● OFFLINE</span></div>
+    <div class="reader-controls">
+      <label>${language==='sw'?'Lugha':'Language'}<select id="bible-language"><option value="swhonen" ${bibleLanguage==='swhonen'?'selected':''}>Kiswahili — NENO</option><option value="engwebp" ${bibleLanguage==='engwebp'?'selected':''}>English — WEB</option></select></label>
+      <label>${language==='sw'?'Kitabu':'Book'}<select id="bible-book">${bookOptions}</select></label>
+      <label>${language==='sw'?'Sura':'Chapter'}<select id="bible-chapter">${chapterOptions}</select></label>
+    </div>
+    <div class="reader-actions"><button id="bible-prev" ${currentBook===0&&currentChapter===1?'disabled':''}>← ${language==='sw'?'Sura iliyopita':'Previous'}</button><span>${language==='sw'?book[1]:book[2]} ${currentChapter}</span><button id="bible-next" ${currentBook===65&&currentChapter===book[3]?'disabled':''}>${language==='sw'?'Sura inayofuata':'Next'} →</button></div>
+    <iframe class="bible-frame" id="bible-frame" title="Bible chapter" src="${src}"></iframe>
+    <p class="license-note">${bibleLanguage==='swhonen'?'NENO — Biblica® Toleo Wazi Neno: Biblia Takatifu™. CC BY-SA 4.0.':'World English Bible (WEB), Public Domain.'} <a href="${bibleLanguage==='swhonen'?'https://ebible.org/swhonen/copyright.htm':'https://ebible.org/Scriptures/details.php?id=engwebp'}" target="_blank" rel="noreferrer">${language==='sw'?'Taarifa za leseni':'License details'}</a></p>
+  </section>`;
+}
+
+function loadBibleChapter() {
+  const b=books[currentBook];
+  const n=b[0]==='PSA'?String(currentChapter).padStart(3,'0'):String(currentChapter).padStart(2,'0');
+  const dir=bibleLanguage==='swhonen'?'bible-sw':'bible-en';
+  const frame=document.getElementById('bible-frame');
+  if(frame) frame.src=`/${dir}/${b[0]}${n}.htm`;
+}
+
+function bindBibleControls() {
+  const lang=document.getElementById('bible-language');
+  if(!lang) return;
+
+  lang.addEventListener('change',e=>{bibleLanguage=e.target.value;render();});
+  document.getElementById('bible-book').addEventListener('change',e=>{currentBook=Number(e.target.value);currentChapter=1;render();});
+  document.getElementById('bible-chapter').addEventListener('change',e=>{currentChapter=Number(e.target.value);loadBibleChapter();renderBibleNav();});
+  document.getElementById('bible-prev').addEventListener('click',()=>moveBible(-1));
+  document.getElementById('bible-next').addEventListener('click',()=>moveBible(1));
+}
+
+function renderBibleNav(){
+  const prev=document.getElementById('bible-prev');
+  const next=document.getElementById('bible-next');
+  if(prev) prev.disabled=currentBook===0&&currentChapter===1;
+  if(next) next.disabled=currentBook===65&&currentChapter===books[65][3];
+}
+
+function moveBible(dir){
+  if(dir>0){
+    if(currentChapter<books[currentBook][3]) currentChapter++;
+    else if(currentBook<65){currentBook++;currentChapter=1;}
+  } else {
+    if(currentChapter>1) currentChapter--;
+    else if(currentBook>0){currentBook--;currentChapter=books[currentBook][3];}
+  }
+  render();
+}
+
+
+async function loadLibraryBooks() {
+  if (loadLibraryBooks.loaded || loadLibraryBooks.loading) return;
+
+  loadLibraryBooks.loading = true;
+
+  try {
+    const { data, error } = await supabase
+      .from('library_books')
+      .select('*')
+      .eq('published', true)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const uploadedBooks = (data || []).map(book => ({
+      ...book,
+      sw: book.description || '',
+      en: book.description || '',
+      isUploaded: true
+    }));
+
+    libraryBooks = [
+      ...libraryBooks.filter(book => !book.isUploaded),
+      ...uploadedBooks
+    ];
+
+    loadLibraryBooks.loaded = true;
+
+    if (active === 'library') render();
+
+  } catch (error) {
+    console.error('Library error:', error.message);
+  } finally {
+    loadLibraryBooks.loading = false;
+  }
+}
+
+function renderLibrary(t) {
+  const categories = [
+    ['all', language === 'sw' ? 'Vitabu vyote' : 'All books'],
+    ['christian', language === 'sw' ? 'Vitabu vya Kikristo' : 'Christian books'],
+    ['history', language === 'sw' ? 'Historia' : 'History'],
+    ['knowledge', language === 'sw' ? 'Maarifa' : 'Knowledge'],
+    ['personal', language === 'sw' ? 'Maendeleo binafsi' : 'Personal development']
+  ];
+
+  const book = libraryOpenBook !== null
+    ? libraryBooks[Number(libraryOpenBook)]
+    : null;
+
+  const isSw = language === 'sw';
+
+  if (book) {
+    const pdfUrl = book.pdf_path || '';
+
+    if (pdfUrl) {
+      return `
+        <section class="section-page">
+          <button class="back-button" id="library-back">
+            ← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}
+          </button>
+
+          <div style="background:linear-gradient(135deg,#173b35,#28745e);color:white;padding:30px 22px;border-radius:18px;margin:18px 0;">
+            <div style="font-size:45px;">📘</div>
+            <h1 style="color:white;margin:12px 0;">${escapeHtml(book.title)}</h1>
+            <p style="color:#e2eee9;">${escapeHtml(book.author || 'Good Time With')}</p>
+          </div>
+
+          <iframe
+            src="${escapeHtml(pdfUrl)}"
+            title="${escapeHtml(book.title)}"
+            style="width:100%;height:75vh;border:1px solid #ddd;border-radius:14px;background:white;"
+          ></iframe>
+
+          <p>
+            <a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noreferrer">
+              ${isSw ? 'Fungua PDF kwenye dirisha jipya' : 'Open PDF in a new window'}
+            </a>
+          </p>
+        </section>
+      `;
+    }
+
+    const content = isSw ? book.sw : book.en;
+
+    const chapters = [...(content || '').matchAll(
+      /<h2>(.*?)<\/h2>([\s\S]*?)(?=<h2>|$)/gi
+    )];
+
+    return `
+      <section class="section-page">
+        <button class="back-button" id="library-back">
+          ← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}
+        </button>
+
+        <div style="background:linear-gradient(135deg,#173b35,#28745e);color:white;padding:32px 24px;border-radius:20px;margin:20px 0;text-align:center;">
+          <div style="font-size:55px;">📚</div>
+          <h1 style="color:white;margin:14px 0 8px;">${escapeHtml(book.title)}</h1>
+          <p style="color:#e2eee9;">${escapeHtml(book.author || 'Good Time With')}</p>
+          <p style="color:#e2eee9;font-size:13px;">
+            ${chapters.length} ${isSw ? 'Sura' : 'Chapters'}
+          </p>
+        </div>
+
+        <div style="background:#f3f7f5;padding:20px;border-radius:16px;margin-bottom:22px;">
+          <h2 style="color:#205b49;margin-top:0;">
+            ${isSw ? 'Yaliyomo katika kitabu' : 'Table of Contents'}
+          </h2>
+          <p style="color:#60736b;font-size:14px;">
+            ${isSw ? 'Chagua sura unayotaka kusoma.' : 'Choose a chapter to read.'}
+          </p>
+
+          ${chapters.length ? chapters.map((chapter, index) => `
+            <a
+              href="#library-chapter-${index}"
+              style="display:block;padding:12px 14px;margin:8px 0;background:white;border-radius:10px;color:#205b49;text-decoration:none;border:1px solid #e0e9e4;"
+            >
+              ${index + 1}. ${chapter[1]}
+            </a>
+          `).join('') : ''}
+        </div>
+
+        <div style="max-width:850px;margin:auto;">
+          ${chapters.length ? chapters.map((chapter, index) => `
+            <details
+              id="library-chapter-${index}"
+              ${index === 0 ? 'open' : ''}
+              style="background:white;border:1px solid #e1e8e3;border-radius:14px;margin:14px 0;overflow:hidden;"
+            >
+              <summary style="padding:18px;background:#f5f8f6;color:#205b49;font-weight:600;cursor:pointer;">
+                ${chapter[1]}
+              </summary>
+
+              <div style="padding:22px;line-height:1.9;color:#35463e;font-size:16px;">
+                ${chapter[2]}
+              </div>
+            </details>
+          `).join('') : `
+            <div style="background:white;padding:22px;border-radius:14px;line-height:1.9;">
+              ${content || ''}
+            </div>
+          `}
+        </div>
+
+        <button class="back-button" id="library-back" style="margin-top:25px;">
+          ← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}
+        </button>
+      </section>
+    `;
+  }
+
+  const filtered = libraryBooks.filter(b =>
+    (libraryCategory === 'all' || b.category === libraryCategory) &&
+    (b.title || '').toLowerCase().includes(librarySearch.toLowerCase())
+  );
+
+  const icons = {
+    christian: '✝️',
+    history: '🏛️',
+    knowledge: '💡',
+    personal: '🌱'
+  };
+
+  return `
+    <section class="section-page">
+      <button class="back-button" data-section="home">← ${t.back}</button>
+
+      <div style="background:linear-gradient(135deg,#173b35,#28745e);color:white;padding:30px 24px;border-radius:20px;margin:20px 0;">
+        <div style="font-size:42px;">📚</div>
+        <h1 style="color:white;margin:10px 0;">
+          ${isSw ? 'Maktaba Yetu' : 'Our Library'}
+        </h1>
+        <p style="color:#e2eee9;">
+          ${isSw ? 'Maarifa, elimu na vitabu vya kujifunza.' : 'Knowledge, education and books for learning.'}
+        </p>
+      </div>
+
+      <input
+        id="library-search"
+        type="search"
+        placeholder="${isSw ? 'Tafuta kitabu...' : 'Search books...'}"
+        value="${escapeHtml(librarySearch)}"
+        style="width:100%;padding:14px;border:1px solid #dce5df;border-radius:12px;margin:10px 0 18px;"
+      >
+
+      <div class="library-categories" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;">
+        ${categories.map(([id, name]) => `
+          <button
+            data-library-category="${id}"
+            class="${libraryCategory === id ? 'selected' : ''}"
+            style="padding:10px 15px;border-radius:25px;border:1px solid #dce5df;cursor:pointer;"
+          >${name}</button>
+        `).join('')}
+      </div>
+
+      <div class="library-books" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;">
+        ${filtered.length ? filtered.map(b => `
+          <button
+            class="service-card"
+            data-library-book="${libraryBooks.indexOf(b)}"
+            style="text-align:left;padding:20px;border-radius:16px;min-height:190px;border:1px solid #e0e8e2;background:white;cursor:pointer;"
+          >
+            <div style="background:linear-gradient(135deg,#173b35,#39856b);height:95px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:15px;">
+              ${b.pdf_path ? '📕' : (icons[b.category] || '📚')}
+            </div>
+
+            <span class="service-title" style="display:block;font-weight:700;margin-bottom:8px;">
+              ${escapeHtml(b.title)}
+            </span>
+
+            <span class="service-desc" style="display:block;color:#718078;font-size:13px;">
+              ${isSw ? 'Fungua kitabu na usome sura zake' : 'Open the book and read its chapters'}
+            </span>
+          </button>
+        `).join('') : `
+          <p>${isSw ? 'Hakuna kitabu kilichopatikana.' : 'No books found.'}</p>
+        `}
+      </div>
+    </section>
+  `;
+}
+
+function renderLearning(t) {
+  const categories = [
+    ['all', language === 'sw' ? 'Masomo yote' : 'All lessons'],
+    ['technology', language === 'sw' ? 'Teknolojia' : 'Technology'],
+    ['business', language === 'sw' ? 'Biashara' : 'Business'],
+    ['life', language === 'sw' ? 'Maisha' : 'Life'],
+    ['relationships', language === 'sw' ? 'Mahusiano' : 'Relationships']
+  ];
+
+  const article = learningArticles.find(a => a.id === learningOpenArticle);
+
+  if (article) {
+    return `<section class="section-page">
+      <button class="back-button" id="learning-back">← ${language === 'sw' ? 'Rudi kwenye masomo' : 'Back to lessons'}</button>
+      <h1>${language === 'sw' ? article.title : article.enTitle}</h1>
+      <div class="building-panel"><p>${language === 'sw' ? article.sw : article.en}</p></div>
+    </section>`;
+  }
+
+  const filtered = learningArticles.filter(a =>
+    (learningCategory === 'all' || a.category === learningCategory) &&
+    (language === 'sw' ? a.title : a.enTitle).toLowerCase().includes(learningSearch.toLowerCase())
+  );
+
+  return `<section class="section-page">
+    <button class="back-button" data-section="home">← ${t.back}</button>
+    <h1>${language === 'sw' ? 'Kujifunza' : 'Learning'}</h1>
+    <p>${language === 'sw' ? 'Chagua somo na ujifunze.' : 'Choose a lesson and learn.'}</p>
+    <input id="learning-search" type="search" placeholder="${language === 'sw' ? 'Tafuta somo...' : 'Search lessons...'}" value="${escapeHtml(learningSearch)}">
+    <div class="library-categories">
+      ${categories.map(([id,name]) => `<button data-learning-category="${id}" class="${learningCategory === id ? 'selected' : ''}">${name}</button>`).join('')}
+    </div>
+    <div class="library-books">
+      ${filtered.length ? filtered.map(a => `
+        <button class="service-card" data-learning-article="${a.id}">
+          <span class="service-icon">📘</span>
+          <span class="service-title">${language === 'sw' ? a.title : a.enTitle}</span>
+          <span class="service-desc">${language === 'sw' ? 'Fungua na usome' : 'Open and read'}</span>
+        </button>`).join('') : `<p>${language === 'sw' ? 'Hakuna somo lililopatikana.' : 'No lessons found.'}</p>`}
+    </div>
+  </section>`;
+}
+
+/* ADMIN LOGIN */
+
+function renderAdmin() {
+  return `
+    <section class="section-page">
+      <div class="section-symbol">🔐</div>
+      <h1>Admin Login</h1>
+      <p>Good Time With Administration</p>
+      <form id="admin-login-form">
+        <input id="admin-email" type="email" placeholder="Admin email" required>
+        <input id="admin-password" type="password" placeholder="Password" required>
+        <button type="submit">Ingia</button>
+      </form>
+      <p id="admin-message">${escapeHtml(adminLoginMessage)}</p>
+    </section>`;
+}
+
+/* ADMIN DASHBOARD */
+
+const adminTabs = [
+  ['books', '📚 Vitabu'],
+  ['lessons', '🎓 Masomo'],
+  ['advice', '💡 Ushauri'],
+  ['community', '🤝 Jamii']
+];
+
+function getAdminTable() {
+  return {
+    books: 'library_books',
+    lessons: 'learning_lessons',
+    advice: 'advice_posts',
+    community: 'community_questions'
+  }[adminTab];
+}
+
+function renderAdminDashboard() {
+  const current = adminRows.find(row => row.id === adminEditingId);
+  const tabs = adminTabs.map(([id,label]) =>
+    `<button type="button" data-admin-tab="${id}" class="${adminTab === id ? 'selected' : ''}">${label}</button>`
+  ).join('');
+
+  let form = '';
+
+  if (adminTab === 'books') {
+    form = `
+      <h3>${current ? 'Hariri kitabu' : 'Ongeza kitabu'}</h3>
+      <form id="admin-content-form">
+        <label>Jina la kitabu</label>
+        <input name="title" required value="${escapeHtml(current?.title || '')}">
+        <label>Mwandishi</label>
+        <input name="author" value="${escapeHtml(current?.author || '')}">
+        <label>Category</label>
+        <select name="category">
+          <option value="christian" ${current?.category === 'christian' ? 'selected' : ''}>Christian</option>
+          <option value="history" ${current?.category === 'history' ? 'selected' : ''}>History</option>
+          <option value="knowledge" ${current?.category === 'knowledge' ? 'selected' : ''}>Knowledge</option>
+          <option value="personal" ${current?.category === 'personal' ? 'selected' : ''}>Personal Development</option>
+        </select>
+        <label>Maelezo</label>
+        <textarea name="description" rows="3">${escapeHtml(current?.description || '')}</textarea>
+        <label>Lugha</label>
+        <select name="language">
+          <option value="sw" ${current?.language === 'sw' ? 'selected' : ''}>Kiswahili</option>
+          <option value="en" ${current?.language === 'en' ? 'selected' : ''}>English</option>
+        </select>
+        <label>PDF ya kitabu ${current?.pdf_path ? '(PDF ipo tayari; chagua nyingine kubadilisha)' : ''}</label>
+        <input name="pdf" type="file" accept="application/pdf">
+        <label><input name="published" type="checkbox" ${current?.published ? 'checked' : ''}> Chapisha kwa watumiaji</label>
+        <button type="submit">${current ? 'Hifadhi mabadiliko' : 'Hifadhi kitabu'}</button>
+        ${current ? '<button type="button" data-admin-cancel>Ghairi</button>' : ''}
+      </form>
+      <p class="admin-note">Chapisha PDF tu ambazo una ruhusa au leseni ya kuzisambaza.</p>`;
+  }
+
+  if (adminTab === 'lessons') {
+    form = `
+      <h3>${current ? 'Hariri somo' : 'Ongeza somo'}</h3>
+      <form id="admin-content-form">
+        <label>Kichwa cha somo</label>
+        <input name="title" required value="${escapeHtml(current?.title || '')}">
+        <label>Kategoria</label>
+        <select name="category">
+          <option value="technology" ${current?.category === 'technology' ? 'selected' : ''}>Teknolojia</option>
+          <option value="business" ${current?.category === 'business' ? 'selected' : ''}>Biashara</option>
+          <option value="life" ${current?.category === 'life' ? 'selected' : ''}>Maisha</option>
+          <option value="relationships" ${current?.category === 'relationships' ? 'selected' : ''}>Mahusiano</option>
+        </select>
+        <label>Maudhui ya somo</label>
+        <textarea name="content" rows="8" required>${escapeHtml(current?.content || '')}</textarea>
+        <label>Lugha</label>
+        <select name="language">
+          <option value="sw" ${current?.language === 'sw' ? 'selected' : ''}>Kiswahili</option>
+          <option value="en" ${current?.language === 'en' ? 'selected' : ''}>English</option>
+        </select>
+        <label><input name="published" type="checkbox" ${current?.published ? 'checked' : ''}> Chapisha kwa watumiaji</label>
+        <button type="submit">${current ? 'Hifadhi mabadiliko' : 'Hifadhi somo'}</button>
+        ${current ? '<button type="button" data-admin-cancel>Ghairi</button>' : ''}
+      </form>`;
+  }
+
+  if (adminTab === 'advice') {
+    form = `
+      <h3>${current ? 'Hariri ushauri' : 'Ongeza ushauri'}</h3>
+      <form id="admin-content-form">
+        <label>Swali / Mada</label>
+        <textarea name="question" rows="3" required>${escapeHtml(current?.question || '')}</textarea>
+        <label>Jibu / Ushauri</label>
+        <textarea name="answer" rows="7" required>${escapeHtml(current?.answer || '')}</textarea>
+        <label>Lugha</label>
+        <select name="language">
+          <option value="sw" ${current?.language === 'sw' ? 'selected' : ''}>Kiswahili</option>
+          <option value="en" ${current?.language === 'en' ? 'selected' : ''}>English</option>
+        </select>
+        <label><input name="published" type="checkbox" ${current?.published ? 'checked' : ''}> Chapisha kwa watumiaji</label>
+        <button type="submit">${current ? 'Hifadhi mabadiliko' : 'Hifadhi ushauri'}</button>
+        ${current ? '<button type="button" data-admin-cancel>Ghairi</button>' : ''}
+      </form>`;
+  }
+
+  if (adminTab === 'community') {
+    form = `<h3>Maswali ya jamii</h3><p>Idhinisha maswali yanayofaa kabla hayajaonekana kwa watumiaji.</p>`;
+  }
+
+  let records = '';
+
+  if (adminTab === 'community') {
+    records = adminRows.length ? adminRows.map(row => `
+      <article class="building-panel">
+        <p><strong>${escapeHtml(row.nickname || 'Mgeni')}</strong></p>
+        <p>${escapeHtml(row.question)}</p>
+        <p>Status: <strong>${escapeHtml(row.status || 'pending')}</strong></p>
+        <div class="admin-actions">
+          <button type="button" data-community-action="approved" data-id="${row.id}">Idhinisha</button>
+          <button type="button" data-community-action="rejected" data-id="${row.id}">Kataa</button>
+          <button type="button" data-community-delete="${row.id}">Futa</button>
+        </div>
+        <form data-community-reply="${row.id}">
+          <input name="nickname" placeholder="Jina la Admin" value="Admin" required>
+          <textarea name="reply" rows="2" placeholder="Andika jibu..." required></textarea>
+          <button type="submit">Tuma jibu</button>
+        </form>
+      </article>`).join('') : '<p>Hakuna maswali yaliyopatikana.</p>';
+  } else {
+    records = adminRows.length ? adminRows.map(row => {
+      const title = row.title || row.question || 'Bila kichwa';
+      const description = row.description || row.content || row.answer || '';
+      return `
+        <article class="building-panel">
+          <h3>${escapeHtml(title)}</h3>
+          <p>${escapeHtml(description).slice(0, 240)}</p>
+          <p>Status: <strong>${row.published ? 'Imechapishwa' : 'Haijachapishwa'}</strong></p>
+          <div class="admin-actions">
+            <button type="button" data-admin-edit="${row.id}">Hariri</button>
+            <button type="button" data-admin-delete="${row.id}">Futa</button>
+          </div>
+        </article>`;
+    }).join('') : '<p>Bado hakuna taarifa. Tumia fomu kuongeza taarifa mpya.</p>';
+  }
+
+  return `
+    <section class="section-page admin-dashboard">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">GOOD TIME WITH</span>
+          <h1>Admin Dashboard</h1>
+          <p>Karibu, ${escapeHtml(adminUser?.email || 'Admin')}</p>
+        </div>
+        <button type="button" id="admin-logout">Toka</button>
+      </div>
+      <div class="library-categories admin-tabs">${tabs}</div>
+      <p id="admin-status">${escapeHtml(adminStatus || (adminLoading ? 'Inapakia...' : ''))}</p>
+      ${form}
+      <div class="admin-records">
+        <h2>${adminTab === 'books' ? 'Vitabu vilivyopo' : adminTab === 'lessons' ? 'Masomo yaliyopo' : adminTab === 'advice' ? 'Ushauri uliopo' : 'Maswali ya jamii'}</h2>
+        ${adminLoading ? '<p>Inapakia taarifa...</p>' : records}
+      </div>
+    </section>`;
+}
+
+async function loadAdminRows() {
+  if (!adminUser || adminLoading) return;
+
+  adminLoading = true;
+  adminRows = [];
+  render();
+
+  const table = getAdminTable();
+  let result;
+
+  if (adminTab === 'community') {
+    result = await supabase.from(table).select('*').order('created_at', { ascending: false });
+  } else {
+    result = await supabase.from(table).select('*').order('created_at', { ascending: false });
+  }
+
+  adminLoading = false;
+
+  if (result.error) {
+    adminStatus = 'Imeshindikana kupakia taarifa: ' + result.error.message;
+  } else {
+    adminRows = result.data || [];
+    adminStatus = '';
+  }
+
+  render();
+}
+
+async function saveAdminContent(form) {
+  const data = new FormData(form);
+  const table = getAdminTable();
+  const published = data.get('published') === 'on';
+  let record = { published };
+
+  if (adminTab === 'books') {
+    record = {
+      title: data.get('title'),
+      author: data.get('author'),
+      category: data.get('category'),
+      description: data.get('description'),
+      language: data.get('language'),
+      published
+    };
+
+    const file = data.get('pdf');
+
+    if (file && file.size > 0) {
+      if (file.type !== 'application/pdf') {
+        adminStatus = 'Tafadhali chagua PDF pekee.';
+        render();
+        return;
+      }
+
+      const filePath = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const upload = await supabase.storage.from('library-pdfs').upload(filePath, file);
+
+      if (upload.error) {
+        adminStatus = 'PDF haikupakiwa: ' + upload.error.message;
+        render();
+        return;
+      }
+
+      const { data: publicData } = supabase.storage.from('library-pdfs').getPublicUrl(filePath);
+      record.pdf_path = publicData.publicUrl;
+    } else if (adminEditingId) {
+      record.pdf_path = adminRows.find(row => row.id === adminEditingId)?.pdf_path || null;
+    }
+  }
+
+  if (adminTab === 'lessons') {
+    record = {
+      title: data.get('title'),
+      category: data.get('category'),
+      content: data.get('content'),
+      language: data.get('language'),
+      published
+    };
+  }
+
+  if (adminTab === 'advice') {
+    record = {
+      question: data.get('question'),
+      answer: data.get('answer'),
+      language: data.get('language'),
+      published
+    };
+  }
+
+  let result;
+
+  if (adminEditingId) {
+    result = await supabase.from(table).update(record).eq('id', adminEditingId);
+  } else {
+    result = await supabase.from(table).insert(record);
+  }
+
+  if (result.error) {
+    adminStatus = 'Imeshindikana kuhifadhi: ' + result.error.message;
+  } else {
+    adminStatus = 'Taarifa imehifadhiwa kikamilifu.';
+    adminEditingId = null;
+  }
+
+  await loadAdminRows();
+}
+
+async function deleteAdminRecord(id) {
+  if (!confirm('Una uhakika unataka kufuta taarifa hii?')) return;
+
+  const { error } = await supabase.from(getAdminTable()).delete().eq('id', id);
+
+  if (error) {
+    adminStatus = 'Imeshindikana kufuta: ' + error.message;
+  } else {
+    adminStatus = 'Taarifa imefutwa.';
+    adminEditingId = null;
+  }
+
+  await loadAdminRows();
+}
+
+async function updateCommunityStatus(id, status) {
+  const { error } = await supabase
+    .from('community_questions')
+    .update({ status })
+    .eq('id', id);
+
+  adminStatus = error ? 'Imeshindikana kubadilisha status: ' + error.message : 'Status imebadilishwa.';
+  await loadAdminRows();
+}
+
+async function deleteCommunityQuestion(id) {
+  if (!confirm('Una uhakika unataka kufuta swali hili?')) return;
+
+  const { error } = await supabase.from('community_questions').delete().eq('id', id);
+
+  adminStatus = error ? 'Imeshindikana kufuta swali: ' + error.message : 'Swali limefutwa.';
+  await loadAdminRows();
+}
+
+async function replyToCommunity(form, questionId) {
+  const data = new FormData(form);
+
+  const { error } = await supabase.from('community_replies').insert({
+    question_id: questionId,
+    nickname: data.get('nickname'),
+    reply: data.get('reply'),
+    status: 'approved'
+  });
+
+  adminStatus = error ? 'Jibu halikutumwa: ' + error.message : 'Jibu limetumwa.';
+  await loadAdminRows();
+}
+
+/* MAIN RENDER */
+
+function render() {
+  const app = document.querySelector('#app');
+  const t = copy[language];
+
+  const cards = Object.entries(sections).map(([id, s]) => `
+    <button class="service-card" data-section="${id}">
+      <span class="service-icon">${s.icon}</span>
+      <span class="service-title">${s[language]}</span>
+      <span class="service-desc">${language === 'sw' ? s.swDesc : s.enDesc}</span>
+      <span class="card-arrow">↗</span>
+    </button>`).join('');
+
+  let content;
+
+  if (active === 'admin') {
+    content = renderAdmin();
+  } else if (active === 'admin-dashboard') {
+    content = renderAdminDashboard();
+  } else if (active === 'home') {
+    content = `<section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">GOOD TIME WITH</span>
+        <h1>${t.welcome}</h1>
+        <p>${t.intro}</p>
+        <a class="hero-link" href="#services">${t.explore} <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="book">📖</div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div></div>
+    </section>
+    <section id="services" class="services-section">
+      <div class="section-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h2>${t.explore}</h2></div></div>
+      <div class="service-grid">${cards}</div>
+    </section>`;
+  } else if (active === 'bible') {
+    content = renderBible(t);
+  } else if (active === 'library') {loadLibraryBooks();
+    content = renderLibrary(t);
+ } else if (active === 'learning') {
+    content = renderLearning(t);
+} else if (active === 'space' && currentUser) {
+  content = `
+    <section class="section-page">
+      <div class="section-symbol">👤</div>
+      <h1>${language === 'sw' ? 'Karibu kwenye Sehemu Yangu' : 'Welcome to My Space'}</h1>
+      <p>${currentUser.email}</p>
+
+      <div class="building-panel">
+        <h2>${language === 'sw' ? 'Akaunti Yangu' : 'My Account'}</h2>
+        <p>${language === 'sw' ? 'Umeingia kikamilifu.' : 'You are successfully signed in.'}</p>
+        <button id="user-logout-button">
+          ${language === 'sw' ? 'Toka kwenye akaunti' : 'Sign Out'}
+        </button>
+      </div>
+    </section>
+  `;
+
+} else if (active === 'space') {
+
+  if (isPasswordRecovery) {
+    content = `
+      <section class="section-page">
+        <h1>Reset Password</h1>
+        <p>Weka nenosiri lako jipya.</p>
+
+        <form id="user-reset-form" class="building-panel">
+          <input id="user-new-password" type="password"
+            placeholder="Nenosiri jipya" minlength="6" required>
+          <button type="submit">Badilisha Nenosiri</button>
+        </form>
+
+        <p id="user-auth-message"></p>
+      </section>
+    `;
+
+  } else if (currentUser) {
+    content = `
+      <section class="section-page">
+        <div class="section-symbol">👤</div>
+        <h1>${language === 'sw' ? 'Karibu Sehemu Yangu' : 'Welcome to My Space'}</h1>
+
+        <div class="building-panel">
+          <h2>${language === 'sw' ? 'Akaunti Yangu' : 'My Account'}</h2>
+          <p>${currentUser.email}</p>
+          <p>${language === 'sw' ? 'Umeingia kikamilifu.' : 'You are signed in.'}</p>
+
+          <button id="user-logout-button">
+            ${language === 'sw' ? 'Toka kwenye akaunti' : 'Log Out'}
+          </button>
+        </div>
+      </section>
+    `;
+
+  } else {
+    content = `
+      <section class="section-page">
+        <div class="section-symbol">👤</div>
+        <h1>${language === 'sw' ? 'Sehemu Yangu' : 'My Space'}</h1>
+
+        <div class="building-panel">
+          <h2>${language === 'sw' ? 'Ingia kwenye akaunti' : 'Sign In'}</h2>
+
+          <form id="user-login-form">
+            <input id="user-login-email" type="email"
+              placeholder="Email" required>
+            <input id="user-login-password" type="password"
+              placeholder="${language === 'sw' ? 'Nywila' : 'Password'}" required>
+
+            <button type="submit">Sign In / Ingia</button>
+          </form>
+
+          <p>
+            <a href="#" id="forgot-password-link">
+              ${language === 'sw' ? 'Umesahau nenosiri?' : 'Forgot Password?'}
+            </a>
+          </p>
+
+          <form id="forgot-password-form" style="display:none;">
+            <input id="forgot-password-email" type="email"
+              placeholder="Email yako" required>
+            <button type="submit">Tuma link ya kubadilisha nenosiri</button>
+          </form>
+        </div>
+
+        <div class="building-panel">
+          <h2>${language === 'sw' ? 'Tengeneza akaunti mpya' : 'Create Account'}</h2>
+
+          <form id="user-signup-form">
+            <input id="user-signup-name" type="text"
+              placeholder="${language === 'sw' ? 'Jina lako kamili' : 'Full name'}" required>
+
+            <input id="user-signup-email" type="email"
+              placeholder="Email" required>
+
+            <input id="user-signup-password" type="password"
+              minlength="6"
+              placeholder="${language === 'sw' ? 'Tengeneza nywila (angalau herufi 6)' : 'Create password (at least 6 characters)'}"
+              required>
+
+            <button type="submit">Sign Up / Jisajili</button>
+          </form>
+        </div>
+
+        <p id="user-auth-message"></p>
+      </section>
+    `;
+  }
+}
+
+  app.innerHTML = `
+    <header class="topbar">
+      <button class="brand" data-section="home" aria-label="Good Time With home">
+        <span class="brand-mark">G</span>
+        <span class="brand-name">Good Time <b>With</b><small>${t.tagline}</small></span>
+      </button>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button data-section="home" class="${active === 'home' ? 'selected' : ''}">${t.home}</button>
+        ${Object.entries(sections).map(([id,s]) => `<button data-section="${id}" class="${active === id ? 'selected' : ''}">${s[language]}</button>`).join('')}
+      </nav>
+      ${active.startsWith('admin') ? '' : `<button id="language" class="language-button" aria-label="Change language">${language === 'sw' ? 'SW' : 'EN'} <span>⌄</span></button>`}
+    </header>
+    <main>${content}</main>
+    <footer><span>© ${new Date().getFullYear()} Good Time With</span><span>${t.footer}</span></footer>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button data-section="home" class="${active === 'home' ? 'selected' : ''}"><span>⌂</span>${t.home}</button>
+      <button data-section="bible" class="${active === 'bible' ? 'selected' : ''}"><span>📖</span>${sections.bible[language]}</button>
+      <button data-section="library" class="${active === 'library' ? 'selected' : ''}"><span>📚</span>${sections.library[language]}</button>
+      <button data-section="community" class="${active === 'community' ? 'selected' : ''}"><span>🤝</span>${sections.community[language]}</button>
+      <button data-section="space" class="${active === 'space' ? 'selected' : ''}"><span>🔖</span>${sections.space[language]}</button>
+    </nav>`;
+
+  bindBibleControls();
+
+  /* ADMIN LOGIN EVENTS */
+  if (active === 'admin') {
+    const form = document.querySelector('#admin-login-form');
+
+    if (form) {
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        const email = document.querySelector('#admin-email').value;
+        const password = document.querySelector('#admin-password').value;
+        const message = document.querySelector('#admin-message');
+
+        message.textContent = 'Inaingia...';
+
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+        if (error) {
+          message.textContent = 'Kosa: ' + error.message;
+          return;
+        }
+
+        const { data: admin, error: adminError } = await supabase
+          .from('admin_users')
+          .select('user_id')
+          .eq('user_id', data.user.id)
+          .maybeSingle();
+
+        if (adminError || !admin) {
+          await supabase.auth.signOut();
+          message.textContent = 'Kosa la Admin: ' + (adminError?.message || 'Rekodi haijapatikana');
+return;
+        }
+
+        adminUser = data.user;
+        adminStatus = '';
+        adminTab = 'books';
+        adminEditingId = null;
+        active = 'admin-dashboard';
+        render();
+        loadAdminRows();
+      });
+    }
+  }
+
+ 
+/* USER AUTHENTICATION EVENTS */
+
+if (active === 'space') {
+
+  const message = app.querySelector('#user-auth-message');
+
+  // SIGN IN
+  const loginForm = app.querySelector('#user-login-form');
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const email = app.querySelector('#user-login-email').value.trim();
+      const password = app.querySelector('#user-login-password').value;
+
+      message.textContent = 'Inaingia...';
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = 'Imeshindikana kuingia: ' + error.message;
+        return;
+      }
+
+      currentUser = data.user;
+      isPasswordRecovery = false;
+      render();
+    });
+  }
+
+  // SIGN UP
+  const signupForm = app.querySelector('#user-signup-form');
+
+  if (signupForm) {
+    signupForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const fullName = app.querySelector('#user-signup-name').value.trim();
+      const email = app.querySelector('#user-signup-email').value.trim();
+      const password = app.querySelector('#user-signup-password').value;
+
+      message.textContent = 'Tunasajili akaunti...';
+
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName }
+        }
+      });
+
+      if (error) {
+        message.textContent = 'Usajili umeshindikana: ' + error.message;
+        return;
+      }
+
+      currentUser = data.session ? data.user : null;
+
+      if (data.session) {
+        render();
+      } else {
+        message.textContent =
+          'Akaunti imetengenezwa. Tafadhali thibitisha email yako.';
+      }
+    });
+  }
+
+  // FORGOT PASSWORD: SHOW FORM
+  const forgotLink = app.querySelector('#forgot-password-link');
+  const forgotForm = app.querySelector('#forgot-password-form');
+
+  if (forgotLink && forgotForm) {
+    forgotLink.addEventListener('click', event => {
+      event.preventDefault();
+      forgotForm.style.display = 'block';
+    });
+  }
+
+  // SEND PASSWORD RESET EMAIL
+  if (forgotForm) {
+    forgotForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const email = app.querySelector('#forgot-password-email').value.trim();
+
+      message.textContent = 'Tunatuma link ya kubadilisha nenosiri...';
+
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+      });
+
+      if (error) {
+        message.textContent = 'Imeshindikana: ' + error.message;
+        return;
+      }
+
+      message.textContent =
+        'Link ya kubadilisha nenosiri imetumwa. Angalia email yako.';
+    });
+  }
+
+  // SAVE NEW PASSWORD
+  const resetForm = app.querySelector('#user-reset-form');
+
+  if (resetForm) {
+    resetForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const password = app.querySelector('#user-new-password').value;
+
+      message.textContent = 'Tunabadilisha nenosiri...';
+
+      const { error } = await supabase.auth.updateUser({
+        password
+      });
+
+      if (error) {
+        message.textContent = 'Imeshindikana: ' + error.message;
+        return;
+      }
+
+      isPasswordRecovery = false;
+      message.textContent = 'Nenosiri limebadilishwa kikamilifu.';
+      render();
+    });
+  }
+
+  // LOG OUT
+  const logoutButton = app.querySelector('#user-logout-button');
+
+  if (logoutButton) {
+    logoutButton.addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        alert('Imeshindikana kutoka: ' + error.message);
+        return;
+      }
+
+      currentUser = null;
+      isPasswordRecovery = false;
+      active = 'space';
+      render();
+    });
+  }
+}
+ /* ADMIN DASHBOARD EVENTS */
+  if (active === 'admin-dashboard') {
+    const logout = document.querySelector('#admin-logout');
+
+    if (logout) {
+      logout.addEventListener('click', async () => {
+        await supabase.auth.signOut();
+        adminUser = null;
+        adminRows = [];
+        adminEditingId = null;
+        active = 'admin';
+        render();
+      });
+    }
+
+    app.querySelectorAll('[data-admin-tab]').forEach(button => {
+      button.addEventListener('click', () => {
+        adminTab = button.dataset.adminTab;
+        adminRows = [];
+        adminEditingId = null;
+        adminStatus = '';
+        render();
+        loadAdminRows();
+      });
+    });
+
+    const contentForm = document.querySelector('#admin-content-form');
+
+    if (contentForm) {
+      contentForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const submitButton = contentForm.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
+        adminStatus = 'Inahifadhi...';
+        await saveAdminContent(contentForm);
+      });
+    }
+
+    app.querySelectorAll('[data-admin-edit]').forEach(button => {
+      button.addEventListener('click', () => {
+        adminEditingId = button.dataset.adminEdit;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-admin-delete]').forEach(button => {
+      button.addEventListener('click', () => deleteAdminRecord(button.dataset.adminDelete));
+    });
+
+    app.querySelectorAll('[data-admin-cancel]').forEach(button => {
+      button.addEventListener('click', () => {
+        adminEditingId = null;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-community-action]').forEach(button => {
+      button.addEventListener('click', () => {
+        updateCommunityStatus(button.dataset.id, button.dataset.communityAction);
+      });
+    });
+
+    app.querySelectorAll('[data-community-delete]').forEach(button => {
+      button.addEventListener('click', () => deleteCommunityQuestion(button.dataset.communityDelete));
+    });
+
+    app.querySelectorAll('[data-community-reply]').forEach(form => {
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        replyToCommunity(form, form.dataset.communityReply);
+      });
+    });
+  }
+
+  /* LIBRARY EVENTS */
+  if (active === 'library') {
+    app.querySelectorAll('[data-library-category]').forEach(button => {
+      button.addEventListener('click', () => {
+        libraryCategory = button.dataset.libraryCategory;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-library-book]').forEach(button => {
+      button.addEventListener('click', () => {
+        libraryOpenBook = Number(button.dataset.libraryBook);
+        render();
+      });
+    });
+
+    const search = app.querySelector('#library-search');
+
+    if (search) {
+      search.addEventListener('input', () => {
+        librarySearch = search.value;
+        const position = search.selectionStart;
+        render();
+        const nextSearch = app.querySelector('#library-search');
+        nextSearch.focus();
+        nextSearch.setSelectionRange(position, position);
+      });
+    }
+
+    const back = app.querySelector('#library-back');
+
+    if (back) {
+      back.addEventListener('click', () => {
+        libraryOpenBook = null;
+        render();
+      });
+    }
+  }
+
+  /* LEARNING EVENTS */
+  if (active === 'learning') {
+    app.querySelectorAll('[data-learning-category]').forEach(button => {
+      button.addEventListener('click', () => {
+        learningCategory = button.dataset.learningCategory;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-learning-article]').forEach(button => {
+      button.addEventListener('click', () => {
+        learningOpenArticle = Number(button.dataset.learningArticle);
+        render();
+      });
+    });
+
+    const search = app.querySelector('#learning-search');
+
+    if (search) {
+      search.addEventListener('input', () => {
+        learningSearch = search.value;
+        const position = search.selectionStart;
+        render();
+        const nextSearch = app.querySelector('#learning-search');
+        nextSearch.focus();
+        nextSearch.setSelectionRange(position, position);
+      });
+    }
+
+    const back = app.querySelector('#learning-back');
+
+    if (back) {
+      back.addEventListener('click', () => {
+        learningOpenArticle = null;
+        render();
+      });
+    }
+  }
+
+  /* GENERAL NAVIGATION */
+  app.querySelectorAll('[data-section]').forEach(button => {
+    button.addEventListener('click', () => {
+      active = button.dataset.section;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const languageButton = app.querySelector('#language');
+
+  if (languageButton) {
+    languageButton.addEventListener('click', () => {
+      language = language === 'sw' ? 'en' : 'sw';
+      localStorage.setItem('gtw-language', language);
+      render();
+    });
+  }
+
+render();
+
+function renderAdvice(t) {
+  const isSw = language === 'sw';
+
+  setTimeout(() => loadAdvice(), 300);
+
+  return `
+    <section class="section-page">
+      <button class="back-button" data-section="home">
+        ← ${isSw ? 'Rudi mwanzo' : 'Back home'}
+      </button>
+
+      <div class="section-symbol">💡</div>
+      <h1>${isSw ? 'Ushauri na Mwongozo' : 'Advice & Guidance'}</h1>
+      <p class="section-description">
+        ${isSw
+          ? 'Soma ushauri na pata mwongozo kuhusu maisha, kazi, biashara, mahusiano na mambo mengine.'
+          : 'Read advice and get guidance about life, work, business, relationships and more.'}
+      </p>
+
+      <div id="advice-list">
+        <p>${isSw ? 'Inapakia ushauri...' : 'Loading advice...'}</p>
+      </div>
+    </section>
+  `;
+}
+
+async function loadAdvice() {
+  const list = document.getElementById('advice-list');
+  if (!list) return;
+
+  const isSw = language === 'sw';
+
+  try {
+    const { data, error } = await supabase
+      .from('advice')
+      .select('*')
+      .eq('published', true)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const items = (data || []).filter(item =>
+      item.language === language || !item.language
+    );
+
+    if (items.length === 0) {
+      list.innerHTML = `
+        <div class="building-panel">
+          <h2>${isSw ? 'Hakuna ushauri bado' : 'No advice yet'}</h2>
+          <p>${isSw ? 'Hakuna ushauri uliochapishwa.' : 'No published advice yet.'}</p>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = items.map(item => `
+      <article class="building-panel" style="margin:16px 0;padding:20px;">
+        <h2>${escapeHtml(item.question || '')}</h2>
+        <p>${escapeHtml(item.answer || '')}</p>
+      </article>
+    `).join('');
+
+  } catch (error) {
+    console.error('Advice loading error:', error);
+    list.innerHTML = `
+      <div class="building-panel">
+        <h2>${isSw ? 'Imeshindikana kupakia ushauri' : 'Could not load advice'}</h2>
+        <p>${escapeHtml(error.message || 'Unknown error')}</p>
+      </div>`;
+  }
+}
+
+
+async function initializeApp() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (!error) {
+    currentUser = data.session?.user || null;
+  }
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    currentUser = session?.user || null;
+
+    if (event === 'PASSWORD_RECOVERY') {
+      isPasswordRecovery = true;
+      active = 'space';
+      render();
+    }
+
+    if (event === 'SIGNED_OUT') {
+      isPasswordRecovery = false;
+
+      if (active === 'space') {
+        render();
+      }
+    }
+  });
+
+  render();
+}
+
+initializeApp();
