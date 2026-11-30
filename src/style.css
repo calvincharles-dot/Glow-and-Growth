@@ -231,3 +231,34 @@ footer{background:#edf2ef;color:#59696d;font-family:'Source Sans 3',sans-serif;f
   .mobile-nav button{font-family:'Atkinson Hyperlegible',sans-serif;color:#58696d;font-size:10px}
   .mobile-nav button.selected{background:#e8f0ef;color:#294f55}
 }
+
+
+/* OPTIONAL DARK MODE — soft charcoal surfaces with low-glare text */
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e5eceb;--muted:#b2c0c0;--green:#8bb9b1;--green-dark:#c0d9d4;--mint:#293b3d;--line:#3a4b4d;--surface:#202d30;--shadow:0 8px 26px rgba(0,0,0,.22)}
+:root[data-theme="dark"],:root[data-theme="dark"] body{background:#172225;color:#e5eceb}
+:root[data-theme="dark"] .topbar{background:rgba(27,40,43,.97);border-bottom-color:#354649}
+:root[data-theme="dark"] .brand-name,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .section-page h1,:root[data-theme="dark"] .bible-heading h1,:root[data-theme="dark"] .service-title,:root[data-theme="dark"] .community-compose h2,:root[data-theme="dark"] .community-question h3{color:#e5eceb}
+:root[data-theme="dark"] .desktop-nav button{color:#c1cecc}
+:root[data-theme="dark"] .desktop-nav button:hover,:root[data-theme="dark"] .desktop-nav button.selected{background:#293b3d;color:#d6e8e4}
+:root[data-theme="dark"] .service-card,:root[data-theme="dark"] .building-panel,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .card,:root[data-theme="dark"] .bible-chapter-content{background:#202d30;border-color:#3a4b4d;color:#e5eceb}
+:root[data-theme="dark"] .service-desc,:root[data-theme="dark"] .section-page>p,:root[data-theme="dark"] .section-description,:root[data-theme="dark"] .bible-heading p{color:#b2c0c0}
+:root[data-theme="dark"] .service-icon,:root[data-theme="dark"] .section-page details summary,:root[data-theme="dark"] .community-reply{background:#293b3d!important;color:#dce8e6!important}
+:root[data-theme="dark"] .section-page details,:root[data-theme="dark"] .section-page details>div{background:#202d30!important;color:#dce8e6!important;border-color:#3a4b4d!important}
+:root[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] #library-search,:root[data-theme="dark"] #learning-search{background:#202d30;color:#e5eceb;border-color:#46595b}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#9aabaa}
+:root[data-theme="dark"] .back-button,:root[data-theme="dark"] .language-button,:root[data-theme="dark"] .reader-actions button,:root[data-theme="dark"] .library-categories button{background:#263639;color:#dce8e6;border-color:#46595b}
+:root[data-theme="dark"] .library-categories button.selected{background:#344d4d;color:#eff8f5}
+:root[data-theme="dark"] .bible-text p{color:#e0e9e7}
+:root[data-theme="dark"] .offline-pill{background:#293f40;color:#c4e2dc}
+:root[data-theme="dark"] .bible-download-panel{background:#202d30;border-color:#526b68}
+:root[data-theme="dark"] footer{background:#1c292c;color:#aebdbc;border-top-color:#354649}
+:root[data-theme="dark"] .admin-records article{background:#202d30;border-color:#3a4b4d}
+:root[data-theme="dark"] .admin-actions button{background:#293b3d;color:#dce8e6;border-color:#46595b}
+:root[data-theme="dark"] .mobile-nav{background:rgba(27,40,43,.98);border-color:#3a4b4d}
+:root[data-theme="dark"] .mobile-nav button{color:#b8c7c5}
+:root[data-theme="dark"] .mobile-nav button.selected{background:#344d4d;color:#eff8f5}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.theme-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:600 14px 'Atkinson Hyperlegible','Source Sans 3',sans-serif;cursor:pointer}
+.theme-button:hover{border-color:#789b98}
+:root[data-theme="dark"] .theme-button{background:#263639;color:#e5eceb;border-color:#46595b}
+@media(max-width:700px){.topbar-actions{gap:5px}.theme-button{min-height:38px;padding:7px 9px;font-size:12px}}
