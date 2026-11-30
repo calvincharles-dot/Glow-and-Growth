@@ -1615,11 +1615,7 @@ function renderLibrary(t) {
             style="width:100%;height:75vh;border:1px solid #ddd;border-radius:14px;background:white;"
           ></iframe>
 
-          <p>
-            <a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noreferrer">
-              ${isSw ? 'Fungua PDF kwenye dirisha jipya' : 'Open PDF in a new window'}
-            </a>
-          </p>
+          <p style="color:var(--muted);font-size:13px;">${escapeHtml(book.description || '')}</p>
         </section>
       `;
     }
@@ -1732,13 +1728,8 @@ function renderLibrary(t) {
       >
 
       <div class="building-panel" style="margin:24px 0;">
-        <h2>📚 ${isSw ? 'Vyanzo vya Vitabu vya Bure' : 'Free Book Sources'}</h2>
-        <p>${isSw ? 'Tafuta vitabu kwenye maktaba zenye vitabu vya public domain au leseni wazi. Kila kitabu kina masharti yake; hakikisha ruhusa yake kabla ya kunakili au kusambaza.' : 'Discover books in libraries offering public-domain or openly licensed works. Each title has its own terms; verify permissions before copying or redistributing.'}</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
-          <a class="service-card" href="https://www.gutenberg.org/ebooks/search/?query=${encodeURIComponent(librarySearch.trim())}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;text-decoration:none;"><strong>Project Gutenberg</strong><p style="font-size:13px;color:var(--muted);">${isSw ? 'Vitabu vingi vya public domain, hasa kwa Kiingereza.' : 'A large collection of public-domain books, especially in English.'}</p><span>${isSw ? 'Tafuta vitabu →' : 'Search books →'}</span></a>
-          <a class="service-card" href="https://en.wikisource.org/wiki/Special:Search?search=${encodeURIComponent(librarySearch.trim())}" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;text-decoration:none;"><strong>Wikisource</strong><p style="font-size:13px;color:var(--muted);">${isSw ? 'Maandishi ya kihistoria na kazi zilizo huru; lugha hutegemea kitabu.' : 'Historical texts and freely available works in multiple languages.'}</p><span>${isSw ? 'Tafuta maandiko →' : 'Search texts →'}</span></a>
-          <a class="service-card" href="https://openstax.org/subjects" target="_blank" rel="noopener noreferrer" style="display:block;padding:16px;text-decoration:none;"><strong>OpenStax</strong><p style="font-size:13px;color:var(--muted);">${isSw ? 'Vitabu vya masomo vya wazi kwa elimu.' : 'Openly licensed textbooks for education.'}</p><span>${isSw ? 'Angalia vitabu →' : 'Browse textbooks →'}</span></a>
-        </div>
+        <h2>📚 ${isSw ? 'Vitabu vya kusoma ndani ya Good Time With' : 'Books to read inside Good Time With'}</h2>
+        <p>${isSw ? 'Vitabu vilivyo kwenye orodha hapa chini vinafunguka ndani ya programu. Fungua kitabu kisha chagua “Hifadhi kwenye Vitabu Vyangu” ili uendelee kusoma baadaye.' : 'Books listed below open inside the app. Open a book and choose “Save to My Books” to continue reading later.'}</p>
       </div>
 
       <div class="library-categories" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;">
