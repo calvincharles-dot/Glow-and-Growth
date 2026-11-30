@@ -1239,12 +1239,14 @@ function renderBible(t) {
   const bookOptions = books.map((b,i)=>`<option value="${i}" ${i===currentBook?'selected':''}>${language==='sw'?b[1]:b[2]}</option>`).join('');
   const chapterOptions = Array.from({length:book[3]},(_,i)=>`<option value="${i+1}" ${i+1===currentChapter?'selected':''}>${language==='sw'?'Sura ya':'Chapter'} ${i+1}</option>`).join('');
   const chapterNo = book[0] === 'PSA' ? String(currentChapter).padStart(3,'0') : String(currentChapter).padStart(2,'0');
-  const folder = bibleLanguage === 'swhonen' ? 'bible-sw' : 'bible-en';
-  const src = `/${folder}/${book[0]}${chapterNo}.htm`;
+  const bibleBase = bibleLanguage === 'swhonen'
+    ? 'https://ebible.org/swhonen/'
+    : 'https://ebible.org/engwebp/';
+  const src = `${bibleBase}${book[0]}${chapterNo}.htm`;
 
   return `<section class="bible-page">
     <button class="back-button" data-section="home">← ${t.back}</button>
-    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Soma bila intaneti. Chagua lugha, kitabu na sura.':'Read offline. Choose a language, book and chapter.'}</p></div><span class="offline-pill">● OFFLINE</span></div>
+    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Chagua lugha, kitabu na sura ili kusoma Biblia mtandaoni.':'Choose a language, book and chapter to read the Bible online.'}</p></div><span class="offline-pill">● ONLINE</span></div>
     <div class="reader-controls">
       <label>${language==='sw'?'Lugha':'Language'}<select id="bible-language"><option value="swhonen" ${bibleLanguage==='swhonen'?'selected':''}>Kiswahili — NENO</option><option value="engwebp" ${bibleLanguage==='engwebp'?'selected':''}>English — WEB</option></select></label>
       <label>${language==='sw'?'Kitabu':'Book'}<select id="bible-book">${bookOptions}</select></label>
@@ -1259,9 +1261,11 @@ function renderBible(t) {
 function loadBibleChapter() {
   const b=books[currentBook];
   const n=b[0]==='PSA'?String(currentChapter).padStart(3,'0'):String(currentChapter).padStart(2,'0');
-  const dir=bibleLanguage==='swhonen'?'bible-sw':'bible-en';
-  const frame=document.getElementById('bible-frame');
-  if(frame) frame.src=`/${dir}/${b[0]}${n}.htm`;
+  const bibleBase = bibleLanguage === 'swhonen'
+    ? 'https://ebible.org/swhonen/'
+    : 'https://ebible.org/engwebp/';
+  const frame = document.getElementById('bible-frame');
+  if (frame) frame.src = `${bibleBase}${b[0]}${n}.htm`;
 }
 
 function bindBibleControls() {
