@@ -311,3 +311,69 @@ html.welcome-lock,html.welcome-lock body{overflow:hidden}
 @media(max-width:600px){.welcome-screen{padding:25px 20px}.welcome-art{height:135px;margin-top:12px}.welcome-art-ring{width:125px;height:125px}.welcome-book{width:76px;height:82px}.welcome-content h1{font-size:clamp(29px,8vw,40px)}.welcome-description{font-size:14px;max-width:330px;margin:14px auto 23px}.welcome-footer{top:calc(100% + 38px);font-size:8px;letter-spacing:.6px}}
 @media(max-height:700px){.welcome-art{height:112px;margin:5px 0}.welcome-art-ring{width:105px;height:105px}.welcome-book{width:65px;height:70px}.welcome-book span:last-child{font-size:34px}.welcome-kicker{margin:5px 0 10px}.welcome-description{margin:12px auto 17px}.welcome-footer{top:calc(100% + 23px)}}
 @media(prefers-reduced-motion:reduce){.welcome-screen,.welcome-screen *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* GOOD TIME WITH — BLUE & WHITE HOME IDENTITY */
+:root{
+  --ink:#183153;
+  --muted:#60738a;
+  --green:#1769aa;
+  --green-dark:#104e86;
+  --mint:#e8f2fc;
+  --line:#d9e5f1;
+  --surface:#ffffff;
+  --shadow:0 10px 30px rgba(24,74,125,.08);
+}
+html,body{background:#f4f8fd;color:#183153}
+.topbar{background:rgba(255,255,255,.97);border-bottom-color:#d9e5f1}
+.brand-mark{background:linear-gradient(145deg,#287fc4,#14518e);color:#fff;box-shadow:0 7px 18px rgba(23,105,170,.2)}
+.brand-name b{color:#1769aa}
+.desktop-nav button{color:#526b86}
+.desktop-nav button:hover,.desktop-nav button.selected{background:#e8f2fc;color:#104e86}
+.language-button,.theme-button{border-color:#d5e3f1;color:#104e86;background:#fff}
+.hero{background:radial-gradient(circle at 82% 18%,rgba(125,190,245,.45),transparent 34%),linear-gradient(125deg,#103f75 0%,#1769aa 58%,#4a9bd6 100%);box-shadow:0 18px 44px rgba(20,83,142,.16)}
+.hero .eyebrow{color:#c9e6ff}
+.hero p{color:#edf7ff}
+.hero-link{background:#fff;color:#14558f}
+.hero-art .sun{background:linear-gradient(135deg,#eaf6ff,#9bcdf4)}
+.hero-art .book{background:linear-gradient(135deg,#fff,#e5f2ff);border-color:#fff}
+.service-icon{background:#e8f2fc}
+.service-card:hover{border-color:#a9cbed}
+.section-heading .eyebrow,.section-page .eyebrow{color:#1769aa}
+.back-button,.library-categories button{color:#104e86}
+.back-button:hover,.library-categories button:hover,.library-categories button.selected{background:#e8f2fc;border-color:#b9d7f2;color:#104e86}
+form button,button[type=submit],.bible-download-actions button,.bible-download-panel button{background:#1769aa;color:#fff}
+form button:hover,button[type=submit]:hover{background:#104e86}
+input:focus,select:focus,textarea:focus{border-color:#62a5df!important;box-shadow:0 0 0 4px rgba(40,127,196,.12)}
+input[type=checkbox]{accent-color:#1769aa}
+.offline-pill{background:#e8f2fc;color:#14558f}
+.bible-text sup{color:#1769aa}
+.bible-download-panel{background:#f5faff;border-color:#b9d7f2}
+footer{background:#edf4fb;border-top-color:#d9e5f1;color:#60738a}
+.mobile-nav{border-color:#d9e5f1}
+.mobile-nav button.selected{background:#e8f2fc;color:#104e86}
+.community-reply{background:#eef5fc;border-left-color:#4b91ca}
+:focus-visible{outline-color:#4b91ca}
+@media(max-width:700px){.mobile-nav{background:rgba(255,255,255,.98);border-color:#d9e5f1}.mobile-nav button.selected{background:#e8f2fc;color:#104e86}}
+
+/* Blue-and-white animated welcome screen */
+.welcome-screen{background:radial-gradient(ellipse at 50% 38%,rgba(112,184,241,.3),transparent 38%),linear-gradient(135deg,#f7fbff 0%,#eaf4ff 52%,#dceeff 100%);color:#15395f}
+.welcome-screen:before,.welcome-screen:after{border-color:rgba(39,112,180,.13)}
+.welcome-logo{border-color:rgba(33,105,169,.24);background:rgba(255,255,255,.78);color:#14558f;box-shadow:0 8px 30px rgba(27,91,150,.08)}
+.welcome-logo span{color:#4b9bd8}
+.welcome-brand-name{color:#315b83}
+.welcome-brand-name b{color:#1769aa}
+.welcome-art-ring{border-color:rgba(44,126,190,.3);box-shadow:0 0 55px rgba(65,145,207,.12),inset 0 0 35px rgba(65,145,207,.08)}
+.welcome-art-ring:before,.welcome-art-ring:after{background:#4b9bd8;box-shadow:0 0 18px #78b9e8}
+.welcome-book{border-color:rgba(255,255,255,.9);background:linear-gradient(145deg,#fff,#c8e4fb);color:#174e80;box-shadow:0 18px 45px rgba(37,102,158,.18),inset 5px 0 0 rgba(255,255,255,.55)}
+.welcome-book span:first-child{color:#287fc4}
+.welcome-spark{color:#287fc4;text-shadow:0 0 16px rgba(92,166,222,.4)}
+.welcome-kicker{color:#3979ad}
+.welcome-content h1{color:#173d66}
+.welcome-content h1 span{color:#1769aa}
+.welcome-description{color:#496b8d}
+.welcome-enter{border-color:#1769aa;background:linear-gradient(135deg,#287fc4,#145b9c);color:#fff;box-shadow:0 12px 32px rgba(27,91,150,.2)}
+.welcome-enter:hover{background:#104e86;color:#fff;box-shadow:0 17px 38px rgba(27,91,150,.25)}
+.welcome-footer{color:rgba(48,91,132,.58)}
+.welcome-orbit{border-color:rgba(39,112,180,.12)}
+.welcome-glow{background:rgba(91,163,220,.13)}
