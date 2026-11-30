@@ -22,6 +22,8 @@ if (new URLSearchParams(window.location.search).get('admin') === '1') {
 
 let currentUser = null;
 let isPasswordRecovery = false;
+let pendingReplyQuestionId = null;
+let openReplyQuestionId = null;
 let adminUser = null;
 let adminLoginMessage = '';
 let adminTab = 'books';
@@ -2421,6 +2423,11 @@ if (active === 'space') {
 
       currentUser = data.user;
       isPasswordRecovery = false;
+      if (pendingReplyQuestionId) {
+        openReplyQuestionId = pendingReplyQuestionId;
+        pendingReplyQuestionId = null;
+        active = 'community';
+      }
       render();
     });
   }
@@ -2454,6 +2461,11 @@ if (active === 'space') {
       currentUser = data.session ? data.user : null;
 
       if (data.session) {
+        if (pendingReplyQuestionId) {
+          openReplyQuestionId = pendingReplyQuestionId;
+          pendingReplyQuestionId = null;
+          active = 'community';
+        }
         render();
       } else {
         message.textContent =
@@ -2679,6 +2691,22 @@ if (active === 'space') {
 
 
   if (active === 'community') {
+    app.querySelectorAll('[data-community-reply-open]').forEach(button => {
+      button.addEventListener('click', () => {
+        const questionId = button.dataset.communityReplyOpen;
+        if (!currentUser) {
+          pendingReplyQuestionId = questionId;
+          active = 'space';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        openReplyQuestionId = questionId;
+        render();
+        const replyBox = app.querySelector(`.community-reply-form[data-question-id="${questionId}"] textarea[name="reply"]`);
+        if (replyBox) replyBox.focus();
+      });
+    });
     const questionForm = app.querySelector('#community-question-form');
     if (questionForm) questionForm.addEventListener('submit', async event => {
       event.preventDefault();
@@ -2864,11 +2892,12 @@ async function loadCommunity() {
         <div class="community-meta"><strong>${escapeHtml(q.nickname || (isSw ? 'Mgeni' : 'Guest'))}</strong><span>${new Date(q.created_at).toLocaleDateString(isSw ? 'sw-TZ' : 'en-US')}</span></div>
         <h3>${escapeHtml(q.question)}</h3>
         <div class="community-replies">${questionReplies.map(r => `<div class="community-reply"><strong>${escapeHtml(r.nickname || (isSw ? 'Mshiriki' : 'Member'))}</strong><p>${escapeHtml(r.reply)}</p></div>`).join('')}</div>
-        ${currentUser ? `<form class="community-reply-form" data-question-id="${q.id}">
+        <button type="button" class="community-reply-open" data-community-reply-open="${q.id}">${isSw ? '↩ Jibu' : '↩ Reply'}</button>
+        ${currentUser && openReplyQuestionId === q.id ? `<form class="community-reply-form" data-question-id="${q.id}">
           <input name="nickname" maxlength="60" placeholder="${isSw ? 'Jina la kuonyesha (hiari)' : 'Display name (optional)'}" value="${escapeHtml(currentUser.user_metadata?.full_name || '')}">
           <textarea name="reply" rows="2" maxlength="2000" required placeholder="${isSw ? 'Andika jibu lako...' : 'Write your reply...'}"></textarea>
           <button type="submit">${isSw ? 'Tuma jibu' : 'Post reply'}</button>
-        </form>` : `<div class="community-login-prompt"><p>${isSw ? 'Unahitaji akaunti ya Good Time With ili kujibu swali.' : 'You need a Good Time With account to reply.'}</p><button type="button" data-section="space">${isSw ? 'Ingia au jisajili' : 'Log in or sign up'}</button></div>`}</article>`;
+        </form>` : ''}</article>`;
     }).join('');
   } catch (error) {
     console.error('Community loading error:', error);
@@ -2902,6 +2931,7 @@ async function submitCommunityReply(form) {
   });
   if (error) { alert((language === 'sw' ? 'Jibu halikutumwa: ' : 'Reply not submitted: ') + error.message); return; }
   form.reset();
+  openReplyQuestionId = null;
   await loadCommunity();
 }
 
