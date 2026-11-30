@@ -2334,44 +2334,22 @@ if (active === 'space') {
     });
   }
 
-  /* LIBRARY EVENTS */
-  if (active === 'library') {
-    app.querySelectorAll('[data-library-category]').forEach(button => {
-      button.addEventListener('click', () => {
-        libraryCategory = button.dataset.libraryCategory;
-        render();
-      });
-    });
-
-    app.querySelectorAll('[data-library-book]').forEach(button => {
-      button.addEventListener('click', () => {
-        libraryOpenBook = Number(button.dataset.libraryBook);
-        render();
-      });
-    });
-
-    const search = app.querySelector('#library-search');
-
-    if (search) {
-      search.addEventListener('input', () => {
-        librarySearch = search.value;
-        const position = search.selectionStart;
-        render();
-        const nextSearch = app.querySelector('#library-search');
-        nextSearch.focus();
-        nextSearch.setSelectionRange(position, position);
-      });
+  /* LIBRARY EVENTS — delegated click handling */
+  app.onclick = event => {
+    const bookButton = event.target.closest('[data-library-book]');
+    if (bookButton) {
+      event.preventDefault();
+      libraryOpenBook = Number(bookButton.dataset.libraryBook);
+      render();
+      return;
     }
 
-    const back = app.querySelector('#library-back');
-
-    if (back) {
-      back.addEventListener('click', () => {
-        libraryOpenBook = null;
-        render();
-      });
+    if (event.target.closest('#library-back')) {
+      event.preventDefault();
+      libraryOpenBook = null;
+      render();
     }
-  }
+  };
 
   /* LEARNING EVENTS */
   if (active === 'learning') {
