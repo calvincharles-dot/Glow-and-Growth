@@ -1236,9 +1236,9 @@ function escapeHtml(value) {
 
 const BIBLE_SOURCES = {
   swhonen: {
-    label: 'Kiswahili — Toleo Wazi Neno (2015)',
+    label: 'Kiswahili — Neno (Open Kiswahili Contemporary Version, 2015)',
     url: 'https://raw.githubusercontent.com/MyatToe/kuic-worship-app/main/bible/swhonen.json',
-    attribution: 'Biblica® Toleo Wazi Neno: Bibilia Takatifu™. Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc. Used under CC BY-SA 4.0. Source: eBible.org. This app copy is converted to JSON and has notes/cross-references removed; changes are not endorsed by Biblica.'
+    attribution: 'Biblica® Toleo Wazi Neno: Bibilia Takatifu™ (Open Kiswahili Contemporary Version). Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc. Used with permission. Licence: CC BY-SA 4.0. Source: https://ebible.org/swhonen/. This app copy is converted from verse-per-line text to JSON; notes and cross-references were removed. These changes are not endorsed by the licensor.'
   },
   kjv: {
     label: 'English — King James Version (KJV)',
