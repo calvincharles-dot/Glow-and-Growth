@@ -2409,7 +2409,6 @@ if (active === 'space') {
     });
   }
 
-render();
 }
 
 function renderAdvice(t) {
