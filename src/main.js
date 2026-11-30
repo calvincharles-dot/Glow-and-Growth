@@ -24,6 +24,7 @@ let adminUser = null;
 let adminLoginMessage = '';
 let adminTab = 'books';
 let adminRows = [];
+let adminCommunityReplies = [];
 let adminLoading = false;
 let adminStatus = '';
 let adminEditingId = null;
@@ -1885,11 +1886,14 @@ function renderAdminDashboard() {
   let records = '';
 
   if (adminTab === 'community') {
-    records = adminRows.length ? adminRows.map(row => `
+    records = adminRows.length ? adminRows.map(row => {
+      const replies = adminCommunityReplies.filter(reply => reply.question_id === row.id);
+      return `
       <article class="building-panel">
         <p><strong>${escapeHtml(row.nickname || 'Mgeni')}</strong></p>
         <p>${escapeHtml(row.question)}</p>
         <p>Status: <strong>${escapeHtml(row.status || 'pending')}</strong></p>
+        ${replies.length ? `<div class="admin-community-replies"><h4>Majibu (${replies.length})</h4>${replies.map(reply => `<div class="community-reply"><strong>${escapeHtml(reply.nickname || 'Mgeni')}</strong><p>${escapeHtml(reply.reply)}</p><small>Status: ${escapeHtml(reply.status || 'pending')}</small><div class="admin-actions"><button type="button" data-community-reply-action="approved" data-id="${reply.id}">Idhinisha jibu</button><button type="button" data-community-reply-action="rejected" data-id="${reply.id}">Kataa jibu</button><button type="button" data-community-reply-delete="${reply.id}">Futa jibu</button></div></div>`).join('')}</div>` : ''}
         <div class="admin-actions">
           <button type="button" data-community-action="approved" data-id="${row.id}">Idhinisha</button>
           <button type="button" data-community-action="rejected" data-id="${row.id}">Kataa</button>
@@ -1900,7 +1904,8 @@ function renderAdminDashboard() {
           <textarea name="reply" rows="2" placeholder="Andika jibu..." required></textarea>
           <button type="submit">Tuma jibu</button>
         </form>
-      </article>`).join('') : '<p>Hakuna maswali yaliyopatikana.</p>';
+      </article>`;
+    }).join('') : '<p>Hakuna maswali yaliyopatikana.</p>';
   } else {
     records = adminRows.length ? adminRows.map(row => {
       const title = row.title || row.question || 'Bila kichwa';
@@ -1961,6 +1966,12 @@ async function loadAdminRows() {
   } else {
     adminRows = result.data || [];
     adminStatus = '';
+    adminCommunityReplies = [];
+    if (adminTab === 'community') {
+      const repliesResult = await supabase.from('community_replies').select('*').order('created_at', { ascending: false });
+      if (repliesResult.error) adminStatus = 'Maswali yamepakiwa lakini majibu hayakupakiwa: ' + repliesResult.error.message;
+      else adminCommunityReplies = repliesResult.data || [];
+    }
   }
 
   render();
@@ -2090,6 +2101,19 @@ async function deleteCommunityQuestion(id) {
   const { error } = await supabase.from('community_questions').delete().eq('id', id);
 
   adminStatus = error ? 'Imeshindikana kufuta swali: ' + error.message : 'Swali limefutwa.';
+  await loadAdminRows();
+}
+
+
+async function updateCommunityReplyStatus(id, status) {
+  const { error } = await supabase.from('community_replies').update({ status }).eq('id', id);
+  adminStatus = error ? 'Imeshindikana kubadilisha jibu: ' + error.message : 'Status ya jibu imebadilishwa.';
+  await loadAdminRows();
+}
+async function deleteCommunityReply(id) {
+  if (!confirm('Una uhakika unataka kufuta jibu hili?')) return;
+  const { error } = await supabase.from('community_replies').delete().eq('id', id);
+  adminStatus = error ? 'Imeshindikana kufuta jibu: ' + error.message : 'Jibu limefutwa.';
   await loadAdminRows();
 }
 
@@ -2275,11 +2299,13 @@ function render() {
     <main>${content}</main>
     <footer><span>© ${new Date().getFullYear()} Good Time With</span><span>${t.footer}</span></footer>
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <button data-section="home" class="${active === 'home' ? 'selected' : ''}"><span>⌂</span>${t.home}</button>
-      <button data-section="bible" class="${active === 'bible' ? 'selected' : ''}"><span>📖</span>${sections.bible[language]}</button>
-      <button data-section="library" class="${active === 'library' ? 'selected' : ''}"><span>📚</span>${sections.library[language]}</button>
-      <button data-section="community" class="${active === 'community' ? 'selected' : ''}"><span>🤝</span>${sections.community[language]}</button>
-      <button data-section="space" class="${active === 'space' ? 'selected' : ''}"><span>🔖</span>${sections.space[language]}</button>
+      <button data-section="home" class="${active === 'home' ? 'selected' : ''}" title="${t.home}"><span>⌂</span>${language === 'sw' ? 'Mwanzo' : 'Home'}</button>
+      <button data-section="bible" class="${active === 'bible' ? 'selected' : ''}" title="${sections.bible[language]}"><span>📖</span>${language === 'sw' ? 'Biblia' : 'Bible'}</button>
+      <button data-section="library" class="${active === 'library' ? 'selected' : ''}" title="${sections.library[language]}"><span>📚</span>${language === 'sw' ? 'Maktaba' : 'Library'}</button>
+      <button data-section="learning" class="${active === 'learning' ? 'selected' : ''}" title="${sections.learning[language]}"><span>🎓</span>${language === 'sw' ? 'Masomo' : 'Learn'}</button>
+      <button data-section="advice" class="${active === 'advice' ? 'selected' : ''}" title="${sections.advice[language]}"><span>💡</span>${language === 'sw' ? 'Ushauri' : 'Advice'}</button>
+      <button data-section="community" class="${active === 'community' ? 'selected' : ''}" title="${sections.community[language]}"><span>🤝</span>${language === 'sw' ? 'Jamii' : 'Community'}</button>
+      <button data-section="space" class="${active === 'space' ? 'selected' : ''}" title="${sections.space[language]}"><span>👤</span>${language === 'sw' ? 'Akaunti' : 'Account'}</button>
     </nav>`;
 
   bindBibleControls();
@@ -2543,6 +2569,12 @@ if (active === 'space') {
 
     app.querySelectorAll('[data-community-delete]').forEach(button => {
       button.addEventListener('click', () => deleteCommunityQuestion(button.dataset.communityDelete));
+    });
+    app.querySelectorAll('[data-community-reply-action]').forEach(button => {
+      button.addEventListener('click', () => updateCommunityReplyStatus(button.dataset.id, button.dataset.communityReplyAction));
+    });
+    app.querySelectorAll('[data-community-reply-delete]').forEach(button => {
+      button.addEventListener('click', () => deleteCommunityReply(button.dataset.communityReplyDelete));
     });
 
     app.querySelectorAll('[data-community-reply]').forEach(form => {
