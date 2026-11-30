@@ -12,6 +12,7 @@ const sections = {
 };
 
 let language = localStorage.getItem('gtw-language') || 'sw';
+let colorTheme = localStorage.getItem('gtw-theme') || 'light';
 let active = 'home';
 
 if (new URLSearchParams(window.location.search).get('admin') === '1') {
@@ -2134,6 +2135,7 @@ async function replyToCommunity(form, questionId) {
 /* MAIN RENDER */
 
 function render() {
+  document.documentElement.setAttribute('data-theme', colorTheme);
   const app = document.querySelector('#app');
   const t = copy[language];
 
@@ -2294,7 +2296,10 @@ function render() {
         <button data-section="home" class="${active === 'home' ? 'selected' : ''}">${t.home}</button>
         ${Object.entries(sections).map(([id,s]) => `<button data-section="${id}" class="${active === id ? 'selected' : ''}">${s[language]}</button>`).join('')}
       </nav>
-      ${active.startsWith('admin') ? '' : `<button id="language" class="language-button" aria-label="Change language">${language === 'sw' ? 'SW' : 'EN'} <span>⌄</span></button>`}
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="theme-button" type="button" aria-label="${colorTheme === 'dark' ? (language === 'sw' ? 'Washa mwanga' : 'Switch to light mode') : (language === 'sw' ? 'Washa hali ya giza' : 'Switch to dark mode')}" title="${colorTheme === 'dark' ? (language === 'sw' ? 'Hali ya mwanga' : 'Light mode') : (language === 'sw' ? 'Hali ya giza' : 'Dark mode')}">${colorTheme === 'dark' ? '☀️' : '🌙'} <span>${colorTheme === 'dark' ? (language === 'sw' ? 'Mwanga' : 'Light') : (language === 'sw' ? 'Giza' : 'Dark')}</span></button>
+        ${active.startsWith('admin') ? '' : `<button id="language" class="language-button" aria-label="Change language">${language === 'sw' ? 'SW' : 'EN'} <span>⌄</span></button>`}
+      </div>
     </header>
     <main>${content}</main>
     <footer><span>© ${new Date().getFullYear()} Good Time With</span><span>${t.footer}</span></footer>
@@ -2670,6 +2675,15 @@ if (active === 'space') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+
+  const themeButton = app.querySelector('#theme-toggle');
+  if (themeButton) {
+    themeButton.addEventListener('click', () => {
+      colorTheme = colorTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('gtw-theme', colorTheme);
+      render();
+    });
+  }
 
   const languageButton = app.querySelector('#language');
 
