@@ -1221,3 +1221,47 @@ footer{background:#eee7dc;border-color:#e3d9ca}
 :root[data-theme="dark"] #user-auth-message,
 :root[data-theme="dark"] #admin-status{color:#f2c47b!important}
 :root[data-theme="dark"] :focus-visible{outline-color:#9ed4e6}
+
+
+/* FIX: consistent readable text contrast inside the Library book reader */
+.library-reader-content{
+  background:#fffefa!important;
+  color:#263b32!important;
+  color-scheme:light;
+}
+.library-reader-content,
+.library-reader-content *{
+  color:#263b32!important;
+}
+.library-reader-content h1,
+.library-reader-content h2,
+.library-reader-content h3,
+.library-reader-content h4,
+.library-reader-content strong,
+.library-reader-content b{
+  color:#244b3d!important;
+}
+.library-reader-content a{color:#176b52!important;text-decoration:underline}
+.library-reader-content p,
+.library-reader-content li,
+.library-reader-content div,
+.library-reader-content span{color:#263b32!important}
+:root[data-theme="dark"] .library-reader-content{
+  background:#1d2c32!important;
+  color:#edf3f4!important;
+  border-color:#40545a!important;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] .library-reader-content,
+:root[data-theme="dark"] .library-reader-content *{
+  color:#dce7e8!important;
+}
+:root[data-theme="dark"] .library-reader-content h1,
+:root[data-theme="dark"] .library-reader-content h2,
+:root[data-theme="dark"] .library-reader-content h3,
+:root[data-theme="dark"] .library-reader-content h4,
+:root[data-theme="dark"] .library-reader-content strong,
+:root[data-theme="dark"] .library-reader-content b{
+  color:#f4f7f7!important;
+}
+:root[data-theme="dark"] .library-reader-content a{color:#9ed4e6!important}
