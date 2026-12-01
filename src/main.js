@@ -1859,16 +1859,30 @@ function renderLearning(t) {
 
 function renderAdmin() {
   return `
-    <section class="section-page">
-      <div class="section-symbol">🔐</div>
-      <h1>Admin Login</h1>
-      <p>Good Time With Administration</p>
-      <form id="admin-login-form">
-        <input id="admin-email" type="email" placeholder="Admin email" required>
-        <input id="admin-password" type="password" placeholder="Password" required>
-        <button type="submit">Ingia</button>
-      </form>
-      <p id="admin-message">${escapeHtml(adminLoginMessage)}</p>
+    <section class="admin-auth-page">
+      <div class="admin-auth-orb admin-auth-orb-one"></div>
+      <div class="admin-auth-orb admin-auth-orb-two"></div>
+      <div class="admin-auth-card">
+        <div class="admin-auth-brand">
+          <img src="/icon.svg" alt="Good Time With">
+          <span>GOOD TIME <b>WITH</b><small>ADMINISTRATION PORTAL</small></span>
+        </div>
+        <div class="admin-auth-illustration"><span class="admin-auth-lock">⌑</span><span class="admin-auth-spark">✦</span></div>
+        <span class="admin-kicker">SEHEMU YA USIMAMIZI</span>
+        <h1>Karibu tena.</h1>
+        <p class="admin-auth-intro">Ingia kwenye akaunti yako ili kusimamia maudhui na huduma za Good Time With.</p>
+        <form id="admin-login-form" class="admin-auth-form">
+          <label for="admin-email">Barua pepe ya msimamizi</label>
+          <div class="admin-input-wrap"><span>✉</span><input id="admin-email" type="email" placeholder="admin@example.com" autocomplete="username" required></div>
+          <label for="admin-password">Nenosiri</label>
+          <div class="admin-input-wrap"><span>⌑</span><input id="admin-password" type="password" placeholder="Weka nenosiri lako" autocomplete="current-password" required></div>
+          <button type="submit" class="admin-login-submit"><span>Ingia kwenye dashboard</span><b>→</b></button>
+        </form>
+        <p id="admin-message" class="admin-auth-message" role="status" aria-live="polite">${escapeHtml(adminLoginMessage)}</p>
+        <div class="admin-auth-security"><span>♧</span> Muunganisho salama wa msimamizi</div>
+        <a class="admin-back-link" href="/">← Rudi kwenye Good Time With</a>
+      </div>
+      <p class="admin-auth-footer">GOOD TIME WITH <span>·</span> READ. LEARN. GROW.</p>
     </section>`;
 }
 
@@ -1892,6 +1906,14 @@ function getAdminTable() {
 
 function renderAdminDashboard() {
   const current = adminRows.find(row => row.id === adminEditingId);
+  const publishedCount = adminRows.filter(row => adminTab === 'community' ? row.status === 'approved' : row.published).length;
+  const pendingCount = adminRows.filter(row => adminTab === 'community' ? row.status === 'pending' : !row.published).length;
+  const tabMeta = {
+    books: ['Maktaba ya vitabu', 'Simamia vitabu, waandishi na machapisho.', '📚'],
+    lessons: ['Kituo cha kujifunza', 'Ongeza na hariri masomo ya kujenga maarifa.', '🎓'],
+    advice: ['Ushauri na mwongozo', 'Andaa na chapisha ushauri kwa jamii.', '💡'],
+    community: ['Jamii na mijadala', 'Pitia maswali, idhinisha na jibu wanajamii.', '🤝']
+  }[adminTab];
   const tabs = adminTabs.map(([id,label]) =>
     `<button type="button" data-admin-tab="${id}" class="${adminTab === id ? 'selected' : ''}">${label}</button>`
   ).join('');
@@ -2023,22 +2045,30 @@ function renderAdminDashboard() {
   }
 
   return `
-    <section class="section-page admin-dashboard">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">GOOD TIME WITH</span>
-          <h1>Admin Dashboard</h1>
-          <p>Karibu, ${escapeHtml(adminUser?.email || 'Admin')}</p>
+    <section class="admin-dashboard admin-workspace">
+      <header class="admin-welcome-banner">
+        <div class="admin-welcome-copy">
+          <span class="admin-kicker"><span></span> GOOD TIME WITH · ADMIN</span>
+          <h1>Dashboard ya Usimamizi</h1>
+          <p>Karibu tena, <strong>${escapeHtml(adminUser?.email || 'Admin')}</strong>. Kila kitu cha kusimamia app yako kiko hapa.</p>
         </div>
-        <button type="button" id="admin-logout">Toka</button>
+        <div class="admin-welcome-art" aria-hidden="true"><img src="/icon.svg" alt=""><span>✦</span></div>
+        <button type="button" id="admin-logout" class="admin-logout-button"><span>↪</span> Toka</button>
+      </header>
+      <div class="admin-overview-grid">
+        <article class="admin-overview-card admin-overview-total"><span class="admin-overview-icon">▤</span><span class="admin-overview-label">Jumla ya taarifa</span><strong>${adminRows.length}</strong><small>${tabMeta[0]}</small></article>
+        <article class="admin-overview-card admin-overview-live"><span class="admin-overview-icon">✓</span><span class="admin-overview-label">Zilizochapishwa / Kuidhinishwa</span><strong>${publishedCount}</strong><small>Zinaonekana kwa watumiaji</small></article>
+        <article class="admin-overview-card admin-overview-pending"><span class="admin-overview-icon">◷</span><span class="admin-overview-label">Zinazosubiri / Rasimu</span><strong>${pendingCount}</strong><small>Zinahitaji hatua yako</small></article>
       </div>
-      <div class="library-categories admin-tabs">${tabs}</div>
-      <p id="admin-status">${escapeHtml(adminStatus || (adminLoading ? 'Inapakia...' : ''))}</p>
-      ${form}
-      <div class="admin-records">
-        <h2>${adminTab === 'books' ? 'Vitabu vilivyopo' : adminTab === 'lessons' ? 'Masomo yaliyopo' : adminTab === 'advice' ? 'Ushauri uliopo' : 'Maswali ya jamii'}</h2>
-        ${adminLoading ? '<p>Inapakia taarifa...</p>' : records}
+      <div class="admin-workspace-heading"><div><span class="admin-kicker">USIMAMIZI WA MAUDHUI</span><h2>Sehemu za app</h2><p>Chagua sehemu unayotaka kusimamia.</p></div><span class="admin-live-indicator"><i></i> Admin mode</span></div>
+      <nav class="admin-module-grid" aria-label="Sehemu za usimamizi">${tabs}</nav>
+      <div class="admin-section-intro"><div class="admin-section-icon">${tabMeta[2]}</div><div><h2>${tabMeta[0]}</h2><p>${tabMeta[1]}</p></div></div>
+      <p id="admin-status" class="admin-status-banner" role="status">${escapeHtml(adminStatus || (adminLoading ? 'Inapakia taarifa...' : ''))}</p>
+      <div class="admin-management-grid">
+        <section class="admin-editor-panel"><div class="admin-panel-heading"><span class="admin-panel-heading-icon">✎</span><div><h3>${current ? 'Hariri taarifa' : (adminTab === 'community' ? 'Usimamizi wa maswali' : 'Ongeza taarifa mpya')}</h3><p>${adminTab === 'community' ? 'Pitia na simamia michango ya wanajamii.' : 'Jaza taarifa hapa chini kisha hifadhi.'}</p></div></div>${form}</section>
+        <section class="admin-records-panel"><div class="admin-panel-heading"><span class="admin-panel-heading-icon">▦</span><div><h3>${adminTab === 'books' ? 'Vitabu vilivyopo' : adminTab === 'lessons' ? 'Masomo yaliyopo' : adminTab === 'advice' ? 'Ushauri uliopo' : 'Maswali ya jamii'}</h3><p>Orodha ya taarifa katika sehemu hii.</p></div><span class="admin-record-count">${adminRows.length}</span></div><div class="admin-records">${adminLoading ? '<p class="admin-empty-state">Inapakia taarifa...</p>' : records}</div></section>
       </div>
+      <footer class="admin-workspace-footer"><span>GOOD TIME WITH <b>·</b> ADMINISTRATION</span><span>Simamia kwa umakini. Jenga kwa ubora.</span></footer>
     </section>`;
 }
 
