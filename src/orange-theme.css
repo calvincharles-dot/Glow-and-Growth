@@ -1,0 +1,105 @@
+/* GLOW & GROWTH — one unified deep-orange theme across every page */
+:root{
+  --gg-orange-base:#963f0e;
+  --gg-orange-main:#a94b12;
+  --gg-orange-soft:#b45619;
+  --gg-orange-dark:#783008;
+  --gg-text:#fffaf4;
+  --gg-muted:#f2d7c2;
+  --gg-border:rgba(255,244,232,.24);
+  --ink:#fffaf4;
+  --muted:#f2d7c2;
+  --green:#f2c29b;
+  --green-dark:#71300e;
+  --mint:#bd6b32;
+  --line:rgba(255,244,232,.24);
+  --surface:#a94b12;
+  color-scheme:dark;
+}
+html,body,#app{background:var(--gg-orange-base)!important;color:var(--gg-text)!important}
+body{background:var(--gg-orange-base)!important;color:var(--gg-text)!important}
+.topbar,footer,.mobile-nav{
+  background:var(--gg-orange-dark)!important;
+  color:var(--gg-text)!important;
+  border-color:var(--gg-border)!important;
+  box-shadow:none!important;
+}
+.brand,.brand-name,.brand-name b,.brand-name small,
+.desktop-nav button,.language-button,.theme-button,
+footer,footer *{color:var(--gg-text)!important}
+.brand-mark{background:#71300e!important;color:#fff!important;box-shadow:none!important}
+.desktop-nav button:hover,.desktop-nav button.selected,
+.mobile-nav button.selected{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.language-button,.theme-button{
+  background:rgba(255,255,255,.1)!important;
+  border-color:var(--gg-border)!important;
+}
+main{background:transparent!important}
+.home-dashboard,.section-page,.section-page>*,.admin-dashboard{
+  color:var(--gg-text)!important;
+}
+.home-dashboard{
+  background:var(--gg-orange-main)!important;
+  border:1px solid var(--gg-border)!important;
+  box-shadow:none!important;
+}
+.home-dashboard :is(h1,h2,h3,h4,p,span,strong,small,li,.eyebrow,.home-greeting,.home-section-subtitle),
+.section-page :is(h1,h2,h3,h4,p,span,strong,small,li,label,.eyebrow,.section-description),
+.bible-heading :is(h1,p),.community-meta{color:var(--gg-text)!important}
+.hero,.library-page .library-hero,.home-hero{
+  background:var(--gg-orange-main)!important;
+  color:var(--gg-text)!important;
+  box-shadow:none!important;
+}
+.section-heading .eyebrow,.section-page .eyebrow,.eyebrow{color:#ffe0c7!important}
+.service-card,.home-shortcut,.home-services .service-card,
+.home-bottom-callout,.building-panel,.panel,.card,
+.section-page details,.community-compose,.community-question,
+.library-book-card,.library-external-book,.library-source-card,
+.library-offline-row,.library-empty-content,
+.admin-records article,.bible-chapter-content,.bible-download-panel,
+.library-reader-content,.library-empty-content,.external-reader-notice{
+  background:var(--gg-orange-main)!important;
+  color:var(--gg-text)!important;
+  border:1px solid var(--gg-border)!important;
+  box-shadow:none!important;
+}
+.service-title,.service-desc,.home-shortcut :is(strong,small,b),
+.home-services .service-card :is(.service-title,.service-desc),
+.home-bottom-callout :is(strong,p),
+.library-page :is(h1,h2,h3,p,small,strong,span,li),
+.library-reader-content :is(p,li,div,span,strong,b,h1,h2,h3,h4),
+.community-question :is(h3,p),.community-reply p,
+.admin-records article :is(h2,h3,p,small),.bible-text p{
+  color:var(--gg-text)!important;
+}
+.service-icon,.home-shortcut .shortcut-icon,.home-services .service-icon{
+  background:rgba(255,255,255,.14)!important;color:#fff!important;
+}
+.back-button,.library-categories button,.reader-actions button,
+.admin-actions button,.offline-pill{
+  background:var(--gg-orange-dark)!important;
+  color:#fff!important;border:1px solid var(--gg-border)!important;
+}
+.library-categories button.selected{background:#6f2e0b!important;color:#fff!important}
+.section-page details summary{background:var(--gg-orange-soft)!important;color:#fff!important}
+.section-page details>div{background:var(--gg-orange-main)!important;color:#fff!important}
+.community-reply{background:var(--gg-orange-soft)!important;border-left-color:#f5c49e!important}
+#library-search,#learning-search,input:not([type=checkbox]):not([type=radio]),
+select,textarea,.section-page input,.section-page textarea,.section-page select{
+  background:#fff8f0!important;color:#382013!important;
+  border:1px solid #e5c3a7!important;
+}
+input::placeholder,textarea::placeholder{color:#76533c!important;opacity:1}
+form label{color:#fff4e9!important}
+form button,button[type=submit],.bible-download-actions button,
+.bible-download-panel button,.home-primary-action{
+  background:#71300e!important;color:#fff!important;border:1px solid var(--gg-border)!important;
+}
+.home-secondary-action{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid var(--gg-border)!important}
+a,.library-reader-content a{color:#ffe0c7!important}
+.offline-pill{color:#fff!important}
+@media(max-width:700px){
+  .mobile-nav{background:var(--gg-orange-dark)!important}
+  .mobile-nav button{color:#fff!important}
+}
