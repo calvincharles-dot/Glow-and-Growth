@@ -1504,3 +1504,50 @@ body:has(.section-page) .brand-mark{background:#c85a12!important}
 :root:not([data-theme="dark"]) body:has(.home-dashboard) .mobile-nav {
   background:rgba(143,59,11,.98)!important;
 }
+
+
+/* LIGHT MODE DASHBOARD — keep the approved orange design; fix text only inside shortcut/service boxes */
+:root:not([data-theme="dark"]) body:has(.home-dashboard) {
+  background:#c85a12!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) main {
+  background:transparent!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard {
+  background:linear-gradient(135deg,#d16a1d 0%,#c45a13 52%,#963d0a 100%)!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:0 18px 48px rgba(72,31,5,.24)!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard :is(.home-hero,h1,h2,h3,p,.eyebrow,.home-greeting,.home-section-subtitle) {
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero {
+  background:transparent!important;
+  border:0!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-card {
+  background:#fff!important;
+  color:#24352e!important;
+  border-color:#dedfd7!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut strong,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut small,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut>b,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-card .service-title,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-card .service-desc {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut .shortcut-icon,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-icon {
+  background:#f7eadb!important;
+  color:#85400f!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) footer {
+  background:#963d0a!important;
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .mobile-nav {
+  background:rgba(139,55,8,.98)!important;
+}
