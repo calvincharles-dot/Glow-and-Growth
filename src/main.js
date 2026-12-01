@@ -1690,10 +1690,10 @@ function renderLibrary(t) {
       ? (book.content_sw || book.sw || book.content_en || book.en || '')
       : (book.content_en || book.en || book.content_sw || book.sw || '');
     let headingIndex = -1;
-    const formattedContent = String(bookContent).replace(/<h2>(.*?)<\\/h2>/gi, (match, heading) => {
+    const formattedContent = String(bookContent).replace(/<h2>(.*?)<\/h2>/gi, (match, heading) => {
       headingIndex += 1;
       const cleanHeading = heading
-        .replace(/^\\s*(?:(?:Sura\\s+ya|Sura|Chapter)\\s+\\d+\\s*[:.\\-–—]?\\s*)/i, '')
+        .replace(/^\s*(?:(?:Sura\s+ya|Sura|Chapter)\s+\d+\s*[:.\-–—]?\s*)/i, '')
         .trim();
       return `<h2 class="library-reader-heading" id="library-reader-section-${headingIndex}" data-library-reader-section="${headingIndex}"><strong>${escapeHtml(cleanHeading)}</strong></h2>`;
     });
