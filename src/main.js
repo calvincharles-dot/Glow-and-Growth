@@ -1731,12 +1731,14 @@ function renderLearning(t) {
     const content = language === 'sw'
       ? (book.content_sw || book.sw || book.content_en || book.en || '')
       : (book.content_en || book.en || book.content_sw || book.sw || '');
-    const headings = [...String(content).matchAll(/<h2>(.*?)<\/h2>/gi)];
-    const currentIndex = Math.max(0, Math.min(Number(getBookReadingProgress(book.id) || 0), Math.max(0, headings.length - 1)));
     let sectionIndex = -1;
     const formattedContent = String(content).replace(/<h2>(.*?)<\/h2>/gi, (match, heading) => {
       sectionIndex += 1;
-      return `<h2 id="learning-book-section-${sectionIndex}" data-learning-book-section="${sectionIndex}">${heading}</h2>`;
+      // Turn old numbered chapter labels into clean, bold topic headings.
+      const cleanHeading = heading
+        .replace(/^\\s*(?:Sura\\s+ya|Chapter)\\s+\\d+\\s*[:.\\-–—]?\\s*/i, '')
+        .trim();
+      return `<h2 id="learning-book-section-${sectionIndex}" data-learning-book-section="${sectionIndex}"><strong>${cleanHeading}</strong></h2>`;
     });
     return `<section class="section-page learning-reader">
       <button class="back-button" id="learning-back">← ${language === 'sw' ? 'Rudi kwenye masomo' : 'Back to learning'}</button>
