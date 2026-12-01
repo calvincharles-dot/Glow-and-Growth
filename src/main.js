@@ -1,5 +1,6 @@
 
 import './style.css';
+import './orange-theme.css';
 import { supabase } from './supabase.js';
 
 const sections = {
