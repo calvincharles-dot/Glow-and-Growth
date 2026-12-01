@@ -1503,6 +1503,15 @@ async function loadLibraryBooks() {
   }
 }
 
+function getBookReadingProgress(bookId) {
+  const key = 'gtw-reading-progress-' + (currentUser?.id || 'guest');
+  try { const progress = JSON.parse(localStorage.getItem(key) || '{}'); return Number(progress[bookId] || 0); } catch { return 0; }
+}
+
+function setBookReadingProgress(bookId, chapterIndex) {
+  const key = 'gtw-reading-progress-' + (currentUser?.id || 'guest');
+  try { const progress = JSON.parse(localStorage.getItem(key) || '{}'); progress[bookId] = Number(chapterIndex); localStorage.setItem(key, JSON.stringify(progress)); } catch (error) { console.warn('Reading progress could not be saved:', error); }
+}
 async function loadSavedBooks(force = false) {
   if (!currentUser || (savedBooksLoaded && !force) || savedBooksLoading) return;
   savedBooksLoading = true;
@@ -1682,7 +1691,7 @@ function renderLibrary(t) {
           ${chapters.length ? chapters.map((chapter, index) => `
             <details
               id="library-chapter-${index}"
-              ${index === 0 ? 'open' : ''}
+              ${index === Number(libraryOpenChapter || 0) ? 'open' : ''}
               style="background:white;border:1px solid #e1e8e3;border-radius:14px;margin:14px 0;overflow:hidden;"
             >
               <summary style="padding:18px;background:#f5f8f6;color:#205b49;font-weight:600;cursor:pointer;">
@@ -2855,10 +2864,18 @@ if (active === 'space') {
       return;
     }
 
+    const chapterLink = event.target.closest('a[href^="#library-chapter-"]');
+    if (chapterLink && libraryOpenBook !== null) {
+      const chapterIndex = Number((chapterLink.getAttribute('href') || '').replace('#library-chapter-', ''));
+      libraryOpenChapter = chapterIndex;
+      const openedBook = libraryBooks[Number(libraryOpenBook)];
+      if (openedBook?.id) setBookReadingProgress(openedBook.id, chapterIndex);
+    }
     const bookButton = event.target.closest('[data-library-book]');
     if (bookButton) {
       event.preventDefault();
       libraryOpenBook = Number(bookButton.dataset.libraryBook);
+      libraryOpenChapter = getBookReadingProgress(libraryBooks[libraryOpenBook]?.id);
       render();
       return;
     }
