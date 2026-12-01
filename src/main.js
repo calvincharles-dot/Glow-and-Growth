@@ -41,6 +41,7 @@ let libraryCategory = 'all';
 let librarySearch = '';
 let libraryOpenBook = null;
 let libraryOpenChapter = 0;
+let libraryExternalOpenIndex = null;
 let libraryBooksLoaded = false;
 let libraryBooksLoading = false;
 let savedBooks = [];
@@ -1945,6 +1946,26 @@ async function removeSavedArchiveBook(id) {
   render();
 }
 
+function renderExternalLibraryReader(book, index, t) {
+  const isSw = language === 'sw';
+  // Project Gutenberg provides a browser-readable HTML edition for these public-domain titles.
+  const gutenbergHtml = {
+    'gutenberg:1342': 'https://www.gutenberg.org/cache/epub/1342/pg1342-images.html',
+    'gutenberg:74': 'https://www.gutenberg.org/cache/epub/74/pg74-images.html',
+    'gutenberg:98': 'https://www.gutenberg.org/cache/epub/98/pg98-images.html'
+  };
+  const readerUrl = gutenbergHtml[book.identifier] || book.url;
+  return '<section class="section-page library-page library-reader library-external-reader">' +
+    '<button class="back-button" type="button" id="library-external-back">← ' + (isSw ? 'Rudi Maktabani' : 'Back to Library') + '</button>' +
+    '<div class="library-reader-topline"><span class="eyebrow">GOOD TIME WITH · IN-APP READER</span><span class="library-language-tag">' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</span></div>' +
+    '<h1>' + escapeHtml(book.title) + '</h1><p class="library-author">' + escapeHtml(book.creator) + ' · ' + escapeHtml(book.source) + '</p>' +
+    '<div class="external-reader-notice">' + (isSw ? 'Unasoma kupitia ukurasa rasmi wa kitabu ndani ya Good Time With. Ikiwa chanzo hakiruhusu kuonyeshwa ndani ya programu, tumia kitufe cha kufungua chanzo rasmi hapa chini.' : 'You are viewing the book’s official reading page inside Good Time With. If the source blocks in-app display, use the official-source button below.') + '</div>' +
+    '<div class="external-reader-frame-wrap"><iframe class="external-reader-frame" src="' + escapeHtml(readerUrl) + '" title="' + escapeHtml(book.title) + '" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>' +
+    '<div class="library-reader-footer"><a class="external-reader-source" href="' + escapeHtml(book.url) + '" target="_blank" rel="noopener noreferrer">' + (isSw ? 'Fungua chanzo rasmi ikiwa hakionekani hapa ↗' : 'Open official source if it does not display here ↗') + '</a><p>' + escapeHtml(book.license) + '</p></div>' +
+    '<button class="back-button" type="button" id="library-external-back-bottom">← ' + (isSw ? 'Rudi Maktabani' : 'Return to Library') + '</button>' +
+    '</section>';
+}
+
 function renderLibrary(t) {
   const isSw = language === 'sw';
   const categories = [
@@ -1960,6 +1981,12 @@ function renderLibrary(t) {
 
   if (!offlineLibraryBooksLoaded && !offlineLibraryBooksLoading) {
     setTimeout(() => loadOfflineLibraryBooks(), 0);
+  }
+
+  if (libraryExternalOpenIndex !== null) {
+    const externalBook = externalLibraryBooks[Number(libraryExternalOpenIndex)];
+    if (externalBook) return renderExternalLibraryReader(externalBook, libraryExternalOpenIndex, t);
+    libraryExternalOpenIndex = null;
   }
 
   if (libraryOpenBook !== null) {
@@ -2038,11 +2065,11 @@ function renderLibrary(t) {
     (!filteredBooks.length ? '<div class="library-empty-content"><h3>' + (isSw ? 'Hakuna kitabu cha ndani kilichopatikana' : 'No in-app books found') + '</h3></div>' : '') +
     '</div>' +
     '<div class="library-section-heading library-external-heading"><div><span class="eyebrow">' + (isSw ? 'WAANDISHI NA VYANZO VINGINE' : 'OTHER AUTHORS & SOURCES') + '</span><h2>' + (isSw ? 'Vitabu vya waandishi wengine' : 'Books by other authors') + '</h2></div><span class="library-count">' + filteredExternalBooks.length + '</span></div>' +
-    '<p class="library-section-note">' + (isSw ? 'Hivi vinafunguliwa kwenye tovuti ya chanzo. Good Time With haihifadhi wala kusambaza nakala ya kitabu hiki bila ruhusa.' : 'These open on the source website. Good Time With does not host or redistribute copies without permission.') + '</p>' +
+    '<p class="library-section-note">' + (isSw ? 'Bonyeza Soma ndani ya programu. Vitabu vinaonyeshwa kupitia kurasa rasmi za wachapishaji; baadhi ya vyanzo vinaweza kuzuia kuonyeshwa ndani ya programu.' : 'Choose Read in app. Books are displayed from their official publisher pages; some sources may block in-app display.') + '</p>' +
     '<div class="library-external-grid">' +
     filteredExternalBooks.map(book => {
       const index = externalLibraryBooks.indexOf(book);
-      return '<article class="library-external-book"><div class="library-external-cover">📚</div><div class="library-external-meta"><span class="library-language-tag">' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</span><span class="library-source-name">' + escapeHtml(book.source) + '</span></div><h3>' + escapeHtml(book.title) + '</h3><p class="library-book-author">' + escapeHtml(book.creator) + '</p><p>' + escapeHtml(book.description) + '</p><small class="library-license-note">' + escapeHtml(book.license) + '</small><div class="library-external-actions"><a href="' + escapeHtml(book.url) + '" target="_blank" rel="noopener noreferrer">' + (isSw ? 'Fungua chanzo rasmi ↗' : 'Open source ↗') + '</a><button type="button" data-save-archive="' + index + '">🔖 ' + (isSw ? 'Hifadhi kiungo' : 'Save link') + '</button></div></article>';
+      return '<article class="library-external-book"><div class="library-external-cover">📚</div><div class="library-external-meta"><span class="library-language-tag">' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</span><span class="library-source-name">' + escapeHtml(book.source) + '</span></div><h3>' + escapeHtml(book.title) + '</h3><p class="library-book-author">' + escapeHtml(book.creator) + '</p><p>' + escapeHtml(book.description) + '</p><small class="library-license-note">' + escapeHtml(book.license) + '</small><div class="library-external-actions"><button type="button" class="external-read-button" data-open-external-book="' + index + '">📖 ' + (isSw ? 'Soma ndani ya programu' : 'Read in app') + '</button><button type="button" data-save-archive="' + index + '">🔖 ' + (isSw ? 'Hifadhi kiungo' : 'Save link') + '</button></div></article>';
     }).join('') +
     (!filteredExternalBooks.length ? '<div class="library-empty-content"><p>' + (isSw ? 'Hakuna kitabu cha nje kwenye kundi hili kwa sasa.' : 'No external books found in this category yet.') + '</p></div>' : '') +
     '</div>' +
@@ -3161,6 +3188,24 @@ if (active === 'space') {
       render();
       const replyBox = app.querySelector(`.community-reply-form[data-question-id="${questionId}"] textarea[name="reply"]`);
       if (replyBox) replyBox.focus();
+      return;
+    }
+
+    const externalReadButton = event.target.closest('[data-open-external-book]');
+    if (externalReadButton) {
+      event.preventDefault();
+      libraryExternalOpenIndex = Number(externalReadButton.dataset.openExternalBook);
+      libraryOpenBook = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (event.target.closest('#library-external-back, #library-external-back-bottom')) {
+      event.preventDefault();
+      libraryExternalOpenIndex = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
