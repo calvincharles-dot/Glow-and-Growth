@@ -1589,6 +1589,8 @@ function renderLibrary(t) {
     ['christian', language === 'sw' ? 'Vitabu vya Kikristo' : 'Christian books'],
     ['history', language === 'sw' ? 'Historia' : 'History'],
     ['knowledge', language === 'sw' ? 'Maarifa' : 'Knowledge'],
+    ['business', language === 'sw' ? 'Biashara' : 'Business'],
+    ['technology', language === 'sw' ? 'Teknolojia' : 'Technology'],
     ['personal', language === 'sw' ? 'Maendeleo binafsi' : 'Personal development']
   ];
 
@@ -1725,6 +1727,8 @@ function renderLibrary(t) {
     christian: '✝️',
     history: '🏛️',
     knowledge: '💡',
+    business: '💼',
+    technology: '💻',
     personal: '🌱'
   };
 
