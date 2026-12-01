@@ -1432,3 +1432,75 @@ body:has(.section-page) .brand-mark{background:#c85a12!important}
 :root:not([data-theme="dark"]) .section-page .library-license-note {
   color:#66552f!important;
 }
+
+
+/* LIGHT MODE DASHBOARD — explicit contrast for every home introduction and card */
+:root:not([data-theme="dark"]) body:has(.home-dashboard) {
+  background:#f4f1eb!important;
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) main {
+  background:#f4f1eb!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard {
+  background:#fffaf3!important;
+  color:#24352e!important;
+  border:1px solid #e8ded0!important;
+  box-shadow:0 12px 34px rgba(65,48,28,.08)!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard :is(h1,h2,h3,h4,p,span,strong,small,li,.eyebrow,.home-greeting,.home-section-subtitle) {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero {
+  background:linear-gradient(135deg,#fff4e5 0%,#f8ead8 100%)!important;
+  border:1px solid #ead8c2!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero .eyebrow,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero .home-greeting {
+  color:#8a420e!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero h1 {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero p {
+  color:#43564d!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-primary-action {
+  background:#a9470d!important;color:#fff!important;border-color:#a9470d!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-secondary-action {
+  background:#fffaf3!important;color:#85400f!important;border:1px solid #c88a58!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-card,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-bottom-callout {
+  background:#ffffff!important;
+  color:#24352e!important;
+  border:1px solid #dedfd7!important;
+  box-shadow:0 5px 16px rgba(35,53,46,.06)!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut :is(strong,small,b),
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-card :is(.service-title,.service-desc),
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-bottom-callout :is(strong,p) {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut small,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-desc,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-bottom-callout p {
+  color:#52635b!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .section-heading :is(h2,.eyebrow),
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-section-subtitle {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-icon,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut .shortcut-icon {
+  background:#f7eadb!important;
+  color:#85400f!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) footer {
+  background:#8f3b0b!important;color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .mobile-nav {
+  background:rgba(143,59,11,.98)!important;
+}
