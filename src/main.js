@@ -47,6 +47,9 @@ let savedBooks = [];
 let savedBooksLoaded = false;
 let savedBooksLoading = false;
 let savedBooksMessage = '';
+let bookReadingProgress = {};
+let bookReadingProgressLoaded = false;
+let bookReadingProgressLoading = false;
 
 let learningCategory = 'all';
 let learningOpenArticle = null;
@@ -1504,13 +1507,89 @@ async function loadLibraryBooks() {
 }
 
 function getBookReadingProgress(bookId) {
+  if (!bookId) return 0;
+  if (Object.prototype.hasOwnProperty.call(bookReadingProgress, String(bookId))) {
+    return Number(bookReadingProgress[String(bookId)] || 0);
+  }
   const key = 'gtw-reading-progress-' + (currentUser?.id || 'guest');
-  try { const progress = JSON.parse(localStorage.getItem(key) || '{}'); return Number(progress[bookId] || 0); } catch { return 0; }
+  try {
+    const progress = JSON.parse(localStorage.getItem(key) || '{}');
+    return Number(progress[bookId] || 0);
+  } catch {
+    return 0;
+  }
+}
+
+async function loadBookReadingProgress(force = false) {
+  if (!currentUser || (bookReadingProgressLoaded && !force) || bookReadingProgressLoading) return;
+  bookReadingProgressLoading = true;
+  try {
+    const { data, error } = await supabase
+      .from('book_reading_progress')
+      .select('book_id, chapter_index, updated_at')
+      .eq('user_id', currentUser.id);
+    if (error) throw error;
+
+    const cloudProgress = {};
+    (data || []).forEach(row => {
+      cloudProgress[String(row.book_id)] = Number(row.chapter_index || 0);
+    });
+
+    const localKey = 'gtw-reading-progress-' + currentUser.id;
+    let localProgress = {};
+    try { localProgress = JSON.parse(localStorage.getItem(localKey) || '{}'); } catch {}
+
+    const rowsToMigrate = [];
+    Object.entries(localProgress).forEach(([bookId, chapterIndex]) => {
+      if (!Object.prototype.hasOwnProperty.call(cloudProgress, bookId)) {
+        cloudProgress[bookId] = Number(chapterIndex || 0);
+        rowsToMigrate.push({ user_id: currentUser.id, book_id: bookId, chapter_index: Number(chapterIndex || 0) });
+      }
+    });
+
+    bookReadingProgress = cloudProgress;
+    localStorage.setItem(localKey, JSON.stringify(cloudProgress));
+
+    if (rowsToMigrate.length) {
+      const { error: migrateError } = await supabase
+        .from('book_reading_progress')
+        .upsert(rowsToMigrate, { onConflict: 'user_id,book_id' });
+      if (migrateError) console.warn('Older local reading progress could not be synced:', migrateError.message);
+    }
+
+    bookReadingProgressLoaded = true;
+  } catch (error) {
+    console.error('Cloud reading progress could not be loaded:', error.message);
+  } finally {
+    bookReadingProgressLoading = false;
+  }
 }
 
 function setBookReadingProgress(bookId, chapterIndex) {
+  if (!bookId) return;
+  const normalizedId = String(bookId);
+  const nextChapter = Math.max(0, Number(chapterIndex) || 0);
+  bookReadingProgress[normalizedId] = nextChapter;
+
   const key = 'gtw-reading-progress-' + (currentUser?.id || 'guest');
-  try { const progress = JSON.parse(localStorage.getItem(key) || '{}'); progress[bookId] = Number(chapterIndex); localStorage.setItem(key, JSON.stringify(progress)); } catch (error) { console.warn('Reading progress could not be saved:', error); }
+  try {
+    const progress = JSON.parse(localStorage.getItem(key) || '{}');
+    progress[normalizedId] = nextChapter;
+    localStorage.setItem(key, JSON.stringify(progress));
+  } catch (error) {
+    console.warn('Local reading progress could not be saved:', error);
+  }
+
+  if (currentUser) {
+    supabase.from('book_reading_progress').upsert({
+      user_id: currentUser.id,
+      book_id: normalizedId,
+      chapter_index: nextChapter,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id,book_id' }).then(({ error }) => {
+      if (error) console.error('Cloud reading progress could not be saved:', error.message);
+    });
+  }
 }
 async function loadSavedBooks(force = false) {
   if (!currentUser || (savedBooksLoaded && !force) || savedBooksLoading) return;
@@ -1672,6 +1751,7 @@ function renderLibrary(t) {
           <div class="building-panel" style="margin:0 0 18px;padding:16px 20px;">
             <strong>📍 ${isSw ? 'Uliishia kusoma hapa:' : 'Continue reading:'}</strong>
             <span> ${isSw ? 'Sura' : 'Chapter'} ${Math.min(Number(libraryOpenChapter || 0) + 1, chapters.length)} — ${escapeHtml(chapters[Math.min(Number(libraryOpenChapter || 0), chapters.length - 1)]?.[1] || '')}</span>
+            <p style="margin:8px 0 0;font-size:13px;color:#60736b;">${currentUser ? (isSw ? '✓ Maendeleo yanahifadhiwa kwenye akaunti yako na yataonekana kwenye vifaa vingine utakapoingia.' : '✓ Progress is synced to your account and will appear on your other devices when you sign in.') : (isSw ? 'Ingia kwenye akaunti yako ili maendeleo ya kusoma yahifadhiwe na yaonekane kwenye vifaa vingine.' : 'Sign in to sync reading progress and continue on your other devices.')}</p>
           </div>
         ` : ''}
         ${book.isUploaded && book.id ? `
@@ -3212,8 +3292,17 @@ async function initializeApp() {
     currentUser = data.session?.user || null;
   }
 
+  if (currentUser) await loadBookReadingProgress(true);
+
   supabase.auth.onAuthStateChange((event, session) => {
     currentUser = session?.user || null;
+
+    if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') {
+      if (currentUser) {
+        bookReadingProgressLoaded = false;
+        setTimeout(() => loadBookReadingProgress(true), 0);
+      }
+    }
 
     if (event === 'PASSWORD_RECOVERY') {
       isPasswordRecovery = true;
@@ -3223,10 +3312,9 @@ async function initializeApp() {
 
     if (event === 'SIGNED_OUT') {
       isPasswordRecovery = false;
-
-      if (active === 'space') {
-        render();
-      }
+      bookReadingProgress = {};
+      bookReadingProgressLoaded = false;
+      if (active === 'space') render();
     }
   });
 
