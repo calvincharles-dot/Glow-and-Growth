@@ -53,6 +53,7 @@ let bookReadingProgressLoading = false;
 
 let learningCategory = 'all';
 let learningOpenArticle = null;
+let learningOpenBook = null;
 let learningSearch = '';
 let learningDbLoaded = false;
 let learningDbLoading = false;
@@ -1497,7 +1498,7 @@ async function loadLibraryBooks() {
 
     loadLibraryBooks.loaded = true;
 
-    if (active === 'library') render();
+    if (active === 'library' || active === 'learning') render();
 
   } catch (error) {
     console.error('Library error:', error.message);
@@ -1668,238 +1669,13 @@ async function removeSavedBook(bookId) {
 }
 
 function renderLibrary(t) {
-  const categories = [
-    ['all', language === 'sw' ? 'Vitabu vyote' : 'All books'],
-    ['christian', language === 'sw' ? 'Vitabu vya Kikristo' : 'Christian books'],
-    ['history', language === 'sw' ? 'Historia' : 'History'],
-    ['knowledge', language === 'sw' ? 'Maarifa' : 'Knowledge'],
-    ['business', language === 'sw' ? 'Biashara' : 'Business'],
-    ['technology', language === 'sw' ? 'Teknolojia' : 'Technology'],
-    ['personal', language === 'sw' ? 'Maendeleo binafsi' : 'Personal development']
-  ];
-
-  const book = libraryOpenBook !== null
-    ? libraryBooks[Number(libraryOpenBook)]
-    : null;
-
-  const isSw = language === 'sw';
-
-  if (book) {
-    const pdfUrl = book.pdf_path || '';
-    const readerUrl = /maktaba\\.org/i.test(pdfUrl)
-      ? `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}`
-      : pdfUrl;
-
-    if (false && pdfUrl) {
-      return `
-        <section class="section-page">
-          <button class="back-button" id="library-back">
-            ← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}
-          </button>
-
-          <div style="background:linear-gradient(135deg,#173b35,#28745e);color:white;padding:30px 22px;border-radius:18px;margin:18px 0;">
-            <div style="font-size:45px;">📘</div>
-            <h1 style="color:white;margin:12px 0;">${escapeHtml(book.title)}</h1>
-            <p style="color:#e2eee9;">${escapeHtml(book.author || 'Good Time With')}</p>
-          </div>
-          ${book.isUploaded && book.id ? `
-            <button type="button" data-save-book="${escapeHtml(book.id)}" style="margin:0 0 16px;padding:12px 18px;border:0;border-radius:10px;background:#28745e;color:white;cursor:pointer;">
-              🔖 ${isSw ? 'Hifadhi kwenye My Profile' : 'Save to My Profile'}
-            </button>
-          ` : ''}
-          <iframe
-            src="${escapeHtml(readerUrl)}"
-            title="${escapeHtml(book.title)}"
-            style="width:100%;height:75vh;border:1px solid #ddd;border-radius:14px;background:white;"
-          ></iframe>
-
-          <p style="margin:10px 0 16px;font-size:13px;">
-            ${isSw ? 'Ikiwa kitabu hakionekani, ' : 'If the book does not appear, '}
-            <a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">
-              ${isSw ? 'fungua PDF moja kwa moja hapa' : 'open the PDF directly here'}
-            </a>.
-          </p>
-
-          <p style="color:var(--muted);font-size:13px;">${escapeHtml(book.description || '')}</p>
-        </section>
-      `;
-    }
-
-    const content = isSw
-      ? (book.content_sw || book.sw || book.content_en || book.en || '')
-      : (book.content_en || book.en || book.content_sw || book.sw || '');
-
-    if (!String(content).trim()) {
-      return '<section class="section-page"><button class="back-button" id="library-back">← ' + (isSw ? 'Rudi Maktabani' : 'Back to Library') + '</button><div class="building-panel" style="margin-top:20px;padding:28px"><div style="font-size:42px">📘</div><h1>' + escapeHtml(book.title) + '</h1><p>' + escapeHtml(book.author || 'Good Time With') + '</p><p>' + (isSw ? 'Maudhui ya kitabu hiki bado yanaandaliwa ili kisomwe moja kwa moja ndani ya app.' : 'This book is being prepared for reading directly inside the app.') + '</p></div></section>';
-    }
-
-    const chapters = [...(content || '').matchAll(
-      /<h2>(.*?)<\/h2>([\s\S]*?)(?=<h2>|$)/gi
-    )];
-
-    return `
-      <section class="section-page">
-        <button class="back-button" id="library-back">
-          ← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}
-        </button>
-
-        <div style="background:linear-gradient(135deg,#173b35,#28745e);color:white;padding:32px 24px;border-radius:20px;margin:20px 0;text-align:center;">
-          <div style="font-size:55px;">📚</div>
-          <h1 style="color:white;margin:14px 0 8px;">${escapeHtml(book.title)}</h1>
-          <p style="color:#e2eee9;">${escapeHtml(book.author || 'Good Time With')}</p>
-          <p style="color:#e2eee9;font-size:13px;">
-            ${chapters.length} ${isSw ? 'Sura' : 'Chapters'}
-          </p>
-          ${book.description ? `<p style="color:#e2eee9;max-width:680px;margin:10px auto 0;line-height:1.6;">${escapeHtml(book.description)}</p>` : ''}
-        </div>
-        ${chapters.length ? `
-          <div class="building-panel" style="margin:0 0 18px;padding:16px 20px;">
-            <strong>📍 ${isSw ? 'Uliishia kusoma hapa:' : 'Continue reading:'}</strong>
-            <span> ${isSw ? 'Sura' : 'Chapter'} ${Math.min(Number(libraryOpenChapter || 0) + 1, chapters.length)} — ${escapeHtml(chapters[Math.min(Number(libraryOpenChapter || 0), chapters.length - 1)]?.[1] || '')}</span>
-            <p style="margin:8px 0 0;font-size:13px;color:#60736b;">${currentUser ? (isSw ? '✓ Maendeleo yanahifadhiwa kwenye akaunti yako na yataonekana kwenye vifaa vingine utakapoingia.' : '✓ Progress is synced to your account and will appear on your other devices when you sign in.') : (isSw ? 'Ingia kwenye akaunti yako ili maendeleo ya kusoma yahifadhiwe na yaonekane kwenye vifaa vingine.' : 'Sign in to sync reading progress and continue on your other devices.')}</p>
-          </div>
-        ` : ''}
-        ${book.isUploaded && book.id ? `
-          <button type="button" data-save-book="${escapeHtml(book.id)}" style="margin:0 0 18px;padding:12px 18px;border:0;border-radius:10px;background:#28745e;color:white;cursor:pointer;">
-            🔖 ${isSw ? 'Hifadhi kwenye My Profile' : 'Save to My Profile'}
-          </button>
-        ` : ''}
-
-        <div style="background:#f3f7f5;padding:20px;border-radius:16px;margin-bottom:22px;">
-          <h2 style="color:#205b49;margin-top:0;">
-            ${isSw ? 'Yaliyomo katika kitabu' : 'Table of Contents'}
-          </h2>
-          <p style="color:#60736b;font-size:14px;">
-            ${isSw ? 'Chagua sura unayotaka kusoma.' : 'Choose a chapter to read.'}
-          </p>
-
-          ${chapters.length ? chapters.map((chapter, index) => `
-            <a
-              href="#library-chapter-${index}"
-              style="display:block;padding:12px 14px;margin:8px 0;background:white;border-radius:10px;color:#205b49;text-decoration:none;border:1px solid #e0e9e4;"
-            >
-              ${index + 1}. ${chapter[1]}
-            </a>
-          `).join('') : ''}
-        </div>
-
-        <div style="max-width:850px;margin:auto;">
-          ${chapters.length ? `
-            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;">
-              <button type="button" data-library-prev-chapter ${Number(libraryOpenChapter || 0) <= 0 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">← ${isSw ? 'Sura iliyopita' : 'Previous chapter'}</button>
-              <button type="button" data-library-next-chapter ${Number(libraryOpenChapter || 0) >= chapters.length - 1 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">${isSw ? 'Sura inayofuata' : 'Next chapter'} →</button>
-            </div>
-            ${chapters.map((chapter, index) => `
-            <details
-              id="library-chapter-${index}"
-              ${index === Number(libraryOpenChapter || 0) ? 'open' : ''}
-              style="background:white;border:1px solid #e1e8e3;border-radius:14px;margin:14px 0;overflow:hidden;"
-            >
-              <summary style="padding:18px;background:#f5f8f6;color:#205b49;font-weight:600;cursor:pointer;">
-                ${chapter[1]}
-              </summary>
-
-              <div style="padding:22px;line-height:1.9;color:#35463e;font-size:16px;">
-                ${chapter[2]}
-              </div>
-            </details>
-          `).join('')}
-            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0;">
-              <button type="button" data-library-prev-chapter ${Number(libraryOpenChapter || 0) <= 0 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">← ${isSw ? 'Sura iliyopita' : 'Previous chapter'}</button>
-              <button type="button" data-library-next-chapter ${Number(libraryOpenChapter || 0) >= chapters.length - 1 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">${isSw ? 'Sura inayofuata' : 'Next chapter'} →</button>
-            </div>
-          ` : `
-            <div style="background:white;padding:22px;border-radius:14px;line-height:1.9;">
-              ${content || ''}
-            </div>
-          `}
-        </div>
-
-        <button class="back-button" id="library-back" style="margin-top:25px;">
-          ← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}
-        </button>
-      </section>
-    `;
-  }
-
-  const filtered = libraryBooks.filter(b =>
-    (libraryCategory === 'all' || b.category === libraryCategory) &&
-    (b.title || '').toLowerCase().includes(librarySearch.toLowerCase())
-  );
-
-  const icons = {
-    christian: '✝️',
-    history: '🏛️',
-    knowledge: '💡',
-    business: '💼',
-    technology: '💻',
-    personal: '🌱'
-  };
-
-  return `
-    <section class="section-page">
-      <button class="back-button" data-section="home">← ${t.back}</button>
-
-      <div style="background:linear-gradient(135deg,#173b35,#28745e);color:white;padding:30px 24px;border-radius:20px;margin:20px 0;">
-        <div style="font-size:42px;">📚</div>
-        <h1 style="color:white;margin:10px 0;">
-          ${isSw ? 'Maktaba Yetu' : 'Our Library'}
-        </h1>
-        <p style="color:#e2eee9;">
-          ${isSw ? 'Maarifa, elimu na vitabu vya kujifunza.' : 'Knowledge, education and books for learning.'}
-        </p>
-      </div>
-
-      <input
-        id="library-search"
-        type="search"
-        placeholder="${isSw ? 'Tafuta kitabu...' : 'Search books...'}"
-        value="${escapeHtml(librarySearch)}"
-        style="width:100%;padding:14px;border:1px solid #dce5df;border-radius:12px;margin:10px 0 18px;"
-      >
-
-      <div class="building-panel" style="margin:24px 0;">
-        <h2>📚 ${isSw ? 'Vitabu vya kusoma ndani ya Good Time With' : 'Books to read inside Good Time With'}</h2>
-        <p>${isSw ? 'Vitabu vilivyo kwenye orodha hapa chini vinafunguka ndani ya programu. Fungua kitabu kisha chagua “Hifadhi kwenye Vitabu Vyangu” ili uendelee kusoma baadaye.' : 'Books listed below open inside the app. Open a book and choose “Save to My Books” to continue reading later.'}</p>
-      </div>
-
-      <div class="library-categories" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;">
-        ${categories.map(([id, name]) => `
-          <button
-            data-library-category="${id}"
-            class="${libraryCategory === id ? 'selected' : ''}"
-            style="padding:10px 15px;border-radius:25px;border:1px solid #dce5df;cursor:pointer;"
-          >${name}</button>
-        `).join('')}
-      </div>
-
-      <div class="library-books" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;">
-        ${filtered.length ? filtered.map(b => `
-          <button
-            class="service-card"
-            data-library-book="${libraryBooks.indexOf(b)}"
-            style="text-align:left;padding:20px;border-radius:16px;min-height:190px;border:1px solid #e0e8e2;background:white;cursor:pointer;"
-          >
-            <div style="background:linear-gradient(135deg,#173b35,#39856b);height:95px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:15px;">
-              ${b.pdf_path ? '📕' : (icons[b.category] || '📚')}
-            </div>
-
-            <span class="service-title" style="display:block;font-weight:700;margin-bottom:8px;">
-              ${escapeHtml(b.title)}
-            </span>
-
-            <span class="service-desc" style="display:block;color:#718078;font-size:13px;">
-              ${escapeHtml((b.description || (isSw ? 'Fungua kitabu na usome sura zake.' : 'Open the book and read its chapters.')).slice(0,110))}
-            </span>
-          </button>
-        `).join('') : `
-          <p>${isSw ? 'Hakuna kitabu kilichopatikana.' : 'No books found.'}</p>
-        `}
-      </div>
-    </section>
-  `;
+  return `<section class="section-page">
+    <button class="back-button" data-section="home">← ${t.back}</button>
+    <div class="section-symbol">📚</div>
+    <h1>${language === 'sw' ? 'Maktaba' : 'Library'}</h1>
+    <p class="section-description">${language === 'sw' ? 'Sehemu hii itaandaliwa kwa matumizi mapya.' : 'This section will be prepared for a new purpose.'}</p>
+  </section>`;
 }
-
 
 async function loadLearningLessons() {
   if (learningDbLoaded || learningDbLoading) return;
@@ -1933,45 +1709,89 @@ async function loadLearningLessons() {
 
 function renderLearning(t) {
   const categories = [
-    ['all', language === 'sw' ? 'Masomo yote' : 'All lessons'],
+    ['all', language === 'sw' ? 'Masomo yote' : 'All learning'],
     ['technology', language === 'sw' ? 'Teknolojia' : 'Technology'],
     ['business', language === 'sw' ? 'Biashara' : 'Business'],
     ['life', language === 'sw' ? 'Maisha' : 'Life'],
-    ['relationships', language === 'sw' ? 'Mahusiano' : 'Relationships']
+    ['relationships', language === 'sw' ? 'Mahusiano' : 'Relationships'],
+    ['christian', language === 'sw' ? 'Kikristo' : 'Christian'],
+    ['history', language === 'sw' ? 'Historia' : 'History'],
+    ['knowledge', language === 'sw' ? 'Maarifa' : 'Knowledge'],
+    ['personal', language === 'sw' ? 'Maendeleo binafsi' : 'Personal development']
   ];
 
   if (!learningDbLoaded && !learningDbLoading) setTimeout(() => loadLearningLessons(), 0);
-  const article = learningArticles.find(a => String(a.id) === String(learningOpenArticle));
+  if (!loadLibraryBooks.loaded && !loadLibraryBooks.loading) setTimeout(() => loadLibraryBooks(), 0);
 
+  if (learningOpenBook !== null) {
+    const book = libraryBooks.find(b => String(b.id) === String(learningOpenBook));
+    if (!book) {
+      return `<section class="section-page"><button class="back-button" id="learning-back">← ${language === 'sw' ? 'Rudi kwenye masomo' : 'Back to learning'}</button><p>${language === 'sw' ? 'Kitabu kinapakiwa...' : 'Loading book...'}</p></section>`;
+    }
+    const content = language === 'sw'
+      ? (book.content_sw || book.sw || book.content_en || book.en || '')
+      : (book.content_en || book.en || book.content_sw || book.sw || '');
+    const headings = [...String(content).matchAll(/<h2>(.*?)<\\/h2>/gi)];
+    const currentIndex = Math.max(0, Math.min(Number(getBookReadingProgress(book.id) || 0), Math.max(0, headings.length - 1)));
+    let sectionIndex = -1;
+    const formattedContent = String(content).replace(/<h2>(.*?)<\\/h2>/gi, (match, heading) => {
+      sectionIndex += 1;
+      return `<h2 id="learning-book-section-${sectionIndex}" data-learning-book-section="${sectionIndex}">${heading}</h2>`;
+    });
+    return `<section class="section-page learning-reader">
+      <button class="back-button" id="learning-back">← ${language === 'sw' ? 'Rudi kwenye masomo' : 'Back to learning'}</button>
+      <h1>${escapeHtml(language === 'sw' ? book.title : (book.title_en || book.title))}</h1>
+      <p class="section-description">${escapeHtml(book.author || 'Good Time With')}</p>
+      <div class="building-panel learning-book-content" style="padding:24px;line-height:1.9;font-size:17px;white-space:pre-line;">
+        ${formattedContent || (language === 'sw' ? 'Maudhui ya kitabu hiki bado hayajawekwa.' : 'This book has no content yet.')}
+      </div>
+      <p class="section-description">${currentUser ? (language === 'sw' ? 'Maendeleo yako yanahifadhiwa kwenye akaunti yako na yataonekana kwenye vifaa vingine utakapoingia.' : 'Your progress is saved to your account and will appear on your other devices when you sign in.') : (language === 'sw' ? 'Ingia kwenye akaunti yako ili kusawazisha sehemu uliyofikia kwenye vifaa vingine.' : 'Sign in to sync your reading position across devices.')}</p>
+      ${book.isUploaded && book.id ? `<button type="button" data-save-book="${escapeHtml(book.id)}" style="padding:12px 18px;border:0;border-radius:10px;background:#28745e;color:white;cursor:pointer;">🔖 ${language === 'sw' ? 'Hifadhi kwenye Vitabu Vyangu' : 'Save to My Books'}</button>` : ''}
+    </section>`;
+  }
+
+  const article = learningArticles.find(a => String(a.id) === String(learningOpenArticle));
   if (article) {
     return `<section class="section-page">
-      <button class="back-button" id="learning-back">← ${language === 'sw' ? 'Rudi kwenye masomo' : 'Back to lessons'}</button>
+      <button class="back-button" id="learning-back">← ${language === 'sw' ? 'Rudi kwenye masomo' : 'Back to learning'}</button>
       <h1>${language === 'sw' ? article.title : article.enTitle}</h1>
       <div class="building-panel"><p>${language === 'sw' ? article.sw : article.en}</p></div>
     </section>`;
   }
 
-  const filtered = learningArticles.filter(a =>
+  const searchTerm = learningSearch.toLowerCase();
+  const filteredLessons = learningArticles.filter(a =>
     (!a.language || a.language === language) &&
     (learningCategory === 'all' || a.category === learningCategory) &&
-    (language === 'sw' ? a.title : a.enTitle).toLowerCase().includes(learningSearch.toLowerCase())
+    (language === 'sw' ? a.title : a.enTitle).toLowerCase().includes(searchTerm)
+  );
+  const filteredBooks = libraryBooks.filter(book =>
+    (learningCategory === 'all' || book.category === learningCategory) &&
+    String(language === 'sw' ? book.title : (book.title_en || book.title)).toLowerCase().includes(searchTerm)
   );
 
   return `<section class="section-page">
     <button class="back-button" data-section="home">← ${t.back}</button>
     <h1>${language === 'sw' ? 'Kujifunza' : 'Learning'}</h1>
-    <p>${language === 'sw' ? 'Chagua somo na ujifunze.' : 'Choose a lesson and learn.'}</p>
-    <input id="learning-search" type="search" placeholder="${language === 'sw' ? 'Tafuta somo...' : 'Search lessons...'}" value="${escapeHtml(learningSearch)}">
+    <p>${language === 'sw' ? 'Chagua somo au kitabu na ujifunze.' : 'Choose a lesson or a book and learn.'}</p>
+    <input id="learning-search" type="search" placeholder="${language === 'sw' ? 'Tafuta somo au kitabu...' : 'Search lessons or books...'}" value="${escapeHtml(learningSearch)}">
     <div class="library-categories">
       ${categories.map(([id,name]) => `<button data-learning-category="${id}" class="${learningCategory === id ? 'selected' : ''}">${name}</button>`).join('')}
     </div>
     <div class="library-books">
-      ${filtered.length ? filtered.map(a => `
+      ${filteredLessons.map(a => `
         <button class="service-card" data-learning-article="${escapeHtml(a.id)}">
           <span class="service-icon">📘</span>
-          <span class="service-title">${language === 'sw' ? a.title : a.enTitle}</span>
+          <span class="service-title">${escapeHtml(language === 'sw' ? a.title : a.enTitle)}</span>
           <span class="service-desc">${language === 'sw' ? 'Fungua na usome' : 'Open and read'}</span>
-        </button>`).join('') : `<p>${language === 'sw' ? 'Hakuna somo lililopatikana.' : 'No lessons found.'}</p>`}
+        </button>`).join('')}
+      ${filteredBooks.map(b => `
+        <button class="service-card" data-learning-book="${escapeHtml(b.id)}">
+          <span class="service-icon">${b.category === 'christian' ? '✝️' : '📘'}</span>
+          <span class="service-title">${escapeHtml(language === 'sw' ? b.title : (b.title_en || b.title))}</span>
+          <span class="service-desc">${escapeHtml((b.description || (language === 'sw' ? 'Fungua na usome' : 'Open and read')).slice(0,110))}</span>
+        </button>`).join('')}
+      ${(!filteredLessons.length && !filteredBooks.length) ? `<p>${language === 'sw' ? 'Hakuna somo au kitabu kilichopatikana.' : 'No lessons or books found.'}</p>` : ''}
     </div>
   </section>`;
 }
@@ -2951,16 +2771,13 @@ if (active === 'space') {
       const savedBook = savedBooks.find(book => String(book.id) === String(openSavedButton.dataset.openSavedBook));
       if (savedBook) {
         const index = libraryBooks.findIndex(book => String(book.id) === String(savedBook.id));
-        if (index >= 0) {
-          libraryOpenBook = index;
-          active = 'library';
-          render();
-        } else {
+        if (index < 0) {
           libraryBooks.push({ ...savedBook, sw: savedBook.content_sw || savedBook.description || '', en: savedBook.content_en || savedBook.description || '', isUploaded: true });
-          libraryOpenBook = libraryBooks.length - 1;
-          active = 'library';
-          render();
         }
+        learningOpenBook = savedBook.id;
+        learningOpenArticle = null;
+        active = 'learning';
+        render();
       }
       return;
     }
@@ -3037,9 +2854,41 @@ if (active === 'space') {
     app.querySelectorAll('[data-learning-article]').forEach(button => {
       button.addEventListener('click', () => {
         learningOpenArticle = button.dataset.learningArticle;
+        learningOpenBook = null;
         render();
       });
     });
+
+    app.querySelectorAll('[data-learning-book]').forEach(button => {
+      button.addEventListener('click', () => {
+        learningOpenBook = button.dataset.learningBook;
+        learningOpenArticle = null;
+        libraryOpenChapter = getBookReadingProgress(learningOpenBook);
+        render();
+        setTimeout(() => {
+          const target = document.getElementById('learning-book-section-' + libraryOpenChapter);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      });
+    });
+
+    if (learningOpenBook !== null) {
+      const openedBook = libraryBooks.find(book => String(book.id) === String(learningOpenBook));
+      const headings = [...app.querySelectorAll('[data-learning-book-section]')];
+      window.onscroll = () => {
+        if (!openedBook || !headings.length) return;
+        let visibleIndex = 0;
+        headings.forEach((heading, index) => {
+          if (heading.getBoundingClientRect().top <= 190) visibleIndex = index;
+        });
+        if (visibleIndex !== Number(libraryOpenChapter || 0)) {
+          libraryOpenChapter = visibleIndex;
+          setBookReadingProgress(openedBook.id, visibleIndex);
+        }
+      };
+    } else {
+      window.onscroll = null;
+    }
 
     const search = app.querySelector('#learning-search');
 
@@ -3059,6 +2908,8 @@ if (active === 'space') {
     if (back) {
       back.addEventListener('click', () => {
         learningOpenArticle = null;
+        learningOpenBook = null;
+        window.onscroll = null;
         render();
       });
     }
