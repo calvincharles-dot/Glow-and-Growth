@@ -1,4 +1,4 @@
-const CACHE_NAME = 'good-time-with-shell-v5';
+const CACHE_NAME = 'glow-and-growth-shell-v6';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', event => {
@@ -9,8 +9,10 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
-      keys.filter(key => key.startsWith('good-time-with-') && key !== CACHE_NAME)
-        .map(key => caches.delete(key))
+      keys.filter(key =>
+        (key.startsWith('good-time-with-') || key.startsWith('glow-and-growth-')) &&
+        key !== CACHE_NAME
+      ).map(key => caches.delete(key))
     ))
   );
   self.clients.claim();
