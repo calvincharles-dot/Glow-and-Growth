@@ -1551,3 +1551,51 @@ body:has(.section-page) .brand-mark{background:#c85a12!important}
 :root:not([data-theme="dark"]) body:has(.home-dashboard) .mobile-nav {
   background:rgba(139,55,8,.98)!important;
 }
+
+
+/* LIBRARY LIGHT MODE — restore readable contrast without changing other pages */
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-hero{
+  background:linear-gradient(135deg,#173b35,#28745e)!important;
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-hero :is(h1,p,.eyebrow){
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-category-heading,
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-section-heading,
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-category-heading h2,
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-section-heading h2{
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-section-note{
+  color:#d5e0dc!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-search-wrap label{
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-search-wrap input{
+  background:#fffefa!important;color:#24352e!important;border-color:#b9c9c0!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-categories button{
+  background:#fffefa!important;color:#24352e!important;border-color:#cbd8d0!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-categories button.selected{
+  background:#176b52!important;color:#fff!important;border-color:#176b52!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-book-card,
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-external-book,
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-source-card,
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-offline-row,
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-empty-content{
+  background:#fffefa!important;color:#24352e!important;border-color:#d7e1da!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-book-card :is(strong,small,.service-title,.service-desc),
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-external-book :is(h3,p,small,.library-source-name,.library-book-author),
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-source-card :is(strong,small,b),
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-offline-row :is(strong,small),
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-empty-content :is(p,h3){
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-external-book .library-license-note{
+  color:#765a2d!important;
+}
