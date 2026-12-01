@@ -2904,6 +2904,17 @@ if (active === 'space') {
       return;
     }
 
+    const chapterSummary = event.target.closest('details[id^="library-chapter-"] > summary');
+    if (chapterSummary && libraryOpenBook !== null) {
+      const chapterDetails = chapterSummary.parentElement;
+      const chapterIndex = Number((chapterDetails?.id || '').replace('library-chapter-', ''));
+      if (Number.isFinite(chapterIndex)) {
+        libraryOpenChapter = chapterIndex;
+        const openedBook = libraryBooks[Number(libraryOpenBook)];
+        if (openedBook?.id) setBookReadingProgress(openedBook.id, chapterIndex);
+      }
+    }
+
     const chapterLink = event.target.closest('a[href^="#library-chapter-"]');
     if (chapterLink && libraryOpenBook !== null) {
       const chapterIndex = Number((chapterLink.getAttribute('href') || '').replace('#library-chapter-', ''));
