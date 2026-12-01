@@ -1731,10 +1731,10 @@ function renderLearning(t) {
     const content = language === 'sw'
       ? (book.content_sw || book.sw || book.content_en || book.en || '')
       : (book.content_en || book.en || book.content_sw || book.sw || '');
-    const headings = [...String(content).matchAll(/<h2>(.*?)<\\/h2>/gi)];
+    const headings = [...String(content).matchAll(/<h2>(.*?)<\/h2>/gi)];
     const currentIndex = Math.max(0, Math.min(Number(getBookReadingProgress(book.id) || 0), Math.max(0, headings.length - 1)));
     let sectionIndex = -1;
-    const formattedContent = String(content).replace(/<h2>(.*?)<\\/h2>/gi, (match, heading) => {
+    const formattedContent = String(content).replace(/<h2>(.*?)<\/h2>/gi, (match, heading) => {
       sectionIndex += 1;
       return `<h2 id="learning-book-section-${sectionIndex}" data-learning-book-section="${sectionIndex}">${heading}</h2>`;
     });
