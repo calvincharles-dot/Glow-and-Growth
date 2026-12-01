@@ -1736,7 +1736,7 @@ function renderLearning(t) {
       sectionIndex += 1;
       // Turn old numbered chapter labels into clean, bold topic headings.
       const cleanHeading = heading
-        .replace(/^\\s*(?:Sura\\s+ya|Chapter)\\s+\\d+\\s*[:.\\-–—]?\\s*/i, '')
+        .replace(/^\s*(?:(?:Sura\s+ya|Sura|Chapter)\s+\d+\s*[:.\-–—]?\s*)/i, '')
         .trim();
       return `<h2 id="learning-book-section-${sectionIndex}" data-learning-book-section="${sectionIndex}"><strong>${cleanHeading}</strong></h2>`;
     });
