@@ -976,3 +976,49 @@ footer{background:#eee7dc;border-color:#e3d9ca}
 .book-reading-panel summary{cursor:pointer;font-weight:700}
 .book-reading-panel [style*="line-height"]{line-height:1.9!important}
 @media(max-width:600px){.library-books{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.library-book-card{padding:12px;min-height:225px}.library-book-cover{height:85px}.book-toc,.book-reading-panel{padding:17px}}
+
+
+/* Digital Library — careful first-stage catalogue and reader */
+.library-page{max-width:1120px}
+.library-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:28px 0 30px;padding:clamp(24px,4vw,42px);border:1px solid #dce7df;border-radius:18px;background:linear-gradient(125deg,#f0f6f0 0%,#e6f0e9 55%,#f8f5e9 100%)}
+.library-hero h1{margin:9px 0 10px;font-size:clamp(28px,4vw,42px)}
+.library-hero p{max-width:620px;margin:0;color:#607168}
+.library-hero-icon{display:grid;place-items:center;flex:0 0 100px;width:100px;height:100px;border-radius:28px;background:#fff9;box-shadow:0 12px 30px #244b4612;font-size:48px}
+.library-search-wrap{max-width:720px;margin:0 0 26px}
+.library-search-wrap label{display:block;margin:0 0 8px;color:#52665b;font-size:13px;font-weight:700}
+.library-search-wrap input{min-height:50px}
+.library-category-heading,.library-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 12px}
+.library-category-heading h2,.library-section-heading h2{margin:0;font:700 21px 'Libre Baskerville',serif}
+.library-category-heading>span,.library-count{color:#6a7b70;font-size:12px;font-weight:700}
+.library-section-heading .eyebrow{display:block;margin-bottom:6px}
+.library-section-note{max-width:760px;margin:0 0 18px;color:#68786f;font-size:13px}
+.library-books .library-book-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:300px;text-align:left;border:1px solid #e1e8e2;transition:transform .2s,border-color .2s,box-shadow .2s}
+.library-books .library-book-card:hover{transform:translateY(-3px);border-color:#a9c6b3;box-shadow:0 12px 28px #173f6212}
+.library-book-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:128px;margin-bottom:5px;border-radius:10px;background:linear-gradient(145deg,#e4eee5,#cbdccf);color:#31594a}
+.library-book-cover>span{font-size:38px}
+.library-book-cover small{font:500 9px 'DM Mono',monospace;letter-spacing:1.2px}
+.library-book-author{color:#728076;font-size:11px}
+.library-book-open-label{margin-top:auto;color:#176b52;font-size:12px;font-weight:700}
+.library-external-heading{margin-top:44px;padding-top:28px;border-top:1px solid #e2e9e3}
+.library-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.library-source-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:175px;padding:19px;border:1px solid #dfe8e1;border-radius:12px;background:#fffefa;color:#253b32;transition:border-color .2s,transform .2s}
+.library-source-card:hover{border-color:#9fbea9;transform:translateY(-2px);text-decoration:none}
+.library-source-card>span{font-size:24px}
+.library-source-card strong{font-family:'Libre Baskerville',serif;font-size:14px}
+.library-source-card small{color:#6c7a71;line-height:1.5}
+.library-source-card b{margin-top:auto;color:#176b52;font-size:11px}
+.library-reader{max-width:850px}
+.library-reader-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.library-reader h1{margin:10px 0;font-family:'Libre Baskerville',serif}
+.library-language-tag{padding:5px 10px;border-radius:999px;background:#e8f1e9;color:#31594a;font-size:11px;font-weight:700}
+.library-author{color:#63756a;font-size:13px}
+.library-reader-content{margin:24px 0;padding:clamp(20px,4vw,38px);border:1px solid #e4e9e2;border-radius:14px;background:#fffefa;color:#34453b;font:17px/1.9 'Source Sans 3',sans-serif}
+.library-reader-content h2{margin:1.7em 0 .55em;color:#244b3d;font:700 21px/1.45 'Libre Baskerville',serif}
+.library-reader-content h2:first-child{margin-top:0}
+.library-reader-content p{margin:0 0 1.1em}
+.library-reader-footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:18px;border-radius:12px;background:#f0f5ef}
+.library-reader-footer button{padding:11px 16px;border:0;border-radius:8px;background:#244b46;color:white;font-weight:700}
+.library-reader-footer p{flex:1;min-width:220px;margin:0;color:#607168;font-size:12px}
+.library-empty-content{padding:24px;border:1px dashed #cbd9ce;border-radius:12px;background:#f7faf6}
+.library-empty-content h2,.library-empty-content h3{margin-top:0;color:#31594a}
+@media(max-width:700px){.library-hero{align-items:flex-start;padding:22px;border-radius:13px}.library-hero-icon{flex-basis:66px;width:66px;height:66px;border-radius:18px;font-size:32px}.library-source-grid{grid-template-columns:1fr}.library-source-card{min-height:135px}.library-reader-content{font-size:16px}.library-category-heading h2,.library-section-heading h2{font-size:18px}}
