@@ -30,3 +30,5 @@ using ((select auth.uid()) = user_id)
 with check ((select auth.uid()) = user_id);
 
 grant select, insert, update on public.book_reading_progress to authenticated;
+
+create index if not exists book_reading_progress_book_id_idx on public.book_reading_progress (book_id);
