@@ -1419,7 +1419,7 @@ function renderBible(t) {
 
   return `<section class="bible-page">
     <button class="back-button" data-section="home">← ${t.back}</button>
-    <div class="bible-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Soma Biblia ndani ya programu, hata bila intaneti baada ya kupakua.':'Read the Bible inside the app, even offline after downloading.'}</p></div><span class="offline-pill">● ${(bibleLanguage==='swhonen'?savedSw:savedKjv)?'OFFLINE':'READY TO DOWNLOAD'}</span></div>
+    <div class="bible-heading"><div><span class="eyebrow">GLOW NA GROWTH</span><h1>📖 ${language==='sw'?'Biblia':'Bible'}</h1><p>${language==='sw'?'Soma Biblia ndani ya programu, hata bila intaneti baada ya kupakua.':'Read the Bible inside the app, even offline after downloading.'}</p></div><span class="offline-pill">● ${(bibleLanguage==='swhonen'?savedSw:savedKjv)?'OFFLINE':'READY TO DOWNLOAD'}</span></div>
     <div class="reader-controls">
       <label>${language==='sw'?'Toleo':'Version'}<select id="bible-language"><option value="swhonen" ${bibleLanguage==='swhonen'?'selected':''}>Kiswahili — Toleo Wazi Neno (2015)</option><option value="kjv" ${bibleLanguage==='kjv'?'selected':''}>English — King James Version (KJV)</option></select></label>
       <label>${language==='sw'?'Kitabu':'Book'}<select id="bible-book">${bookOptions}</select></label>
@@ -1542,7 +1542,7 @@ async function saveBookOffline(bookId) {
     const record = {
       id: String(book.id),
       title: book.title || '',
-      author: book.author || 'Good Time With',
+      author: book.author || 'Glow na Growth',
       category: book.category || 'knowledge',
       language: book.language || 'sw',
       description: book.description || '',
@@ -1565,8 +1565,8 @@ async function saveBookOffline(bookId) {
     }
     await loadOfflineLibraryBooks(true);
     alert(language === 'sw'
-      ? 'Kitabu kimehifadhiwa ndani ya Good Time With. Sasa unaweza kukisoma bila intaneti kwenye kifaa hiki.'
-      : 'Book saved inside Good Time With. You can now read it offline on this device.');
+      ? 'Kitabu kimehifadhiwa ndani ya Glow na Growth. Sasa unaweza kukisoma bila intaneti kwenye kifaa hiki.'
+      : 'Book saved inside Glow na Growth. You can now read it offline on this device.');
   } catch (error) {
     alert((language === 'sw' ? 'Imeshindikana kuhifadhi offline: ' : 'Could not save offline: ') + error.message);
   }
@@ -1837,7 +1837,7 @@ const externalLibraryBooks = [
     license: 'CC BY-NC 3.0 — matumizi yasiyo ya kibiashara pekee',
     licenseUrl: 'https://creativecommons.org/licenses/by-nc/3.0/',
     url: 'https://www.pagineapp.com/explore/book/mbili-sw-ke',
-    description: 'Kitabu kifupi cha picha cha Kiswahili. Good Time With inaunganisha tu kwenye chanzo; haipakui wala kukihifadhi.'
+    description: 'Kitabu kifupi cha picha cha Kiswahili. Glow na Growth inaunganisha tu kwenye chanzo; haipakui wala kukihifadhi.'
   },
   {
     identifier: 'gutenberg:1342',
@@ -1957,9 +1957,9 @@ function renderExternalLibraryReader(book, index, t) {
   const readerUrl = gutenbergHtml[book.identifier] || book.url;
   return '<section class="section-page library-page library-reader library-external-reader">' +
     '<button class="back-button" type="button" id="library-external-back">← ' + (isSw ? 'Rudi Maktabani' : 'Back to Library') + '</button>' +
-    '<div class="library-reader-topline"><span class="eyebrow">GOOD TIME WITH · IN-APP READER</span><span class="library-language-tag">' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</span></div>' +
+    '<div class="library-reader-topline"><span class="eyebrow">GLOW NA GROWTH · IN-APP READER</span><span class="library-language-tag">' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</span></div>' +
     '<h1>' + escapeHtml(book.title) + '</h1><p class="library-author">' + escapeHtml(book.creator) + ' · ' + escapeHtml(book.source) + '</p>' +
-    '<div class="external-reader-notice">' + (isSw ? 'Unasoma kupitia ukurasa rasmi wa kitabu ndani ya Good Time With. Ikiwa chanzo hakiruhusu kuonyeshwa ndani ya programu, tumia kitufe cha kufungua chanzo rasmi hapa chini.' : 'You are viewing the book’s official reading page inside Good Time With. If the source blocks in-app display, use the official-source button below.') + '</div>' +
+    '<div class="external-reader-notice">' + (isSw ? 'Unasoma kupitia ukurasa rasmi wa kitabu ndani ya Glow na Growth. Ikiwa chanzo hakiruhusu kuonyeshwa ndani ya programu, tumia kitufe cha kufungua chanzo rasmi hapa chini.' : 'You are viewing the book’s official reading page inside Glow na Growth. If the source blocks in-app display, use the official-source button below.') + '</div>' +
     '<div class="external-reader-frame-wrap"><iframe class="external-reader-frame" src="' + escapeHtml(readerUrl) + '" title="' + escapeHtml(book.title) + '" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>' +
     '<div class="library-reader-footer"><a class="external-reader-source" href="' + escapeHtml(book.url) + '" target="_blank" rel="noopener noreferrer">' + (isSw ? 'Fungua chanzo rasmi ikiwa hakionekani hapa ↗' : 'Open official source if it does not display here ↗') + '</a><p>' + escapeHtml(book.license) + '</p></div>' +
     '<button class="back-button" type="button" id="library-external-back-bottom">← ' + (isSw ? 'Rudi Maktabani' : 'Return to Library') + '</button>' +
@@ -2005,9 +2005,9 @@ function renderLibrary(t) {
     const isOfflineSaved = offlineLibraryBooks.some(item => String(item.id) === String(book.id));
     return '<section class="section-page library-page library-reader">' +
       '<button class="back-button" id="library-back">← ' + (isSw ? 'Rudi Maktabani' : 'Back to Library') + '</button>' +
-      '<div class="library-reader-topline"><span class="eyebrow">GOOD TIME WITH · LIBRARY</span><span class="library-language-tag">' + (isSw ? 'Kiswahili' : 'English') + '</span></div>' +
+      '<div class="library-reader-topline"><span class="eyebrow">GLOW NA GROWTH · LIBRARY</span><span class="library-language-tag">' + (isSw ? 'Kiswahili' : 'English') + '</span></div>' +
       '<h1>' + escapeHtml(isSw ? book.title : (book.title_en || book.title)) + '</h1>' +
-      '<p class="library-author">' + escapeHtml(book.author || 'Good Time With') + '</p>' +
+      '<p class="library-author">' + escapeHtml(book.author || 'Glow na Growth') + '</p>' +
       (book.description ? '<p class="section-description">' + escapeHtml(book.description) + '</p>' : '') +
       '<div class="library-reader-content">' +
       (formattedContent || '<div class="library-empty-content"><h2>' + (isSw ? 'Maudhui bado hayajawekwa' : 'Content not available yet') + '</h2><p>' + (isSw ? 'Kitabu hiki bado hakina maandishi ya kusomea ndani ya programu.' : 'This book does not yet have reading content inside the app.') + '</p></div>') +
@@ -2038,22 +2038,22 @@ function renderLibrary(t) {
 
   return '<section class="section-page library-page">' +
     '<button class="back-button" data-section="home">← ' + t.back + '</button>' +
-    '<div class="library-hero"><div><span class="eyebrow">GOOD TIME WITH · READ & DISCOVER</span>' +
+    '<div class="library-hero"><div><span class="eyebrow">GLOW NA GROWTH · READ & DISCOVER</span>' +
     '<h1>' + (isSw ? 'Maktaba ya Maarifa' : 'The Digital Library') + '</h1>' +
-    '<p>' + (isSw ? 'Gundua vitabu vya Good Time With na vitabu vya waandishi wengine. Chagua lugha unayoipenda.' : 'Discover Good Time With books and books by other authors. Read in the language you prefer.') + '</p></div><div class="library-hero-icon" aria-hidden="true">📚</div></div>' +
+    '<p>' + (isSw ? 'Gundua vitabu vya Glow na Growth na vitabu vya waandishi wengine. Chagua lugha unayoipenda.' : 'Discover Glow na Growth books and books by other authors. Read in the language you prefer.') + '</p></div><div class="library-hero-icon" aria-hidden="true">📚</div></div>' +
     '<div class="library-search-wrap"><label for="library-search">' + (isSw ? 'Tafuta kitabu, mwandishi au mada' : 'Search by title, author or topic') + '</label>' +
     '<input id="library-search" type="search" value="' + escapeHtml(librarySearch) + '" placeholder="' + (isSw ? 'Mfano: biashara, historia, maisha...' : 'e.g. business, history, personal growth...') + '"></div>' +
     '<div class="library-category-heading"><h2>' + (isSw ? 'Chagua kundi' : 'Browse categories') + '</h2><span>' + (filteredBooks.length + filteredExternalBooks.length) + ' ' + (isSw ? 'vitabu' : 'books') + '</span></div>' +
     '<div class="library-categories" aria-label="' + (isSw ? 'Makundi ya vitabu' : 'Book categories') + '">' +
     categories.map(([id, label]) => '<button type="button" data-library-category="' + id + '" class="' + (libraryCategory === id ? 'selected' : '') + '">' + label + '</button>').join('') +
     '</div>' +
-    '<div class="library-section-heading"><div><span class="eyebrow">' + (isSw ? 'MAUDHUI YA NDANI' : 'IN-APP COLLECTION') + '</span><h2>' + (isSw ? 'Vitabu vya Good Time With' : 'Good Time With Books') + '</h2></div><span class="library-count">' + filteredBooks.length + '</span></div>' +
+    '<div class="library-section-heading"><div><span class="eyebrow">' + (isSw ? 'MAUDHUI YA NDANI' : 'IN-APP COLLECTION') + '</span><h2>' + (isSw ? 'Vitabu vya Glow na Growth' : 'Glow na Growth Books') + '</h2></div><span class="library-count">' + filteredBooks.length + '</span></div>' +
     '<p class="library-section-note">' + (isSw ? 'Vitabu hivi vinasomwa ndani ya programu. Unaweza kuhifadhi nakala yake kwenye kifaa hiki kwa matumizi bila intaneti.' : 'These books are read inside the app. You can save a copy on this device for offline reading.') + '</p>' +
     '<div class="library-books">' +
     filteredBooks.map(({ book, index }) => '<button type="button" class="service-card library-book-card" data-library-book="' + index + '">' +
-      '<span class="library-book-cover"><span>📖</span><small>GOOD TIME WITH</small></span>' +
+      '<span class="library-book-cover"><span>📖</span><small>GLOW NA GROWTH</small></span>' +
       '<span class="service-title">' + escapeHtml(isSw ? book.title : (book.title_en || book.title)) + '</span>' +
-      '<span class="library-book-author">' + escapeHtml(book.author || 'Good Time With') + '</span>' +
+      '<span class="library-book-author">' + escapeHtml(book.author || 'Glow na Growth') + '</span>' +
       '<span class="service-desc">' + escapeHtml((book.description || (isSw ? 'Fungua na usome kitabu hiki.' : 'Open and read this book.')).slice(0,105)) + '</span>' +
       (offlineLibraryBooks.some(item => String(item.id) === String(book.id)) ? '<span class="library-book-open-label">✓ ' + (isSw ? 'Kipo offline' : 'Available offline') + '</span>' : '<span class="library-book-open-label">' + (isSw ? 'Soma kitabu →' : 'Read book →') + '</span>') +
       '</button>').join('') +
@@ -2073,7 +2073,7 @@ function renderLibrary(t) {
     '<div class="library-offline-list">' +
     (offlineLibraryBooks.length ? offlineLibraryBooks.map(book => {
       const index = libraryBooks.findIndex(item => String(item.id) === String(book.id));
-      return '<div class="library-offline-row"><div><strong>' + escapeHtml(isSw ? book.title : (book.title_en || book.title)) + '</strong><small>' + escapeHtml(book.author || 'Good Time With') + '</small></div><button type="button" data-open-offline-book="' + index + '">' + (isSw ? 'Soma' : 'Read') + '</button><button type="button" class="library-offline-remove" data-remove-offline="' + escapeHtml(book.id) + '">' + (isSw ? 'Ondoa' : 'Remove') + '</button></div>';
+      return '<div class="library-offline-row"><div><strong>' + escapeHtml(isSw ? book.title : (book.title_en || book.title)) + '</strong><small>' + escapeHtml(book.author || 'Glow na Growth') + '</small></div><button type="button" data-open-offline-book="' + index + '">' + (isSw ? 'Soma' : 'Read') + '</button><button type="button" class="library-offline-remove" data-remove-offline="' + escapeHtml(book.id) + '">' + (isSw ? 'Ondoa' : 'Remove') + '</button></div>';
     }).join('') : '<p class="library-empty-note">' + (isSw ? 'Bado hujahifadhi kitabu chochote offline.' : 'No books saved offline yet.') + '</p>') +
     '</div>' +
     '<div class="library-section-heading library-external-heading"><div><span class="eyebrow">' + (isSw ? 'VYANZO VYA KUAMINIKA' : 'TRUSTED DISCOVERY SOURCES') + '</span><h2>' + (isSw ? 'Gundua vitabu zaidi' : 'Discover more books') + '</h2></div></div>' +
@@ -2150,7 +2150,7 @@ function renderLearning(t) {
     return `<section class="section-page learning-reader">
       <button class="back-button" id="learning-back">← ${language === 'sw' ? 'Rudi kwenye masomo' : 'Back to learning'}</button>
       <h1>${escapeHtml(language === 'sw' ? book.title : (book.title_en || book.title))}</h1>
-      <p class="section-description">${escapeHtml(book.author || 'Good Time With')}</p>
+      <p class="section-description">${escapeHtml(book.author || 'Glow na Growth')}</p>
       <div class="building-panel learning-book-content" style="padding:24px;line-height:1.9;font-size:17px;white-space:pre-line;">
         ${formattedContent || (language === 'sw' ? 'Maudhui ya kitabu hiki bado hayajawekwa.' : 'This book has no content yet.')}
       </div>
@@ -2214,13 +2214,13 @@ function renderAdmin() {
       <div class="admin-auth-orb admin-auth-orb-two"></div>
       <div class="admin-auth-card">
         <div class="admin-auth-brand">
-          <img src="/icon.svg" alt="Good Time With">
+          <img src="/icon.svg" alt="Glow na Growth">
           <span>GOOD TIME <b>WITH</b><small>ADMINISTRATION PORTAL</small></span>
         </div>
         <div class="admin-auth-illustration"><span class="admin-auth-lock">⌑</span><span class="admin-auth-spark">✦</span></div>
         <span class="admin-kicker">SEHEMU YA USIMAMIZI</span>
         <h1>Karibu tena.</h1>
-        <p class="admin-auth-intro">Ingia kwenye akaunti yako ili kusimamia maudhui na huduma za Good Time With.</p>
+        <p class="admin-auth-intro">Ingia kwenye akaunti yako ili kusimamia maudhui na huduma za Glow na Growth.</p>
         <form id="admin-login-form" class="admin-auth-form">
           <label for="admin-email">Barua pepe ya msimamizi</label>
           <div class="admin-input-wrap"><span>✉</span><input id="admin-email" type="email" placeholder="admin@example.com" autocomplete="username" required></div>
@@ -2230,9 +2230,9 @@ function renderAdmin() {
         </form>
         <p id="admin-message" class="admin-auth-message" role="status" aria-live="polite">${escapeHtml(adminLoginMessage)}</p>
         <div class="admin-auth-security"><span>♧</span> Muunganisho salama wa msimamizi</div>
-        <a class="admin-back-link" href="/">← Rudi kwenye Good Time With</a>
+        <a class="admin-back-link" href="/">← Rudi kwenye Glow na Growth</a>
       </div>
-      <p class="admin-auth-footer">GOOD TIME WITH <span>·</span> READ. LEARN. GROW.</p>
+      <p class="admin-auth-footer">GLOW NA GROWTH <span>·</span> READ. LEARN. GROW.</p>
     </section>`;
 }
 
@@ -2397,7 +2397,7 @@ function renderAdminDashboard() {
     <section class="admin-dashboard admin-workspace">
       <header class="admin-welcome-banner">
         <div class="admin-welcome-copy">
-          <span class="admin-kicker"><span></span> GOOD TIME WITH · ADMIN</span>
+          <span class="admin-kicker"><span></span> GLOW NA GROWTH · ADMIN</span>
           <h1>Dashboard ya Usimamizi</h1>
           <p>Karibu tena, <strong>${escapeHtml(adminUser?.email || 'Admin')}</strong>. Kila kitu cha kusimamia app yako kiko hapa.</p>
         </div>
@@ -2417,7 +2417,7 @@ function renderAdminDashboard() {
         <section class="admin-editor-panel"><div class="admin-panel-heading"><span class="admin-panel-heading-icon">✎</span><div><h3>${current ? 'Hariri taarifa' : (adminTab === 'community' ? 'Usimamizi wa maswali' : 'Ongeza taarifa mpya')}</h3><p>${adminTab === 'community' ? 'Pitia na simamia michango ya wanajamii.' : 'Jaza taarifa hapa chini kisha hifadhi.'}</p></div></div>${form}</section>
         <section class="admin-records-panel"><div class="admin-panel-heading"><span class="admin-panel-heading-icon">▦</span><div><h3>${adminTab === 'books' ? 'Vitabu vilivyopo' : adminTab === 'lessons' ? 'Masomo yaliyopo' : adminTab === 'advice' ? 'Ushauri uliopo' : 'Maswali ya jamii'}</h3><p>Orodha ya taarifa katika sehemu hii.</p></div><span class="admin-record-count">${adminRows.length}</span></div><div class="admin-records">${adminLoading ? '<p class="admin-empty-state">Inapakia taarifa...</p>' : records}</div></section>
       </div>
-      <footer class="admin-workspace-footer"><span>GOOD TIME WITH <b>·</b> ADMINISTRATION</span><span>Simamia kwa umakini. Jenga kwa ubora.</span></footer>
+      <footer class="admin-workspace-footer"><span>GLOW NA GROWTH <b>·</b> ADMINISTRATION</span><span>Simamia kwa umakini. Jenga kwa ubora.</span></footer>
     </section>`;
 }
 
@@ -2635,7 +2635,7 @@ function render() {
     content = `<div class="home-dashboard">
       <section class="hero home-hero">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="status-dot"></span> GOOD TIME WITH</span>
+          <span class="eyebrow"><span class="status-dot"></span> GLOW NA GROWTH</span>
           <p class="home-greeting">${language === 'sw' ? 'KARIBU KWENYE NAFASI YAKO YA MAENDELEO' : 'WELCOME TO YOUR SPACE FOR GROWTH'}</p>
           <h1>${language === 'sw' ? 'Maarifa yanayokupa nafasi ya kukua.' : 'A better place to read, learn and grow.'}</h1>
           <p>${language === 'sw' ? 'Soma Biblia, gundua vitabu, jifunze ujuzi mpya na pata mwongozo. Safari yako ya maarifa inaanzia hapa.' : 'Explore the Bible, discover books, build new skills and find thoughtful guidance. Your learning journey starts here.'}</p>
@@ -2647,7 +2647,7 @@ function render() {
         </div>
         <div class="hero-art home-hero-art" aria-hidden="true">
           <div class="home-art-glow"></div><div class="home-art-orbit home-art-orbit-one"></div><div class="home-art-orbit home-art-orbit-two"></div>
-          <div class="home-book-stack"><div class="home-book-back"></div><div class="home-book-front"><span class="home-book-spark">✦</span><span class="home-book-icon">📖</span><strong>GROW<br>&amp; GLOW</strong><small>GOOD TIME WITH</small></div></div>
+          <div class="home-book-stack"><div class="home-book-back"></div><div class="home-book-front"><span class="home-book-spark">✦</span><span class="home-book-icon">📖</span><strong>GROW<br>&amp; GLOW</strong><small>GLOW NA GROWTH</small></div></div>
           <span class="home-float home-float-one">✧</span><span class="home-float home-float-two">✦</span>
           <div class="home-art-caption"><span class="home-art-caption-icon">♡</span><span><strong>${language === 'sw' ? 'Ukuaji wa kila siku' : 'Everyday growth'}</strong><small>${language === 'sw' ? 'Hatua moja kwa wakati' : 'One step at a time'}</small></span></div>
         </div>
@@ -2817,7 +2817,7 @@ function render() {
 
   app.innerHTML = `
     <header class="topbar">
-      <button class="brand" data-section="home" aria-label="Good Time With home">
+      <button class="brand" data-section="home" aria-label="Glow na Growth home">
         <span class="brand-mark"><img src="/icon.svg" alt="" width="42" height="42"></span>
         <span class="brand-name">Good Time <b>With</b><small>${t.tagline}</small></span>
       </button>
@@ -2831,7 +2831,7 @@ function render() {
       </div>
     </header>
     <main>${content}</main>
-    <footer><span>© ${new Date().getFullYear()} Good Time With</span><span>${t.footer}</span></footer>
+    <footer><span>© ${new Date().getFullYear()} Glow na Growth</span><span>${t.footer}</span></footer>
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <button data-section="home" class="${active === 'home' ? 'selected' : ''}" title="${t.home}"><span>⌂</span>${language === 'sw' ? 'Mwanzo' : 'Home'}</button>
       <button data-section="bible" class="${active === 'bible' ? 'selected' : ''}" title="${sections.bible[language]}"><span>📖</span>${language === 'sw' ? 'Biblia' : 'Bible'}</button>
@@ -2849,7 +2849,7 @@ function render() {
         <div class="welcome-glow"></div>
         <div class="welcome-content">
           <div class="welcome-brand">
-            <span class="welcome-logo"><img src="/icon.svg" alt="Good Time With logo"></span>
+            <span class="welcome-logo"><img src="/icon.svg" alt="Glow na Growth logo"></span>
             <span class="welcome-brand-name">GOOD TIME <b>WITH</b></span>
           </div>
           <div class="welcome-art" aria-hidden="true">
@@ -2860,7 +2860,7 @@ function render() {
             <span class="welcome-spark welcome-spark-three">✧</span>
           </div>
           <p class="welcome-kicker">${language === 'sw' ? 'SOMA  ·  JIFUNZE  ·  KUA' : 'READ  ·  LEARN  ·  GROW'}</p>
-          <h1 id="welcome-title">WELCOME TO<br><span>GOOD TIME WITH</span></h1>
+          <h1 id="welcome-title">WELCOME TO<br><span>GLOW NA GROWTH</span></h1>
           <p class="welcome-description">${language === 'sw' ? 'Karibu kwenye nafasi ya kusoma, kujifunza, kupata mwongozo na kukua pamoja.' : 'A welcoming space to read, learn, find guidance and grow together.'}</p>
           <button class="welcome-enter" id="welcome-enter" type="button">
             ${language === 'sw' ? 'Anza safari' : 'Explore the experience'} <span aria-hidden="true">→</span>
@@ -3563,9 +3563,9 @@ function renderCommunity(t) {
   return `
     <section class="section-page community-page">
       <button class="back-button" data-section="home">← ${t.back}</button>
-      <span class="eyebrow">GOOD TIME WITH · COMMUNITY</span>
-      <h1>${isSw ? 'Jamii ya Good Time With' : 'Good Time With Community'}</h1>
-      <p class="section-description">${isSw ? 'Uliza swali bila akaunti. Ili kujibu mjadala, ingia au fungua akaunti ya Good Time With.' : 'Ask a question without an account. To reply to a discussion, log in or create a Good Time With account.'}</p>
+      <span class="eyebrow">GLOW NA GROWTH · COMMUNITY</span>
+      <h1>${isSw ? 'Jamii ya Glow na Growth' : 'Glow na Growth Community'}</h1>
+      <p class="section-description">${isSw ? 'Uliza swali bila akaunti. Ili kujibu mjadala, ingia au fungua akaunti ya Glow na Growth.' : 'Ask a question without an account. To reply to a discussion, log in or create a Glow na Growth account.'}</p>
       <div class="community-compose panel">
         <h2>${isSw ? 'Shiriki swali lako' : 'Share your question'}</h2>
         <form id="community-question-form">
