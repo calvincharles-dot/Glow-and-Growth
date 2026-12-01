@@ -2253,19 +2253,38 @@ function render() {
   } else if (active === 'admin-dashboard') {
     content = renderAdminDashboard();
   } else if (active === 'home') {
-    content = `<section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">GOOD TIME WITH</span>
-        <h1>${t.welcome}</h1>
-        <p>${t.intro}</p>
-        <a class="hero-link" href="#services">${t.explore} <span>↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="book">📖</div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div></div>
-    </section>
-    <section id="services" class="services-section">
-      <div class="section-heading"><div><span class="eyebrow">GOOD TIME WITH</span><h2>${t.explore}</h2></div></div>
-      <div class="service-grid">${cards}</div>
-    </section>`;
+    content = `<div class="home-dashboard">
+      <section class="hero home-hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="status-dot"></span> GOOD TIME WITH</span>
+          <p class="home-greeting">${language === 'sw' ? 'KARIBU KWENYE NAFASI YAKO YA MAENDELEO' : 'WELCOME TO YOUR SPACE FOR GROWTH'}</p>
+          <h1>${language === 'sw' ? 'Maarifa yanayokupa nafasi ya kukua.' : 'A better place to read, learn and grow.'}</h1>
+          <p>${language === 'sw' ? 'Soma Biblia, gundua vitabu, jifunze ujuzi mpya na pata mwongozo. Safari yako ya maarifa inaanzia hapa.' : 'Explore the Bible, discover books, build new skills and find thoughtful guidance. Your learning journey starts here.'}</p>
+          <div class="home-actions">
+            <button class="home-primary-action" data-section="bible" type="button">${language === 'sw' ? 'Anza kusoma' : 'Start reading'} <span>→</span></button>
+            <button class="home-secondary-action" data-section="library" type="button">${language === 'sw' ? 'Gundua vitabu' : 'Explore books'}</button>
+          </div>
+          <div class="home-trust-note"><span>✦</span> ${language === 'sw' ? 'Soma. Jifunze. Kua pamoja.' : 'Read. Learn. Grow together.'}</div>
+        </div>
+        <div class="hero-art home-hero-art" aria-hidden="true">
+          <div class="home-art-glow"></div><div class="home-art-orbit home-art-orbit-one"></div><div class="home-art-orbit home-art-orbit-two"></div>
+          <div class="home-book-stack"><div class="home-book-back"></div><div class="home-book-front"><span class="home-book-spark">✦</span><span class="home-book-icon">📖</span><strong>GROW<br>&amp; GLOW</strong><small>GOOD TIME WITH</small></div></div>
+          <span class="home-float home-float-one">✧</span><span class="home-float home-float-two">✦</span>
+          <div class="home-art-caption"><span class="home-art-caption-icon">♡</span><span><strong>${language === 'sw' ? 'Ukuaji wa kila siku' : 'Everyday growth'}</strong><small>${language === 'sw' ? 'Hatua moja kwa wakati' : 'One step at a time'}</small></span></div>
+        </div>
+      </section>
+      <section class="home-shortcuts" aria-label="Quick access">
+        <button class="home-shortcut" data-section="bible" type="button"><span class="shortcut-icon">📖</span><span><strong>${language === 'sw' ? 'Biblia' : 'Bible'}</strong><small>${language === 'sw' ? 'Soma na tafakari' : 'Read and reflect'}</small></span><b>↗</b></button>
+        <button class="home-shortcut" data-section="library" type="button"><span class="shortcut-icon">📚</span><span><strong>${language === 'sw' ? 'Maktaba' : 'Library'}</strong><small>${language === 'sw' ? 'Vitabu vya maarifa' : 'Books and knowledge'}</small></span><b>↗</b></button>
+        <button class="home-shortcut" data-section="learning" type="button"><span class="shortcut-icon">✦</span><span><strong>${language === 'sw' ? 'Kujifunza' : 'Learning'}</strong><small>${language === 'sw' ? 'Panua ujuzi wako' : 'Build your skills'}</small></span><b>↗</b></button>
+        <button class="home-shortcut" data-section="community" type="button"><span class="shortcut-icon">🤝</span><span><strong>${language === 'sw' ? 'Jamii' : 'Community'}</strong><small>${language === 'sw' ? 'Jifunze pamoja' : 'Grow together'}</small></span><b>↗</b></button>
+      </section>
+      <section id="services" class="services-section home-services">
+        <div class="section-heading"><div><span class="eyebrow">${language === 'sw' ? 'GUNDUA NA UJIFUNZE' : 'DISCOVER & EXPLORE'}</span><h2>${language === 'sw' ? 'Kila kitu muhimu, sehemu moja.' : 'Everything you need, in one place.'}</h2><p class="home-section-subtitle">${language === 'sw' ? 'Chagua sehemu unayotaka kuanza nayo leo.' : 'Choose where you would like to begin today.'}</p></div></div>
+        <div class="service-grid">${cards}</div>
+      </section>
+      <section class="home-bottom-callout"><div class="callout-mark">✦</div><div><strong>${language === 'sw' ? 'Ukuaji ni safari, si mashindano.' : 'Growth is a journey, not a race.'}</strong><p>${language === 'sw' ? 'Chukua muda wako. Kila ukurasa unaosoma na kila jambo unalojifunza ni hatua mbele.' : 'Take your time. Every page you read and every new thing you learn is a step forward.'}</p></div><button type="button" data-section="advice">${language === 'sw' ? 'Pata mwongozo' : 'Find guidance'} →</button></section>
+    </div>`;
   } else if (active === 'bible') {
     content = renderBible(t);
   } else if (active === 'library') {loadLibraryBooks();
@@ -2409,7 +2428,7 @@ function render() {
   app.innerHTML = `
     <header class="topbar">
       <button class="brand" data-section="home" aria-label="Good Time With home">
-        <span class="brand-mark">G</span>
+        <span class="brand-mark"><img src="/icon.svg" alt="" width="42" height="42"></span>
         <span class="brand-name">Good Time <b>With</b><small>${t.tagline}</small></span>
       </button>
       <nav class="desktop-nav" aria-label="Main navigation">
@@ -2440,7 +2459,7 @@ function render() {
         <div class="welcome-glow"></div>
         <div class="welcome-content">
           <div class="welcome-brand">
-            <span class="welcome-logo">G<span>W</span></span>
+            <span class="welcome-logo"><img src="/icon.svg" alt="Good Time With logo"></span>
             <span class="welcome-brand-name">GOOD TIME <b>WITH</b></span>
           </div>
           <div class="welcome-art" aria-hidden="true">
