@@ -1544,7 +1544,8 @@ async function loadBookReadingProgress(force = false) {
     const rowsToMigrate = [];
     const progressToMigrate = { ...guestProgress, ...localProgress };
     Object.entries(progressToMigrate).forEach(([bookId, chapterIndex]) => {
-      if (!Object.prototype.hasOwnProperty.call(cloudProgress, bookId)) {
+      const isDatabaseBookId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(bookId);
+      if (isDatabaseBookId && !Object.prototype.hasOwnProperty.call(cloudProgress, bookId)) {
         cloudProgress[bookId] = Number(chapterIndex || 0);
         rowsToMigrate.push({ user_id: currentUser.id, book_id: bookId, chapter_index: Number(chapterIndex || 0) });
       }
@@ -1583,7 +1584,8 @@ function setBookReadingProgress(bookId, chapterIndex) {
     console.warn('Local reading progress could not be saved:', error);
   }
 
-  if (currentUser) {
+  const isDatabaseBookId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(normalizedId);
+  if (currentUser && isDatabaseBookId) {
     supabase.from('book_reading_progress').upsert({
       user_id: currentUser.id,
       book_id: normalizedId,
