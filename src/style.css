@@ -1599,3 +1599,25 @@ body:has(.section-page) .brand-mark{background:#c85a12!important}
 :root:not([data-theme="dark"]) body:has(.library-page) .library-page .library-external-book .library-license-note{
   color:#765a2d!important;
 }
+
+
+/* DASHBOARD ORANGE — rich, deep matte orange; avoid a bright/glossy look */
+:root:not([data-theme="dark"]) body:has(.home-dashboard){
+  background:#a9470d!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard{
+  background:linear-gradient(135deg,#b95412 0%,#a9470d 55%,#7f3308 100%)!important;
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard :is(.home-hero,h1,h2,h3,p,.eyebrow,.home-greeting,.home-section-subtitle){
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero{
+  background:transparent!important;border:0!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) footer{
+  background:#7f3308!important;color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .mobile-nav{
+  background:rgba(127,51,8,.98)!important;
+}
