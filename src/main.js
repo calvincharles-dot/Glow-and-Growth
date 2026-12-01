@@ -1537,10 +1537,13 @@ async function loadBookReadingProgress(force = false) {
 
     const localKey = 'gtw-reading-progress-' + currentUser.id;
     let localProgress = {};
+    let guestProgress = {};
     try { localProgress = JSON.parse(localStorage.getItem(localKey) || '{}'); } catch {}
+    try { guestProgress = JSON.parse(localStorage.getItem('gtw-reading-progress-guest') || '{}'); } catch {}
 
     const rowsToMigrate = [];
-    Object.entries(localProgress).forEach(([bookId, chapterIndex]) => {
+    const progressToMigrate = { ...guestProgress, ...localProgress };
+    Object.entries(progressToMigrate).forEach(([bookId, chapterIndex]) => {
       if (!Object.prototype.hasOwnProperty.call(cloudProgress, bookId)) {
         cloudProgress[bookId] = Number(chapterIndex || 0);
         rowsToMigrate.push({ user_id: currentUser.id, book_id: bookId, chapter_index: Number(chapterIndex || 0) });
