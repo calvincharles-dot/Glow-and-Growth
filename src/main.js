@@ -1664,7 +1664,14 @@ function renderLibrary(t) {
           <p style="color:#e2eee9;font-size:13px;">
             ${chapters.length} ${isSw ? 'Sura' : 'Chapters'}
           </p>
+          ${book.description ? `<p style="color:#e2eee9;max-width:680px;margin:10px auto 0;line-height:1.6;">${escapeHtml(book.description)}</p>` : ''}
         </div>
+        ${chapters.length ? `
+          <div class="building-panel" style="margin:0 0 18px;padding:16px 20px;">
+            <strong>📍 ${isSw ? 'Uliishia kusoma hapa:' : 'Continue reading:'}</strong>
+            <span> ${isSw ? 'Sura' : 'Chapter'} ${Math.min(Number(libraryOpenChapter || 0) + 1, chapters.length)} — ${escapeHtml(chapters[Math.min(Number(libraryOpenChapter || 0), chapters.length - 1)]?.[1] || '')}</span>
+          </div>
+        ` : ''}
         ${book.isUploaded && book.id ? `
           <button type="button" data-save-book="${escapeHtml(book.id)}" style="margin:0 0 18px;padding:12px 18px;border:0;border-radius:10px;background:#28745e;color:white;cursor:pointer;">
             🔖 ${isSw ? 'Hifadhi kwenye My Profile' : 'Save to My Profile'}
@@ -1690,7 +1697,12 @@ function renderLibrary(t) {
         </div>
 
         <div style="max-width:850px;margin:auto;">
-          ${chapters.length ? chapters.map((chapter, index) => `
+          ${chapters.length ? `
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;">
+              <button type="button" data-library-prev-chapter ${Number(libraryOpenChapter || 0) <= 0 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">← ${isSw ? 'Sura iliyopita' : 'Previous chapter'}</button>
+              <button type="button" data-library-next-chapter ${Number(libraryOpenChapter || 0) >= chapters.length - 1 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">${isSw ? 'Sura inayofuata' : 'Next chapter'} →</button>
+            </div>
+            ${chapters.map((chapter, index) => `
             <details
               id="library-chapter-${index}"
               ${index === Number(libraryOpenChapter || 0) ? 'open' : ''}
@@ -1704,7 +1716,12 @@ function renderLibrary(t) {
                 ${chapter[2]}
               </div>
             </details>
-          `).join('') : `
+          `).join('')}
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0;">
+              <button type="button" data-library-prev-chapter ${Number(libraryOpenChapter || 0) <= 0 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">← ${isSw ? 'Sura iliyopita' : 'Previous chapter'}</button>
+              <button type="button" data-library-next-chapter ${Number(libraryOpenChapter || 0) >= chapters.length - 1 ? 'disabled' : ''} style="padding:11px 16px;border:1px solid #dce5df;border-radius:10px;background:white;cursor:pointer;">${isSw ? 'Sura inayofuata' : 'Next chapter'} →</button>
+            </div>
+          ` : `
             <div style="background:white;padding:22px;border-radius:14px;line-height:1.9;">
               ${content || ''}
             </div>
@@ -1785,7 +1802,7 @@ function renderLibrary(t) {
             </span>
 
             <span class="service-desc" style="display:block;color:#718078;font-size:13px;">
-              ${isSw ? 'Fungua kitabu na usome sura zake' : 'Open the book and read its chapters'}
+              ${escapeHtml((b.description || (isSw ? 'Fungua kitabu na usome sura zake.' : 'Open the book and read its chapters.')).slice(0,110))}
             </span>
           </button>
         `).join('') : `
@@ -2865,6 +2882,25 @@ if (active === 'space') {
     if (removeSavedButton) {
       event.preventDefault();
       removeSavedBook(removeSavedButton.dataset.removeSavedBook);
+      return;
+    }
+
+    const chapterNavButton = event.target.closest('[data-library-prev-chapter], [data-library-next-chapter]');
+    if (chapterNavButton && libraryOpenBook !== null) {
+      event.preventDefault();
+      const openedBook = libraryBooks[Number(libraryOpenBook)];
+      const selectedContent = language === 'sw'
+        ? (openedBook?.content_sw || openedBook?.content_en || '')
+        : (openedBook?.content_en || openedBook?.content_sw || '');
+      const chapterCount = [...selectedContent.matchAll(/<h2>(.*?)<\/h2>/gi)].length;
+      const direction = chapterNavButton.hasAttribute('data-library-next-chapter') ? 1 : -1;
+      libraryOpenChapter = Math.max(0, Math.min(chapterCount - 1, Number(libraryOpenChapter || 0) + direction));
+      if (openedBook?.id) setBookReadingProgress(openedBook.id, libraryOpenChapter);
+      render();
+      setTimeout(() => {
+        const target = document.getElementById('library-chapter-' + libraryOpenChapter);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
       return;
     }
 
