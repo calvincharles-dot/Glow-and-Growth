@@ -1595,7 +1595,7 @@ function renderLibrary(t) {
       ? `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}`
       : pdfUrl;
 
-    if (pdfUrl) {
+    if (false && pdfUrl) {
       return `
         <section class="section-page">
           <button class="back-button" id="library-back">
@@ -1630,7 +1630,7 @@ function renderLibrary(t) {
       `;
     }
 
-    const content = isSw ? book.sw : book.en;
+    const content = isSw ? (book.content_sw || book.sw || '') : (book.content_en || book.en || '');
 
     const chapters = [...(content || '').matchAll(
       /<h2>(.*?)<\/h2>([\s\S]*?)(?=<h2>|$)/gi
