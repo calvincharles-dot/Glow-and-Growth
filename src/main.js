@@ -1630,7 +1630,11 @@ function renderLibrary(t) {
       `;
     }
 
-    const content = isSw ? (book.content_sw || book.sw || '') : (book.content_en || book.en || '');
+    const content = isSw ? (book.content_sw || book.content_en || '') : (book.content_en || book.content_sw || '');
+
+    if (!String(content).trim()) {
+      return '<section class="section-page"><button class="back-button" id="library-back">← ' + (isSw ? 'Rudi Maktabani' : 'Back to Library') + '</button><div class="building-panel" style="margin-top:20px;padding:28px"><div style="font-size:42px">📘</div><h1>' + escapeHtml(book.title) + '</h1><p>' + escapeHtml(book.author || 'Good Time With') + '</p><p>' + (isSw ? 'Maudhui ya kitabu hiki bado yanaandaliwa ili kisomwe moja kwa moja ndani ya app.' : 'This book is being prepared for reading directly inside the app.') + '</p></div></section>';
+    }
 
     const chapters = [...(content || '').matchAll(
       /<h2>(.*?)<\/h2>([\s\S]*?)(?=<h2>|$)/gi
@@ -1946,8 +1950,7 @@ function renderAdminDashboard() {
           <option value="sw" ${current?.language === 'sw' ? 'selected' : ''}>Kiswahili</option>
           <option value="en" ${current?.language === 'en' ? 'selected' : ''}>English</option>
         </select>
-        <label>PDF ya kitabu ${current?.pdf_path ? '(PDF ipo tayari; chagua nyingine kubadilisha)' : ''}</label>
-        <input name="pdf" type="file" accept="application/pdf">
+        <p class="admin-note">Vitabu vyote vinasomwa ndani ya app kwa kutumia maudhui ya maandishi. PDF hazitumiki tena kwenye mfumo huu.</p>
         <label><input name="published" type="checkbox" ${current?.published ? 'checked' : ''}> Chapisha kwa watumiaji</label>
         <button type="submit">${current ? 'Hifadhi mabadiliko' : 'Hifadhi kitabu'}</button>
         ${current ? '<button type="button" data-admin-cancel>Ghairi</button>' : ''}
