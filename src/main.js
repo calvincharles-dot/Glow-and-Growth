@@ -50,6 +50,13 @@ let savedBooksMessage = '';
 let bookReadingProgress = {};
 let bookReadingProgressLoaded = false;
 let bookReadingProgressLoading = false;
+let offlineLibraryBooks = [];
+let offlineLibraryBooksLoaded = false;
+let offlineLibraryBooksLoading = false;
+let savedArchiveBooks = [];
+let savedArchiveBooksLoaded = false;
+let savedArchiveBooksLoading = false;
+let savedArchiveBooksMessage = '';
 
 let learningCategory = 'all';
 let learningOpenArticle = null;
@@ -1470,18 +1477,126 @@ function moveBible(dir){
 }
 
 
+function openOfflineLibraryDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('Hifadhi ya ndani haipatikani kwenye kivinjari hiki.'));
+      return;
+    }
+    const request = indexedDB.open('good-time-with-library', 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('books')) {
+        db.createObjectStore('books', { keyPath: 'id' });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Imeshindikana kufungua hifadhi ya vitabu.'));
+  });
+}
+
+async function loadOfflineLibraryBooks(force = false) {
+  if ((offlineLibraryBooksLoaded && !force) || offlineLibraryBooksLoading) return;
+  offlineLibraryBooksLoading = true;
+  try {
+    const db = await openOfflineLibraryDB();
+    const rows = await new Promise((resolve, reject) => {
+      const tx = db.transaction('books', 'readonly');
+      const request = tx.objectStore('books').getAll();
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    offlineLibraryBooks = rows;
+    offlineLibraryBooks.forEach(book => {
+      const existingIndex = libraryBooks.findIndex(item => String(item.id) === String(book.id));
+      if (existingIndex >= 0) {
+        libraryBooks[existingIndex] = { ...libraryBooks[existingIndex], isOfflineSaved: true };
+      } else {
+        libraryBooks.push({ ...book, isUploaded: true, isOfflineSaved: true });
+      }
+    });
+    offlineLibraryBooksLoaded = true;
+    if (active === 'library') render();
+  } catch (error) {
+    console.warn('Offline library could not be loaded:', error.message);
+  } finally {
+    offlineLibraryBooksLoading = false;
+  }
+}
+
+async function saveBookOffline(bookId) {
+  const book = libraryBooks.find(item => String(item.id) === String(bookId));
+  if (!book) return;
+  const sw = book.content_sw || book.sw || '';
+  const en = book.content_en || book.en || '';
+  if (!sw && !en) {
+    alert(language === 'sw'
+      ? 'Kitabu hiki hakina maandishi yanayoweza kuhifadhiwa offline.'
+      : 'This book has no reading text available for offline storage.');
+    return;
+  }
+  try {
+    const db = await openOfflineLibraryDB();
+    const record = {
+      id: String(book.id),
+      title: book.title || '',
+      author: book.author || 'Good Time With',
+      category: book.category || 'knowledge',
+      language: book.language || 'sw',
+      description: book.description || '',
+      content_sw: sw,
+      content_en: en,
+      isUploaded: true,
+      isOfflineSaved: true,
+      saved_at: new Date().toISOString()
+    };
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('books', 'readwrite');
+      tx.objectStore('books').put(record);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('Hifadhi imekatika.'));
+    });
+    db.close();
+    if (navigator.storage?.persist) {
+      try { await navigator.storage.persist(); } catch {}
+    }
+    await loadOfflineLibraryBooks(true);
+    alert(language === 'sw'
+      ? 'Kitabu kimehifadhiwa ndani ya Good Time With. Sasa unaweza kukisoma bila intaneti kwenye kifaa hiki.'
+      : 'Book saved inside Good Time With. You can now read it offline on this device.');
+  } catch (error) {
+    alert((language === 'sw' ? 'Imeshindikana kuhifadhi offline: ' : 'Could not save offline: ') + error.message);
+  }
+}
+
+async function removeBookOffline(bookId) {
+  try {
+    const db = await openOfflineLibraryDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('books', 'readwrite');
+      tx.objectStore('books').delete(String(bookId));
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+    await loadOfflineLibraryBooks(true);
+    render();
+  } catch (error) {
+    alert((language === 'sw' ? 'Imeshindikana kuondoa kitabu offline: ' : 'Could not remove offline book: ') + error.message);
+  }
+}
+
 async function loadLibraryBooks() {
   if (loadLibraryBooks.loaded || loadLibraryBooks.loading) return;
-
   loadLibraryBooks.loading = true;
-
   try {
     const { data, error } = await supabase
       .from('library_books')
       .select('*')
       .eq('published', true)
       .order('created_at', { ascending: false });
-
     if (error) throw error;
 
     const uploadedBooks = (data || []).map(book => ({
@@ -1490,23 +1605,19 @@ async function loadLibraryBooks() {
       en: book.content_en || book.description || '',
       isUploaded: true
     }));
-
     libraryBooks = [
       ...libraryBooks.filter(book => !book.isUploaded),
       ...uploadedBooks
     ];
-
     loadLibraryBooks.loaded = true;
-
-    if (active === 'library' || active === 'learning') render();
-
   } catch (error) {
-    console.error('Library error:', error.message);
+    console.warn('Online library could not be loaded; offline copies remain available:', error.message);
   } finally {
     loadLibraryBooks.loading = false;
+    await loadOfflineLibraryBooks();
+    if (active === 'library' || active === 'learning') render();
   }
 }
-
 function getBookReadingProgress(bookId) {
   if (!bookId) return 0;
   if (Object.prototype.hasOwnProperty.call(bookReadingProgress, String(bookId))) {
@@ -1668,6 +1779,171 @@ async function removeSavedBook(bookId) {
   render();
 }
 
+const externalLibraryBooks = [
+  {
+    identifier: 'maktaba:572',
+    title: 'Azimio la Arusha',
+    creator: 'Julius Kambarage Nyerere',
+    language: 'sw',
+    category: 'history',
+    source: 'Maktaba.org',
+    license: 'Kiungo cha chanzo; masharti ya kitabu yahakikiwe',
+    url: 'https://www.maktaba.org/fast/book/572/azimio-la-arusha?via=fast_browse',
+    description: 'Maandishi muhimu kuhusu Ujamaa na Kujitegemea na historia ya Tanzania.'
+  },
+  {
+    identifier: 'maktaba:586',
+    title: 'Jamaa Hodari Kisiwani',
+    creator: 'Johann Wyss',
+    language: 'sw',
+    category: 'fiction',
+    source: 'Maktaba.org',
+    license: 'Kiungo cha chanzo; masharti ya tafsiri yahakikiwe',
+    url: 'https://www.maktaba.org/fast/book/586/jamaa-hodari-kisiwani?via=fast_browse',
+    description: 'Tafsiri ya Kiswahili ya The Swiss Family Robinson.'
+  },
+  {
+    identifier: 'maktaba:583',
+    title: 'Visa vya Oliver Twist',
+    creator: 'Charles Dickens',
+    language: 'sw',
+    category: 'fiction',
+    source: 'Maktaba.org',
+    license: 'Kiungo cha chanzo; masharti ya tafsiri yahakikiwe',
+    url: 'https://www.maktaba.org/fast/book/583/visa-vya-oliver-twist?via=fast_browse',
+    description: 'Tafsiri ya Kiswahili ya riwaya ya Oliver Twist.'
+  },
+  {
+    identifier: 'pagine:ninapenda-kusoma',
+    title: 'Ninapenda kusoma!',
+    creator: 'Letta Machoga; picha: Wiehan de Jager; tafsiri: Monica Shank Lauwo na Lauwo George',
+    language: 'sw',
+    category: 'knowledge',
+    source: 'Pagine / Global Storybooks',
+    license: 'CC BY 3.0 — taja waandishi na wachangiaji',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    url: 'https://www.pagineapp.com/explore/book/ninapenda-kusoma-sw',
+    description: 'Kitabu cha picha cha kujifunza kusoma kwa Kiswahili; kiungo kinafungua toleo la mtandaoni.'
+  },
+  {
+    identifier: 'pagine:mbili',
+    title: 'Mbili',
+    creator: 'Carole Bloch; picha: Richard MacIntosh; tafsiri: Ursula Nafula',
+    language: 'sw',
+    category: 'knowledge',
+    source: 'Pagine / Global Storybooks',
+    license: 'CC BY-NC 3.0 — matumizi yasiyo ya kibiashara pekee',
+    licenseUrl: 'https://creativecommons.org/licenses/by-nc/3.0/',
+    url: 'https://www.pagineapp.com/explore/book/mbili-sw-ke',
+    description: 'Kitabu kifupi cha picha cha Kiswahili. Good Time With inaunganisha tu kwenye chanzo; haipakui wala kukihifadhi.'
+  },
+  {
+    identifier: 'gutenberg:1342',
+    title: 'Pride and Prejudice',
+    creator: 'Jane Austen',
+    language: 'en',
+    category: 'fiction',
+    source: 'Project Gutenberg',
+    license: 'Project Gutenberg; hakiki sheria za hakimiliki za nchi yako',
+    licenseUrl: 'https://www.gutenberg.org/policy/terms_of_use.html',
+    url: 'https://www.gutenberg.org/ebooks/1342',
+    description: 'Classic novel about Elizabeth Bennet, Mr. Darcy and first impressions.'
+  },
+  {
+    identifier: 'gutenberg:74',
+    title: 'The Adventures of Tom Sawyer',
+    creator: 'Mark Twain',
+    language: 'en',
+    category: 'fiction',
+    source: 'Project Gutenberg',
+    license: 'Project Gutenberg; hakiki sheria za hakimiliki za nchi yako',
+    licenseUrl: 'https://www.gutenberg.org/policy/terms_of_use.html',
+    url: 'https://www.gutenberg.org/ebooks/74',
+    description: 'A classic adventure novel about childhood and friendship along the Mississippi.'
+  },
+  {
+    identifier: 'gutenberg:98',
+    title: 'A Tale of Two Cities',
+    creator: 'Charles Dickens',
+    language: 'en',
+    category: 'history',
+    source: 'Project Gutenberg',
+    license: 'Project Gutenberg; hakiki sheria za hakimiliki za nchi yako',
+    licenseUrl: 'https://www.gutenberg.org/policy/terms_of_use.html',
+    url: 'https://www.gutenberg.org/ebooks/98',
+    description: 'A historical novel set during the French Revolution.'
+  }
+];
+
+
+async function loadSavedArchiveBooks(force = false) {
+  if (!currentUser || (savedArchiveBooksLoaded && !force) || savedArchiveBooksLoading) return;
+  savedArchiveBooksLoading = true;
+  try {
+    const { data, error } = await supabase
+      .from('saved_archive_books')
+      .select('id, identifier, title, creator, language, license_url, item_url, embed_url, created_at')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    savedArchiveBooks = data || [];
+    savedArchiveBooksLoaded = true;
+    savedArchiveBooksMessage = '';
+    if (active === 'space' && currentUser) render();
+  } catch (error) {
+    savedArchiveBooksMessage = language === 'sw'
+      ? 'Imeshindikana kupakia vitabu vya nje ulivyohifadhi.'
+      : 'Could not load your saved external books.';
+    console.error('Saved external books could not be loaded:', error.message);
+    if (active === 'space' && currentUser) render();
+  } finally {
+    savedArchiveBooksLoading = false;
+  }
+}
+
+async function saveArchiveBook(index) {
+  if (!currentUser) {
+    active = 'space';
+    render();
+    return;
+  }
+  const book = externalLibraryBooks[Number(index)];
+  if (!book) return;
+  const { error } = await supabase.from('saved_archive_books').upsert({
+    user_id: currentUser.id,
+    identifier: book.identifier,
+    title: book.title,
+    creator: book.creator,
+    language: book.language,
+    license_url: book.licenseUrl || null,
+    item_url: book.url,
+    embed_url: book.url
+  }, { onConflict: 'user_id,identifier', ignoreDuplicates: true });
+  if (error) {
+    alert((language === 'sw' ? 'Imeshindikana kuhifadhi kiungo: ' : 'Could not save book link: ') + error.message);
+    return;
+  }
+  savedArchiveBooksLoaded = false;
+  await loadSavedArchiveBooks(true);
+  alert(language === 'sw'
+    ? 'Kitabu kimehifadhiwa kwenye Vitabu Vyangu. Kiungo chake kitafunguka kwenye chanzo rasmi.'
+    : 'Book saved to My Books. Its link will open at the original source.');
+}
+
+async function removeSavedArchiveBook(id) {
+  if (!currentUser) return;
+  const { error } = await supabase.from('saved_archive_books')
+    .delete()
+    .eq('id', id)
+    .eq('user_id', currentUser.id);
+  if (error) {
+    alert((language === 'sw' ? 'Imeshindikana kuondoa kitabu: ' : 'Could not remove book: ') + error.message);
+    return;
+  }
+  savedArchiveBooks = savedArchiveBooks.filter(book => String(book.id) !== String(id));
+  render();
+}
+
 function renderLibrary(t) {
   const isSw = language === 'sw';
   const categories = [
@@ -1681,10 +1957,14 @@ function renderLibrary(t) {
     ['fiction', isSw ? 'Riwaya na Hadithi' : 'Fiction & Stories']
   ];
 
+  if (!offlineLibraryBooksLoaded && !offlineLibraryBooksLoading) {
+    setTimeout(() => loadOfflineLibraryBooks(), 0);
+  }
+
   if (libraryOpenBook !== null) {
     const book = libraryBooks[Number(libraryOpenBook)];
     if (!book) {
-      return `<section class="section-page"><button class="back-button" id="library-back">← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}</button><p>${isSw ? 'Kitabu kinapakiwa...' : 'Loading book...'}</p></section>`;
+      return '<section class="section-page"><p>' + (isSw ? 'Kitabu kinapakiwa...' : 'Loading book...') + '</p></section>';
     }
     const bookContent = isSw
       ? (book.content_sw || book.sw || book.content_en || book.en || '')
@@ -1695,23 +1975,26 @@ function renderLibrary(t) {
       const cleanHeading = heading
         .replace(/^\s*(?:(?:Sura\s+ya|Sura|Chapter)\s+\d+\s*[:.\-–—]?\s*)/i, '')
         .trim();
-      return `<h2 class="library-reader-heading" id="library-reader-section-${headingIndex}" data-library-reader-section="${headingIndex}"><strong>${escapeHtml(cleanHeading)}</strong></h2>`;
+      return '<h2 class="library-reader-heading" id="library-reader-section-' + headingIndex + '" data-library-reader-section="' + headingIndex + '"><strong>' + escapeHtml(cleanHeading) + '</strong></h2>';
     });
     const canSave = book.isUploaded && book.id;
-    return `<section class="section-page library-page library-reader">
-      <button class="back-button" id="library-back">← ${isSw ? 'Rudi Maktabani' : 'Back to Library'}</button>
-      <div class="library-reader-topline"><span class="eyebrow">GOOD TIME WITH · LIBRARY</span><span class="library-language-tag">${isSw ? 'Kiswahili' : 'English'}</span></div>
-      <h1>${escapeHtml(isSw ? book.title : (book.title_en || book.title))}</h1>
-      <p class="library-author">${escapeHtml(book.author || 'Good Time With')}</p>
-      ${book.description ? `<p class="section-description">${escapeHtml(book.description)}</p>` : ''}
-      <div class="library-reader-content">
-        ${formattedContent || `<div class="library-empty-content"><h2>${isSw ? 'Maudhui bado hayajawekwa' : 'Content not available yet'}</h2><p>${isSw ? 'Kitabu hiki bado hakina maandishi ya kusomea ndani ya programu.' : 'This book does not yet have reading content inside the app.'}</p></div>`}
-      </div>
-      <div class="library-reader-footer">
-        ${canSave ? `<button type="button" data-save-book="${escapeHtml(book.id)}">🔖 ${isSw ? 'Hifadhi kwenye Vitabu Vyangu' : 'Save to My Books'}</button>` : ''}
-        <p>${currentUser ? (isSw ? 'Maendeleo yako ya usomaji yanahifadhiwa kwenye akaunti yako.' : 'Your reading progress is saved to your account.') : (isSw ? 'Unaweza kusoma bila akaunti. Ingia ili kusawazisha maendeleo yako kwenye vifaa vingine.' : 'You can read without an account. Sign in to sync progress across devices.')}</p>
-      </div>
-    </section>`;
+    const canOffline = Boolean(book.id && (book.content_sw || book.sw || book.content_en || book.en));
+    const isOfflineSaved = offlineLibraryBooks.some(item => String(item.id) === String(book.id));
+    return '<section class="section-page library-page library-reader">' +
+      '<button class="back-button" id="library-back">← ' + (isSw ? 'Rudi Maktabani' : 'Back to Library') + '</button>' +
+      '<div class="library-reader-topline"><span class="eyebrow">GOOD TIME WITH · LIBRARY</span><span class="library-language-tag">' + (isSw ? 'Kiswahili' : 'English') + '</span></div>' +
+      '<h1>' + escapeHtml(isSw ? book.title : (book.title_en || book.title)) + '</h1>' +
+      '<p class="library-author">' + escapeHtml(book.author || 'Good Time With') + '</p>' +
+      (book.description ? '<p class="section-description">' + escapeHtml(book.description) + '</p>' : '') +
+      '<div class="library-reader-content">' +
+      (formattedContent || '<div class="library-empty-content"><h2>' + (isSw ? 'Maudhui bado hayajawekwa' : 'Content not available yet') + '</h2><p>' + (isSw ? 'Kitabu hiki bado hakina maandishi ya kusomea ndani ya programu.' : 'This book does not yet have reading content inside the app.') + '</p></div>') +
+      '</div><div class="library-reader-footer">' +
+      (canSave ? '<button type="button" data-save-book="' + escapeHtml(book.id) + '">🔖 ' + (isSw ? 'Hifadhi kwenye Vitabu Vyangu' : 'Save to My Books') + '</button>' : '') +
+      (canOffline ? (isOfflineSaved
+        ? '<button type="button" class="library-offline-remove" data-remove-offline="' + escapeHtml(book.id) + '">✓ ' + (isSw ? 'Imehifadhiwa offline · Ondoa' : 'Saved offline · Remove') + '</button>'
+        : '<button type="button" data-save-offline="' + escapeHtml(book.id) + '">⬇ ' + (isSw ? 'Hifadhi ndani ya programu' : 'Save inside app for offline reading') + '</button>') : '') +
+      '<p>' + (currentUser ? (isSw ? 'Maendeleo yako ya usomaji yanahifadhiwa kwenye akaunti yako.' : 'Your reading progress is saved to your account.') : (isSw ? 'Unaweza kusoma bila akaunti. Ingia ili kusawazisha maendeleo yako kwenye vifaa vingine.' : 'You can read without an account. Sign in to sync progress across devices.')) + '</p>' +
+      '</div></section>';
   }
 
   const query = librarySearch.trim().toLocaleLowerCase();
@@ -1724,49 +2007,59 @@ function renderLibrary(t) {
         .filter(Boolean).join(' ').toLocaleLowerCase();
       return searchable.includes(query);
     });
+  const filteredExternalBooks = externalLibraryBooks.filter(book => {
+    const matchesCategory = libraryCategory === 'all' || book.category === libraryCategory;
+    const searchable = [book.title, book.creator, book.description, book.source, book.language].join(' ').toLocaleLowerCase();
+    return matchesCategory && (!query || searchable.includes(query));
+  });
 
-  return `<section class="section-page library-page">
-    <button class="back-button" data-section="home">← ${t.back}</button>
-    <div class="library-hero">
-      <div><span class="eyebrow">GOOD TIME WITH · READ & DISCOVER</span>
-        <h1>${isSw ? 'Maktaba ya Maarifa' : 'The Digital Library'}</h1>
-        <p>${isSw ? 'Gundua vitabu, soma kwa lugha unayoipenda na hifadhi safari yako ya usomaji.' : 'Discover books, read in your preferred language and keep your reading journey.'}</p>
-      </div>
-      <div class="library-hero-icon" aria-hidden="true">📚</div>
-    </div>
-
-    <div class="library-search-wrap">
-      <label for="library-search">${isSw ? 'Tafuta kitabu, mwandishi au mada' : 'Search by title, author or topic'}</label>
-      <input id="library-search" type="search" value="${escapeHtml(librarySearch)}" placeholder="${isSw ? 'Mfano: biashara, historia, maisha...' : 'e.g. business, history, personal growth...'}">
-    </div>
-
-    <div class="library-category-heading"><h2>${isSw ? 'Chagua kundi' : 'Browse categories'}</h2><span>${filteredBooks.length} ${isSw ? 'vitabu' : 'books'}</span></div>
-    <div class="library-categories" aria-label="${isSw ? 'Makundi ya vitabu' : 'Book categories'}">
-      ${categories.map(([id, label]) => `<button type="button" data-library-category="${id}" class="${libraryCategory === id ? 'selected' : ''}">${label}</button>`).join('')}
-    </div>
-
-    <div class="library-section-heading"><div><span class="eyebrow">${isSw ? 'MAUDHUI YA NDANI' : 'IN-APP COLLECTION'}</span><h2>${isSw ? 'Vitabu vya Good Time With' : 'Good Time With Books'}</h2></div><span class="library-count">${filteredBooks.length}</span></div>
-    <p class="library-section-note">${isSw ? 'Vitabu hivi vinapatikana kusomwa ndani ya programu. Tunatenganisha maudhui yetu na vitabu vya waandishi wengine kutoka vyanzo rasmi.' : 'These books are available to read inside the app. Our own learning content is kept separate from books by external authors.'}</p>
-    <div class="library-books">
-      ${filteredBooks.map(({ book, index }) => `
-        <button type="button" class="service-card library-book-card" data-library-book="${index}">
-          <span class="library-book-cover"><span>📖</span><small>GOOD TIME WITH</small></span>
-          <span class="service-title">${escapeHtml(isSw ? book.title : (book.title_en || book.title))}</span>
-          <span class="library-book-author">${escapeHtml(book.author || 'Good Time With')}</span>
-          <span class="service-desc">${escapeHtml((book.description || (isSw ? 'Fungua na usome kitabu hiki.' : 'Open and read this book.')).slice(0,105))}</span>
-          <span class="library-book-open-label">${isSw ? 'Soma kitabu →' : 'Read book →'}</span>
-        </button>`).join('')}
-      ${!filteredBooks.length ? `<div class="library-empty-content"><h3>${isSw ? 'Hakuna kitabu kilichopatikana' : 'No books found'}</h3><p>${isSw ? 'Jaribu neno jingine au chagua kundi tofauti.' : 'Try another search or choose a different category.'}</p></div>` : ''}
-    </div>
-
-    <div class="library-section-heading library-external-heading"><div><span class="eyebrow">${isSw ? 'VYANZO VYA NJE VINAVYOAMINIKA' : 'TRUSTED EXTERNAL SOURCES'}</span><h2>${isSw ? 'Gundua vitabu zaidi' : 'Discover more books'}</h2></div></div>
-    <p class="library-section-note">${isSw ? 'Hivi ni vyanzo rasmi vya vitabu. Kwa sasa vinafunguliwa kwenye tovuti zao; tutaongeza katalogi ya vitabu vya waandishi na usomaji wa ndani baada ya kuthibitisha leseni za kila kitabu.' : 'These are official book sources. For now they open on their own websites; we will add author-level discovery and in-app reading after checking each book’s licence.'}</p>
-    <div class="library-source-grid">
-      <a class="library-source-card" href="https://www.africanstorybook.org/" target="_blank" rel="noopener noreferrer"><span>🌍</span><strong>African Storybook</strong><small>${isSw ? 'Hadithi za Afrika na lugha za Kiafrika' : 'African stories and African languages'}</small><b>${isSw ? 'Tembelea chanzo ↗' : 'Visit source ↗'}</b></a>
-      <a class="library-source-card" href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer"><span>📚</span><strong>Project Gutenberg</strong><small>${isSw ? 'Fasihi na vitabu vya zamani' : 'Literature and classic books'}</small><b>${isSw ? 'Tembelea chanzo ↗' : 'Visit source ↗'}</b></a>
-      <a class="library-source-card" href="https://www.doabooks.org/" target="_blank" rel="noopener noreferrer"><span>🎓</span><strong>DOAB</strong><small>${isSw ? 'Vitabu vya kitaaluma vilivyo wazi' : 'Open access academic books'}</small><b>${isSw ? 'Tembelea chanzo ↗' : 'Visit source ↗'}</b></a>
-    </div>
-  </section>`;
+  return '<section class="section-page library-page">' +
+    '<button class="back-button" data-section="home">← ' + t.back + '</button>' +
+    '<div class="library-hero"><div><span class="eyebrow">GOOD TIME WITH · READ & DISCOVER</span>' +
+    '<h1>' + (isSw ? 'Maktaba ya Maarifa' : 'The Digital Library') + '</h1>' +
+    '<p>' + (isSw ? 'Gundua vitabu vya Good Time With na vitabu vya waandishi wengine. Chagua lugha unayoipenda.' : 'Discover Good Time With books and books by other authors. Read in the language you prefer.') + '</p></div><div class="library-hero-icon" aria-hidden="true">📚</div></div>' +
+    '<div class="library-search-wrap"><label for="library-search">' + (isSw ? 'Tafuta kitabu, mwandishi au mada' : 'Search by title, author or topic') + '</label>' +
+    '<input id="library-search" type="search" value="' + escapeHtml(librarySearch) + '" placeholder="' + (isSw ? 'Mfano: biashara, historia, maisha...' : 'e.g. business, history, personal growth...') + '"></div>' +
+    '<div class="library-category-heading"><h2>' + (isSw ? 'Chagua kundi' : 'Browse categories') + '</h2><span>' + (filteredBooks.length + filteredExternalBooks.length) + ' ' + (isSw ? 'vitabu' : 'books') + '</span></div>' +
+    '<div class="library-categories" aria-label="' + (isSw ? 'Makundi ya vitabu' : 'Book categories') + '">' +
+    categories.map(([id, label]) => '<button type="button" data-library-category="' + id + '" class="' + (libraryCategory === id ? 'selected' : '') + '">' + label + '</button>').join('') +
+    '</div>' +
+    '<div class="library-section-heading"><div><span class="eyebrow">' + (isSw ? 'MAUDHUI YA NDANI' : 'IN-APP COLLECTION') + '</span><h2>' + (isSw ? 'Vitabu vya Good Time With' : 'Good Time With Books') + '</h2></div><span class="library-count">' + filteredBooks.length + '</span></div>' +
+    '<p class="library-section-note">' + (isSw ? 'Vitabu hivi vinasomwa ndani ya programu. Unaweza kuhifadhi nakala yake kwenye kifaa hiki kwa matumizi bila intaneti.' : 'These books are read inside the app. You can save a copy on this device for offline reading.') + '</p>' +
+    '<div class="library-books">' +
+    filteredBooks.map(({ book, index }) => '<button type="button" class="service-card library-book-card" data-library-book="' + index + '">' +
+      '<span class="library-book-cover"><span>📖</span><small>GOOD TIME WITH</small></span>' +
+      '<span class="service-title">' + escapeHtml(isSw ? book.title : (book.title_en || book.title)) + '</span>' +
+      '<span class="library-book-author">' + escapeHtml(book.author || 'Good Time With') + '</span>' +
+      '<span class="service-desc">' + escapeHtml((book.description || (isSw ? 'Fungua na usome kitabu hiki.' : 'Open and read this book.')).slice(0,105)) + '</span>' +
+      (offlineLibraryBooks.some(item => String(item.id) === String(book.id)) ? '<span class="library-book-open-label">✓ ' + (isSw ? 'Kipo offline' : 'Available offline') + '</span>' : '<span class="library-book-open-label">' + (isSw ? 'Soma kitabu →' : 'Read book →') + '</span>') +
+      '</button>').join('') +
+    (!filteredBooks.length ? '<div class="library-empty-content"><h3>' + (isSw ? 'Hakuna kitabu cha ndani kilichopatikana' : 'No in-app books found') + '</h3></div>' : '') +
+    '</div>' +
+    '<div class="library-section-heading library-external-heading"><div><span class="eyebrow">' + (isSw ? 'WAANDISHI NA VYANZO VINGINE' : 'OTHER AUTHORS & SOURCES') + '</span><h2>' + (isSw ? 'Vitabu vya waandishi wengine' : 'Books by other authors') + '</h2></div><span class="library-count">' + filteredExternalBooks.length + '</span></div>' +
+    '<p class="library-section-note">' + (isSw ? 'Hivi vinafunguliwa kwenye tovuti ya chanzo. Good Time With haihifadhi wala kusambaza nakala ya kitabu hiki bila ruhusa.' : 'These open on the source website. Good Time With does not host or redistribute copies without permission.') + '</p>' +
+    '<div class="library-external-grid">' +
+    filteredExternalBooks.map(book => {
+      const index = externalLibraryBooks.indexOf(book);
+      return '<article class="library-external-book"><div class="library-external-cover">📚</div><div class="library-external-meta"><span class="library-language-tag">' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</span><span class="library-source-name">' + escapeHtml(book.source) + '</span></div><h3>' + escapeHtml(book.title) + '</h3><p class="library-book-author">' + escapeHtml(book.creator) + '</p><p>' + escapeHtml(book.description) + '</p><small class="library-license-note">' + escapeHtml(book.license) + '</small><div class="library-external-actions"><a href="' + escapeHtml(book.url) + '" target="_blank" rel="noopener noreferrer">' + (isSw ? 'Fungua chanzo rasmi ↗' : 'Open source ↗') + '</a><button type="button" data-save-archive="' + index + '">🔖 ' + (isSw ? 'Hifadhi kiungo' : 'Save link') + '</button></div></article>';
+    }).join('') +
+    (!filteredExternalBooks.length ? '<div class="library-empty-content"><p>' + (isSw ? 'Hakuna kitabu cha nje kwenye kundi hili kwa sasa.' : 'No external books found in this category yet.') + '</p></div>' : '') +
+    '</div>' +
+    '<div class="library-section-heading library-external-heading"><div><span class="eyebrow">' + (isSw ? 'VITABU VYA KIFAA HIKI' : 'ON THIS DEVICE') + '</span><h2>' + (isSw ? 'Vilivyohifadhiwa offline' : 'Saved for offline reading') + '</h2></div><span class="library-count">' + offlineLibraryBooks.length + '</span></div>' +
+    '<p class="library-section-note">' + (isSw ? 'Nakala hizi zinabaki ndani ya hifadhi ya programu kwenye kifaa hiki; hazionekani kwenye Downloads.' : 'These copies stay in the app storage on this device; they do not appear in Downloads.') + '</p>' +
+    '<div class="library-offline-list">' +
+    (offlineLibraryBooks.length ? offlineLibraryBooks.map(book => {
+      const index = libraryBooks.findIndex(item => String(item.id) === String(book.id));
+      return '<div class="library-offline-row"><div><strong>' + escapeHtml(isSw ? book.title : (book.title_en || book.title)) + '</strong><small>' + escapeHtml(book.author || 'Good Time With') + '</small></div><button type="button" data-open-offline-book="' + index + '">' + (isSw ? 'Soma' : 'Read') + '</button><button type="button" class="library-offline-remove" data-remove-offline="' + escapeHtml(book.id) + '">' + (isSw ? 'Ondoa' : 'Remove') + '</button></div>';
+    }).join('') : '<p class="library-empty-note">' + (isSw ? 'Bado hujahifadhi kitabu chochote offline.' : 'No books saved offline yet.') + '</p>') +
+    '</div>' +
+    '<div class="library-section-heading library-external-heading"><div><span class="eyebrow">' + (isSw ? 'VYANZO VYA KUAMINIKA' : 'TRUSTED DISCOVERY SOURCES') + '</span><h2>' + (isSw ? 'Gundua vitabu zaidi' : 'Discover more books') + '</h2></div></div>' +
+    '<div class="library-source-grid">' +
+    '<a class="library-source-card" href="https://www.maktaba.org/books" target="_blank" rel="noopener noreferrer"><span>🇹🇿</span><strong>Maktaba.org</strong><small>' + (isSw ? 'Vitabu vya Kiswahili na Kiingereza; hakiki masharti ya kila kitabu.' : 'Swahili and English books; check each book’s terms.') + '</small><b>' + (isSw ? 'Tembelea chanzo ↗' : 'Visit source ↗') + '</b></a>' +
+    '<a class="library-source-card" href="https://www.africanstorybook.org/" target="_blank" rel="noopener noreferrer"><span>🌍</span><strong>African Storybook</strong><small>' + (isSw ? 'Hadithi za Afrika na lugha za Kiafrika.' : 'African stories and African languages.') + '</small><b>' + (isSw ? 'Tembelea chanzo ↗' : 'Visit source ↗') + '</b></a>' +
+    '<a class="library-source-card" href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer"><span>📚</span><strong>Project Gutenberg</strong><small>' + (isSw ? 'Fasihi za zamani; hakiki sheria za nchi yako.' : 'Classic literature; check local copyright laws.') + '</small><b>' + (isSw ? 'Tembelea chanzo ↗' : 'Visit source ↗') + '</b></a>' +
+    '<a class="library-source-card" href="https://www.doabooks.org/" target="_blank" rel="noopener noreferrer"><span>🎓</span><strong>DOAB</strong><small>' + (isSw ? 'Katalogi ya vitabu vya kitaaluma vilivyo wazi.' : 'Catalogue of open access academic books.') + '</small><b>' + (isSw ? 'Tembelea chanzo ↗' : 'Visit source ↗') + '</b></a>' +
+    '</div></section>';
 }
 async function loadLearningLessons() {
   if (learningDbLoaded || learningDbLoading) return;
@@ -2360,6 +2653,7 @@ function render() {
     content = renderCommunity(t);
   } else if (active === 'space' && currentUser) {
   if (!savedBooksLoaded && !savedBooksLoading) loadSavedBooks();
+  if (!savedArchiveBooksLoaded && !savedArchiveBooksLoading) loadSavedArchiveBooks();
   content = `
     <section class="section-page">
       <div class="section-symbol">👤</div>
@@ -2389,6 +2683,16 @@ function render() {
               </button>
             </div>
           `).join('') : (!savedBooksLoading ? `<p>${language === 'sw' ? 'Bado hujahifadhi kitabu. Fungua kitabu Maktabani kisha bonyeza “Hifadhi kwenye My Profile”.' : 'You have not saved any books yet. Open a book in the Library and choose “Save to My Profile”.'}</p>` : '')}
+        </div>
+      </div>
+
+      <div class="building-panel">
+        <h2>🌐 ${language === 'sw' ? 'Viungo vya Vitabu Vyangu' : 'My External Book Links'}</h2>
+        <p>${language === 'sw' ? 'Viungo vya vitabu ulivyohifadhi kutoka vyanzo vingine. Vitafunguka kwenye tovuti za watoa vitabu.' : 'Book links you saved from other sources. They open on the providers’ websites.'}</p>
+        ${savedArchiveBooksLoading ? '<p>Inapakia...</p>' : ''}
+        ${savedArchiveBooksMessage ? '<p>' + escapeHtml(savedArchiveBooksMessage) + '</p>' : ''}
+        <div class="library-saved-external-list">
+          ${savedArchiveBooks.length ? savedArchiveBooks.map(book => '<article><div><strong>' + escapeHtml(book.title) + '</strong><small>' + escapeHtml(book.creator || '') + ' · ' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</small></div><a href="' + escapeHtml(book.item_url) + '" target="_blank" rel="noopener noreferrer">${language === 'sw' ? 'Fungua ↗' : 'Open ↗'}</a><button type="button" data-remove-archive="' + escapeHtml(book.id) + '">${language === 'sw' ? 'Ondoa' : 'Remove'}</button></article>').join('') : (!savedArchiveBooksLoading ? '<p>${language === 'sw' ? 'Bado hujahifadhi viungo vya vitabu vya nje.' : 'No external book links saved yet.'}</p>' : '')}
         </div>
       </div>
 
@@ -2856,6 +3160,46 @@ if (active === 'space') {
       render();
       const replyBox = app.querySelector(`.community-reply-form[data-question-id="${questionId}"] textarea[name="reply"]`);
       if (replyBox) replyBox.focus();
+      return;
+    }
+
+    const saveArchiveButton = event.target.closest('[data-save-archive]');
+    if (saveArchiveButton) {
+      event.preventDefault();
+      saveArchiveBook(saveArchiveButton.dataset.saveArchive);
+      return;
+    }
+
+    const removeArchiveButton = event.target.closest('[data-remove-archive]');
+    if (removeArchiveButton) {
+      event.preventDefault();
+      removeSavedArchiveBook(removeArchiveButton.dataset.removeArchive);
+      return;
+    }
+
+    const saveOfflineButton = event.target.closest('[data-save-offline]');
+    if (saveOfflineButton) {
+      event.preventDefault();
+      saveBookOffline(saveOfflineButton.dataset.saveOffline);
+      return;
+    }
+
+    const removeOfflineButton = event.target.closest('[data-remove-offline]');
+    if (removeOfflineButton) {
+      event.preventDefault();
+      removeBookOffline(removeOfflineButton.dataset.removeOffline);
+      return;
+    }
+
+    const openOfflineButton = event.target.closest('[data-open-offline-book]');
+    if (openOfflineButton) {
+      event.preventDefault();
+      const index = Number(openOfflineButton.dataset.openOfflineBook);
+      if (Number.isInteger(index) && libraryBooks[index]) {
+        libraryOpenBook = index;
+        libraryOpenChapter = getBookReadingProgress(libraryBooks[index].id);
+        render();
+      }
       return;
     }
 
