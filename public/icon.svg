@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#205b49"/><path d="M256 128c-54-31-111-31-164-10v238c53-21 110-21 164 10 54-31 111-31 164-10V118c-53-21-110-21-164 10Z" fill="#fff" opacity=".96"/><path d="M256 128v238" stroke="#205b49" stroke-width="13" stroke-linecap="round"/><path d="M128 183c34-10 66-8 96 5M128 228c34-10 66-8 96 5M288 188c30-13 62-15 96-5M288 233c30-13 62-15 96-5" fill="none" stroke="#205b49" stroke-width="10" stroke-linecap="round"/><path d="M256 89c-17-25-52-30-74-8-23 23-13 59 9 78l65 52 65-52c22-19 32-55 9-78-22-22-57-17-74 8Z" fill="#e8c875"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Good Time With">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12304f"/><stop offset="1" stop-color="#287e98"/></linearGradient><linearGradient id="page" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#dcecf0"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="390" cy="115" r="72" fill="#8bc5d2" opacity=".13"/>
+<path d="M256 174c-56-34-112-36-164-15v210c54-21 109-19 164 15 55-34 110-36 164-15V159c-52-21-108-19-164 15Z" fill="url(#page)" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<path d="M256 174v210" stroke="#477d91" stroke-width="12" stroke-linecap="round"/>
+<path d="M126 231c38-11 73-8 105 7M126 278c38-11 73-8 105 7M281 238c32-15 67-18 105-7M281 285c32-15 67-18 105-7" fill="none" stroke="#7a9eaa" stroke-width="10" stroke-linecap="round"/>
+<path d="M256 112c-22-35-69-42-98-12-30 31-16 78 12 102l86 68 86-68c28-24 42-71 12-102-29-30-76-23-98 12Z" fill="#e9c779" stroke="#fff4d7" stroke-width="7" stroke-linejoin="round"/>
+</svg>
