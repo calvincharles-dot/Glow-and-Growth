@@ -1641,7 +1641,9 @@ function renderLibrary(t) {
       `;
     }
 
-    const content = isSw ? (book.content_sw || book.content_en || '') : (book.content_en || book.content_sw || '');
+    const content = isSw
+      ? (book.content_sw || book.sw || book.content_en || book.en || '')
+      : (book.content_en || book.en || book.content_sw || book.sw || '');
 
     if (!String(content).trim()) {
       return '<section class="section-page"><button class="back-button" id="library-back">← ' + (isSw ? 'Rudi Maktabani' : 'Back to Library') + '</button><div class="building-panel" style="margin-top:20px;padding:28px"><div style="font-size:42px">📘</div><h1>' + escapeHtml(book.title) + '</h1><p>' + escapeHtml(book.author || 'Good Time With') + '</p><p>' + (isSw ? 'Maudhui ya kitabu hiki bado yanaandaliwa ili kisomwe moja kwa moja ndani ya app.' : 'This book is being prepared for reading directly inside the app.') + '</p></div></section>';
