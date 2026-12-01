@@ -1613,6 +1613,7 @@ async function loadLibraryBooks() {
   } catch (error) {
     console.warn('Online library could not be loaded; offline copies remain available:', error.message);
   } finally {
+    loadLibraryBooks.loaded = true;
     loadLibraryBooks.loading = false;
     await loadOfflineLibraryBooks();
     if (active === 'library' || active === 'learning') render();
@@ -2692,7 +2693,7 @@ function render() {
         ${savedArchiveBooksLoading ? '<p>Inapakia...</p>' : ''}
         ${savedArchiveBooksMessage ? '<p>' + escapeHtml(savedArchiveBooksMessage) + '</p>' : ''}
         <div class="library-saved-external-list">
-          ${savedArchiveBooks.length ? savedArchiveBooks.map(book => '<article><div><strong>' + escapeHtml(book.title) + '</strong><small>' + escapeHtml(book.creator || '') + ' · ' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</small></div><a href="' + escapeHtml(book.item_url) + '" target="_blank" rel="noopener noreferrer">${language === 'sw' ? 'Fungua ↗' : 'Open ↗'}</a><button type="button" data-remove-archive="' + escapeHtml(book.id) + '">${language === 'sw' ? 'Ondoa' : 'Remove'}</button></article>').join('') : (!savedArchiveBooksLoading ? '<p>${language === 'sw' ? 'Bado hujahifadhi viungo vya vitabu vya nje.' : 'No external book links saved yet.'}</p>' : '')}
+          ${savedArchiveBooks.length ? savedArchiveBooks.map(book => '<article><div><strong>' + escapeHtml(book.title) + '</strong><small>' + escapeHtml(book.creator || '') + ' · ' + (book.language === 'sw' ? 'Kiswahili' : 'English') + '</small></div><a href="' + escapeHtml(book.item_url) + '" target="_blank" rel="noopener noreferrer">' + (language === 'sw' ? 'Fungua ↗' : 'Open ↗') + '</a><button type="button" data-remove-archive="' + escapeHtml(book.id) + '">' + (language === 'sw' ? 'Ondoa' : 'Remove') + '</button></article>').join('') : (!savedArchiveBooksLoading ? '<p>${language === 'sw' ? 'Bado hujahifadhi viungo vya vitabu vya nje.' : 'No external book links saved yet.'}</p>' : '')}
         </div>
       </div>
 
