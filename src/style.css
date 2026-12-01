@@ -1362,3 +1362,73 @@ body:has(.home-dashboard) .home-dashboard{
 body:has(.home-dashboard) footer{background:#963d0a!important}
 body:has(.home-dashboard) .mobile-nav{background:rgba(139,55,8,.98)!important}
 body:has(.section-page) .brand-mark{background:#c85a12!important}
+
+
+/* LIGHT MODE ACCESSIBILITY — restore strong text contrast across all sections */
+:root:not([data-theme="dark"]) {
+  color-scheme: light;
+  --ink:#172b25;
+  --muted:#52635b;
+}
+:root:not([data-theme="dark"]) body,
+:root:not([data-theme="dark"]) #app {
+  color:#172b25;
+}
+:root:not([data-theme="dark"]) .section-page .library-reader-content,
+:root:not([data-theme="dark"]) .section-page .library-empty-content,
+:root:not([data-theme="dark"]) .section-page .external-reader-notice,
+:root:not([data-theme="dark"]) .section-page .library-source-card,
+:root:not([data-theme="dark"]) .section-page .library-external-book,
+:root:not([data-theme="dark"]) .section-page .library-offline-row,
+:root:not([data-theme="dark"]) .section-page .library-saved-external-list article,
+:root:not([data-theme="dark"]) .section-page .community-compose,
+:root:not([data-theme="dark"]) .section-page .community-question,
+:root:not([data-theme="dark"]) .section-page .community-login-prompt,
+:root:not([data-theme="dark"]) .section-page .community-empty,
+:root:not([data-theme="dark"]) .section-page #advice-list article,
+:root:not([data-theme="dark"]) .section-page .admin-records article {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) .section-page .library-reader-content :is(p,li,div,span,strong,b,h1,h2,h3,h4),
+:root:not([data-theme="dark"]) .section-page .library-empty-content :is(p,li,div,span,strong,b,h1,h2,h3,h4),
+:root:not([data-theme="dark"]) .section-page .external-reader-notice,
+:root:not([data-theme="dark"]) .section-page .library-source-card :is(strong,small,p),
+:root:not([data-theme="dark"]) .section-page .library-external-book :is(strong,small,p),
+:root:not([data-theme="dark"]) .section-page .library-offline-row :is(strong,small),
+:root:not([data-theme="dark"]) .section-page .library-saved-external-list article :is(strong,small),
+:root:not([data-theme="dark"]) .section-page .community-compose :is(h2,p,label),
+:root:not([data-theme="dark"]) .section-page .community-question :is(h3,p),
+:root:not([data-theme="dark"]) .section-page .community-login-prompt :is(h2,p),
+:root:not([data-theme="dark"]) .section-page .community-empty :is(h3,p),
+:root:not([data-theme="dark"]) .section-page #advice-list article :is(h2,p,small),
+:root:not([data-theme="dark"]) .section-page .admin-records article :is(h2,h3,p,small) {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) .section-page .library-reader-content a,
+:root:not([data-theme="dark"]) .section-page #advice-list article a {
+  color:#075d48!important;
+}
+:root:not([data-theme="dark"]) .section-page input::placeholder,
+:root:not([data-theme="dark"]) .section-page textarea::placeholder {
+  color:#596b63!important;
+  opacity:1;
+}
+:root:not([data-theme="dark"]) .section-page .community-meta,
+:root:not([data-theme="dark"]) .section-page .community-meta strong {
+  color:#52635b!important;
+}
+:root:not([data-theme="dark"]) .section-page .community-reply {
+  background:#f0f4f1!important;
+  border-left-color:#477b68!important;
+}
+:root:not([data-theme="dark"]) .section-page .community-reply p {
+  color:#24352e!important;
+}
+:root:not([data-theme="dark"]) .section-page .offline-pill {
+  background:#e6f0eb!important;
+  color:#174d3b!important;
+}
+:root:not([data-theme="dark"]) .section-page .license-note,
+:root:not([data-theme="dark"]) .section-page .library-license-note {
+  color:#66552f!important;
+}
