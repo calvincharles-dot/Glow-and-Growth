@@ -610,7 +610,7 @@ footer{background:#edf4fb;border-top-color:#d9e5f1;color:#60738a}
   --shadow:0 16px 44px rgba(24,55,84,.075);
   color-scheme:light;
 }
-html,body{background:#f5f8fc;color:var(--ink)}
+html,body{background:#f3eee5;color:var(--ink)}
 body{font-family:'DM Sans',sans-serif;letter-spacing:-.12px}
 .topbar{padding:12px clamp(18px,5vw,76px);background:rgba(255,255,255,.9);border-bottom:1px solid rgba(216,229,240,.9);box-shadow:0 4px 24px rgba(29,61,91,.035)}
 .brand{gap:12px}
@@ -791,3 +791,23 @@ footer{border-color:#dce7ef;background:#edf3f8;color:#74899a}
  .admin-tabs button{padding:8px 11px}
  .reader-actions{flex-wrap:wrap}
 }
+
+
+/* Warm ivory canvas background */
+:root{--page-bg:#f3eee5}
+html,body,#app{background:#f3eee5}
+main{background:transparent}
+.topbar{background:rgba(255,253,248,.94);border-bottom-color:#e8dfd2}
+.home-shortcut,.home-services .service-card,.building-panel,.panel,.card,
+.library-books .service-card,.admin-records article,#advice-list article,
+.bible-chapter-content{background:#fffdfa}
+.section-symbol,.shortcut-icon{background:#f4eee4}
+.home-bottom-callout{background:linear-gradient(110deg,#eee6d9,#faf6ef);border-color:#e4d8c8}
+footer{background:#eee7dc;border-color:#e3d9ca}
+:root[data-theme="dark"],:root[data-theme="dark"] body,:root[data-theme="dark"] #app{background:#101d28}
+:root[data-theme="dark"] .topbar{background:rgba(17,31,43,.94)}
+:root[data-theme="dark"] .home-shortcut,:root[data-theme="dark"] .home-services .service-card,
+:root[data-theme="dark"] .building-panel,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .library-books .service-card,:root[data-theme="dark"] .admin-records article,
+:root[data-theme="dark"] #advice-list article,:root[data-theme="dark"] .bible-chapter-content{background:#1b2b37}
+:root[data-theme="dark"] footer{background:#14232e}
