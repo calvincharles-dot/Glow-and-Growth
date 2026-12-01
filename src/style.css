@@ -1265,3 +1265,83 @@ footer{background:#eee7dc;border-color:#e3d9ca}
   color:#f4f7f7!important;
 }
 :root[data-theme="dark"] .library-reader-content a{color:#9ed4e6!important}
+
+
+/* GLOW & GROWTH — orange dashboard + navy section theme */
+:root{
+  --gg-orange:#f07818;
+  --gg-orange-deep:#c9570b;
+  --gg-navy:#0b1d36;
+  --gg-navy-panel:#142b49;
+  --gg-white:#ffffff;
+}
+/* Home dashboard: confident orange with crisp white typography */
+body:has(.home-dashboard){background:var(--gg-orange)!important;color:var(--gg-white)!important}
+body:has(.home-dashboard) .topbar{background:#f07818!important;border-bottom:1px solid rgba(255,255,255,.22)!important}
+body:has(.home-dashboard) .brand,
+body:has(.home-dashboard) .brand-name,
+body:has(.home-dashboard) .brand-name b,
+body:has(.home-dashboard) .brand-name small,
+body:has(.home-dashboard) .desktop-nav button,
+body:has(.home-dashboard) .language-button,
+body:has(.home-dashboard) .theme-button{color:#fff!important}
+body:has(.home-dashboard) .brand-mark{background:#c9570b!important;color:#fff!important;box-shadow:0 6px 16px rgba(115,48,0,.22)!important}
+body:has(.home-dashboard) .desktop-nav button:hover,
+body:has(.home-dashboard) .desktop-nav button.selected{background:rgba(255,255,255,.2)!important;color:#fff!important}
+body:has(.home-dashboard) .language-button,
+body:has(.home-dashboard) .theme-button{background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.45)!important}
+body:has(.home-dashboard) main{background:transparent!important}
+body:has(.home-dashboard) .home-dashboard{padding:clamp(16px,3vw,34px);border-radius:24px;background:linear-gradient(135deg,#f07818 0%,#e96b0c 58%,#c9570b 100%);color:#fff;box-shadow:0 18px 48px rgba(120,52,0,.2)}
+body:has(.home-dashboard) .home-dashboard :is(h1,h2,h3,p,span,strong,small,.eyebrow){color:#fff!important}
+body:has(.home-dashboard) .home-hero{background:transparent!important;box-shadow:none!important;padding:clamp(20px,4vw,48px)!important}
+body:has(.home-dashboard) .home-hero .eyebrow,
+body:has(.home-dashboard) .home-hero p{color:#fff!important}
+body:has(.home-dashboard) .home-primary-action{background:#fff!important;color:#b94d08!important;border:1px solid #fff!important;font-weight:800!important}
+body:has(.home-dashboard) .home-secondary-action{background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.65)!important}
+body:has(.home-dashboard) .home-dashboard .service-card{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.32)!important;color:#fff!important}
+body:has(.home-dashboard) .home-dashboard .service-icon{background:rgba(255,255,255,.18)!important}
+body:has(.home-dashboard) footer{background:#c9570b!important;border-top-color:rgba(255,255,255,.2)!important;color:#fff!important}
+body:has(.home-dashboard) .mobile-nav{background:rgba(190,76,5,.97)!important;border-color:rgba(255,255,255,.35)!important}
+body:has(.home-dashboard) .mobile-nav button{color:#fff!important}
+body:has(.home-dashboard) .mobile-nav button.selected{background:rgba(255,255,255,.2)!important;color:#fff!important}
+
+/* Every inner destination: deep navy canvas and white readable type */
+body:has(.section-page){background:var(--gg-navy)!important;color:#fff!important}
+body:has(.section-page) .topbar{background:#102642!important;border-bottom-color:#29415f!important}
+body:has(.section-page) .brand,
+body:has(.section-page) .brand-name,
+body:has(.section-page) .brand-name b,
+body:has(.section-page) .brand-name small,
+body:has(.section-page) .desktop-nav button,
+body:has(.section-page) .language-button,
+body:has(.section-page) .theme-button{color:#fff!important}
+body:has(.section-page) .brand-mark{background:#f07818!important;color:#fff!important}
+body:has(.section-page) .desktop-nav button:hover,
+body:has(.section-page) .desktop-nav button.selected{background:#29415f!important;color:#fff!important}
+body:has(.section-page) .language-button,
+body:has(.section-page) .theme-button{background:#183452!important;border-color:#3b5572!important;color:#fff!important}
+body:has(.section-page) main{background:var(--gg-navy)!important}
+body:has(.section-page) .section-page,
+body:has(.section-page) .section-page :is(h1,h2,h3,h4,p,label,small,strong,li,.eyebrow,.section-description){color:#fff!important}
+body:has(.section-page) .section-page .building-panel,
+body:has(.section-page) .section-page .panel,
+body:has(.section-page) .section-page .card,
+body:has(.section-page) .section-page .service-card,
+body:has(.section-page) .section-page details{background:var(--gg-navy-panel)!important;border-color:#314965!important;color:#fff!important}
+body:has(.section-page) .section-page details summary{background:#1c3858!important;color:#fff!important}
+body:has(.section-page) .section-page details>div{color:#fff!important}
+body:has(.section-page) .section-page .back-button,
+body:has(.section-page) .section-page .library-categories button{background:#183452!important;border-color:#405a77!important;color:#fff!important}
+body:has(.section-page) .section-page .service-title,
+body:has(.section-page) .section-page .service-desc,
+body:has(.section-page) .section-page .community-meta,
+body:has(.section-page) .section-page .community-reply p{color:#fff!important}
+body:has(.section-page) .section-page input,
+body:has(.section-page) .section-page textarea,
+body:has(.section-page) .section-page select{background:#fff!important;color:#142b49!important;border-color:#9aafc8!important}
+body:has(.section-page) .section-page input::placeholder,
+body:has(.section-page) .section-page textarea::placeholder{color:#64748b!important}
+body:has(.section-page) footer{background:#081629!important;border-top-color:#29415f!important;color:#fff!important}
+body:has(.section-page) .mobile-nav{background:rgba(8,22,41,.98)!important;border-color:#405a77!important}
+body:has(.section-page) .mobile-nav button{color:#fff!important}
+body:has(.section-page) .mobile-nav button.selected{background:#29415f!important;color:#fff!important}
