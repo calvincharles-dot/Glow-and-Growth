@@ -1049,3 +1049,16 @@ footer{background:#eee7dc;border-color:#e3d9ca}
   .library-offline-row,.library-saved-external-list article{align-items:flex-start;flex-wrap:wrap}
   .library-offline-row>div,.library-saved-external-list article>div{flex-basis:100%}
 }
+
+
+/* External book pages displayed inside the Good Time With reader */
+.external-reader-notice{margin:16px 0;padding:13px 16px;border:1px solid #dce8df;border-radius:11px;background:#f2f7f1;color:#526b5c;font-size:13px;line-height:1.65}
+.external-reader-frame-wrap{width:100%;height:min(78vh,900px);min-height:520px;overflow:hidden;border:1px solid #dfe8e1;border-radius:14px;background:#fff}
+.external-reader-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+.external-reader-source{display:inline-flex;align-items:center;gap:6px;color:#176b52;font-size:12px;font-weight:800;text-decoration:none}
+.external-reader-source:hover{text-decoration:underline}
+.external-read-button{padding:9px 12px;border:0;border-radius:9px;background:#205b49;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.external-read-button:hover{background:#174536}
+.library-external-reader .library-reader-footer{align-items:flex-start}
+:root[data-theme="dark"] .external-reader-notice{background:#20362e;border-color:#39594a;color:#c2d8cb}
+@media(max-width:650px){.external-reader-frame-wrap{height:72vh;min-height:420px;border-radius:10px}.external-reader-notice{font-size:12px}}
