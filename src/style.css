@@ -731,3 +731,63 @@ button:focus-visible,a:focus-visible{outline:3px solid #80bdd2;outline-offset:3p
 :root[data-theme="dark"] .mobile-nav{background:rgba(18,31,42,.96);border-color:#344b5a}
 :root[data-theme="dark"] .mobile-nav button{color:#9fb5c4}
 :root[data-theme="dark"] .mobile-nav button.selected{background:#263d4c;color:#c3e7f2}
+
+
+/* Shared component styling — consistent across every app section */
+.section-page{max-width:1040px;margin:0 auto;padding:10px 0 30px}
+.section-page>h1{margin:14px 0 10px;color:#1b3554;font:800 clamp(28px,3.8vw,39px)/1.2 Manrope,sans-serif;letter-spacing:-1.1px}
+.section-page>.section-description,.section-page>p{max-width:760px;color:#6b8094;font-size:14px;line-height:1.8}
+.section-symbol{display:grid;place-items:center;width:54px;height:54px;margin:22px 0 12px;border:1px solid #dbe9f0;border-radius:17px;background:linear-gradient(145deg,#edf6f9,#fff);font-size:25px;box-shadow:0 7px 18px rgba(29,75,102,.05)}
+.back-button{border-color:#dce7ef;background:#fff;color:#285c7b}
+.back-button:hover{border-color:#b9d5e5;background:#edf5f9;color:#174f73}
+.building-panel,.panel,.card{border:1px solid #dfe8ef;border-radius:17px;background:#fff;box-shadow:0 7px 22px rgba(26,61,91,.045)}
+.building-panel h2,.panel h2,.card h2{color:#203e5b;font:800 18px/1.35 Manrope,sans-serif;letter-spacing:-.35px}
+.building-panel p,.panel p{color:#6c8194;font-size:13px;line-height:1.75}
+.section-page form{gap:11px}
+.section-page form label{color:#385772;font-size:12px;font-weight:750}
+.section-page input:not([type=checkbox]):not([type=radio]),.section-page select,.section-page textarea{border:1px solid #d8e5ee;border-radius:11px;background:#fbfdff;color:#203e5b;padding:12px 14px;font-size:13px}
+.section-page input:focus,.section-page select:focus,.section-page textarea:focus{border-color:#6daac7!important;box-shadow:0 0 0 4px rgba(64,139,174,.12)!important}
+.section-page form button,.section-page button[type=submit],#user-logout-button{border:0;border-radius:999px;background:linear-gradient(135deg,#287b9b,#1b587c);color:#fff;padding:11px 18px;font-size:12px;font-weight:800;box-shadow:0 6px 15px rgba(35,108,145,.13)}
+.section-page form button:hover,.section-page button[type=submit]:hover{background:#174f73}
+.library-categories button{border-color:#dce7ef;background:#fff;color:#587186}
+.library-categories button.selected,.library-categories button:hover{border-color:#b9d5e5;background:#edf5f9;color:#174f73}
+.library-books .service-card{border-color:#e0e9f1;border-radius:16px;background:#fff;box-shadow:0 5px 20px rgba(26,61,91,.035)}
+.library-books .service-card:hover{border-color:#b9d5e5;box-shadow:0 12px 28px rgba(26,61,91,.08)}
+.section-page iframe{border-color:#dce7ef!important;border-radius:15px!important;box-shadow:0 10px 30px rgba(26,61,91,.07)!important}
+.section-page details{border-color:#dce7ef!important;border-radius:14px!important;overflow:hidden}
+.section-page details summary{background:#edf5f9!important;color:#234e6b!important;font-family:Manrope,sans-serif}
+.section-page details>div{background:#fff;color:#40596e!important}
+.bible-chapter-content{border-color:#e0e9f0;border-radius:18px;background:#fff;box-shadow:0 10px 32px rgba(26,61,91,.055)}
+.bible-text p{color:#31495d}
+.reader-actions{border-color:#e0e9f0;color:#31516b}
+.reader-actions button{border-color:#dce7ef;background:#fff;color:#285c7b}
+.offline-pill{background:#eaf4f7;color:#276c85}
+.admin-dashboard{max-width:1060px}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.admin-tabs button,.admin-actions button{border:1px solid #dce7ef;border-radius:999px;background:#fff;color:#315b77;padding:9px 14px;font-size:12px;font-weight:750}
+.admin-tabs button.selected,.admin-actions button:hover{background:#edf5f9;border-color:#b9d5e5;color:#174f73}
+.admin-records article{border-color:#dfe8ef;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(26,61,91,.04)}
+#advice-list article{border:1px solid #dfe8ef;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(26,61,91,.045)}
+#advice-list article h2{color:#203e5b;font:800 17px/1.4 Manrope,sans-serif}
+#advice-list article p{color:#536b80;font-size:14px;line-height:1.85}
+footer{border-color:#dce7ef;background:#edf3f8;color:#74899a}
+:root[data-theme="dark"] .section-page>h1,:root[data-theme="dark"] .building-panel h2,:root[data-theme="dark"] .panel h2,:root[data-theme="dark"] .card h2,:root[data-theme="dark"] #advice-list article h2{color:#e5f0f7}
+:root[data-theme="dark"] .section-page>.section-description,:root[data-theme="dark"] .section-page>p,:root[data-theme="dark"] .building-panel p,:root[data-theme="dark"] .panel p,:root[data-theme="dark"] #advice-list article p{color:#b1c4d1}
+:root[data-theme="dark"] .section-symbol{background:#203744;border-color:#3a5262}
+:root[data-theme="dark"] .building-panel,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .card,:root[data-theme="dark"] .library-books .service-card,:root[data-theme="dark"] .admin-records article,:root[data-theme="dark"] #advice-list article{background:#1b2b37;border-color:#344b5a}
+:root[data-theme="dark"] .back-button,:root[data-theme="dark"] .library-categories button,:root[data-theme="dark"] .reader-actions button,:root[data-theme="dark"] .admin-tabs button,:root[data-theme="dark"] .admin-actions button{background:#1c2c38;border-color:#3a5262;color:#d1e3ee}
+:root[data-theme="dark"] .section-page input:not([type=checkbox]):not([type=radio]),:root[data-theme="dark"] .section-page select,:root[data-theme="dark"] .section-page textarea{background:#152630;border-color:#405867;color:#e7f0f7}
+:root[data-theme="dark"] .section-page details{background:#1b2b37!important;border-color:#344b5a!important}
+:root[data-theme="dark"] .section-page details summary{background:#263d4c!important;color:#d6e8f2!important}
+:root[data-theme="dark"] .section-page details>div{background:#1b2b37;color:#d0dce4!important}
+:root[data-theme="dark"] .bible-chapter-content{background:#1b2b37;border-color:#344b5a}
+:root[data-theme="dark"] .bible-text p{color:#e0e9ef}
+:root[data-theme="dark"] footer{background:#14232e;border-color:#344b5a;color:#a9bdca}
+@media(max-width:700px){
+ .section-page{padding-top:4px}
+ .section-page>h1{font-size:29px}
+ .building-panel,.panel,.card{padding:17px;border-radius:14px}
+ .admin-tabs{gap:6px}
+ .admin-tabs button{padding:8px 11px}
+ .reader-actions{flex-wrap:wrap}
+}
