@@ -105,3 +105,29 @@ body:has(.section-page) a{color:#b8d8f3!important}
 :root[data-theme="dark"] body:has(.section-page) a{color:#c5e2ff!important}
 :root[data-theme="dark"] body:has(.section-page) .mobile-nav button{color:#e1ebf5!important}
 :root[data-theme="dark"] body:has(.section-page) .mobile-nav button.selected{background:#24496d!important;color:#fff!important}
+
+
+/* BIBLE READER — force readable page and verse text in dark mode */
+:root[data-theme="dark"] body:has(.bible-page) .bible-page,
+:root[data-theme="dark"] body:has(.bible-page) .bible-page :is(.bible-heading h1,.bible-heading p,.reader-controls label,.reader-actions span,#bible-download-status,.license-note){
+  color:#f4f7fb!important;
+}
+:root[data-theme="dark"] body:has(.bible-page) .bible-page .bible-chapter-content{
+  background:#fffaf0!important;
+  color:#263746!important;
+  border:1px solid #c8d1da!important;
+}
+:root[data-theme="dark"] body:has(.bible-page) .bible-page .bible-chapter-content .bible-text,
+:root[data-theme="dark"] body:has(.bible-page) .bible-page .bible-chapter-content .bible-text p,
+:root[data-theme="dark"] body:has(.bible-page) .bible-page .bible-chapter-content .bible-text p *{
+  background:transparent!important;
+  color:#263746!important;
+  opacity:1!important;
+}
+:root[data-theme="dark"] body:has(.bible-page) .bible-page .bible-chapter-content .bible-text sup{
+  color:#315b80!important;
+}
+:root[data-theme="dark"] body:has(.bible-page) .bible-page .reader-controls select,
+:root[data-theme="dark"] body:has(.bible-page) .bible-page .reader-controls input{
+  background:#fff!important;color:#172b40!important;
+}
