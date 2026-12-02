@@ -1621,3 +1621,136 @@ body:has(.section-page) .brand-mark{background:#c85a12!important}
 :root:not([data-theme="dark"]) body:has(.home-dashboard) .mobile-nav{
   background:rgba(127,51,8,.98)!important;
 }
+
+
+/* ONE UNIFIED DEEP ORANGE THEME — consistent across dashboard and every section */
+:root{
+  --gg-orange-base:#9d430d;
+  --gg-orange-panel:#ad4d12;
+  --gg-orange-deep:#783208;
+  --gg-orange-border:#c16b32;
+  --gg-orange-cream:#fff4e8;
+  --ink:#fff8f1;
+  --muted:#f0d4bf;
+  --green:#f4d3b8;
+  --green-dark:#fff4e8;
+  --mint:#8e3a0b;
+  --line:#c16b32;
+  --surface:#ad4d12;
+  --shadow:0 8px 24px rgba(56,22,4,.16);
+}
+html,body,#app,body:has(.home-dashboard),body:has(.section-page){
+  background:var(--gg-orange-base)!important;
+  color:#fff8f1!important;
+}
+main,body:has(.home-dashboard) main,body:has(.section-page) main{
+  background:transparent!important;
+}
+.topbar,body:has(.home-dashboard) .topbar,body:has(.section-page) .topbar{
+  background:var(--gg-orange-deep)!important;
+  border-bottom:1px solid var(--gg-orange-border)!important;
+  box-shadow:none!important;
+}
+.brand,.brand-name,.brand-name b,.brand-name small,
+.desktop-nav button,.language-button,.theme-button{
+  color:#fff8f1!important;
+}
+.brand-mark,body:has(.home-dashboard) .brand-mark,body:has(.section-page) .brand-mark{
+  background:#6f2d08!important;color:#fff!important;box-shadow:none!important;
+}
+.desktop-nav button:hover,.desktop-nav button.selected{
+  background:#b65a1d!important;color:#fff!important;
+}
+.language-button,.theme-button{
+  background:#873708!important;border-color:#c16b32!important;
+}
+.hero,body:has(.home-dashboard) .hero,body:has(.section-page) .hero,
+.home-dashboard,body:has(.home-dashboard) .home-dashboard{
+  background:linear-gradient(135deg,#ad4d12 0%,#9d430d 58%,#783208 100%)!important;
+  border:1px solid #b65a1d!important;
+  color:#fff8f1!important;
+  box-shadow:none!important;
+}
+.hero :is(h1,p,.eyebrow),.home-dashboard :is(h1,h2,h3,h4,p,span,strong,small,li,.eyebrow,.home-greeting,.home-section-subtitle),
+.section-page :is(h1,h2,h3,h4,p,label,small,strong,li,.eyebrow,.section-description),
+.section-heading :is(h2,.eyebrow),.bible-heading :is(h1,p){
+  color:#fff8f1!important;
+}
+.hero-link,.home-primary-action{
+  background:#fff1e2!important;color:#783208!important;border-color:#fff1e2!important;
+}
+.home-secondary-action{
+  background:#873708!important;color:#fff8f1!important;border:1px solid #d18a58!important;
+}
+.service-card,.building-panel,.panel,.card,
+.section-page .building-panel,.section-page .panel,.section-page .card,
+.section-page .service-card,.section-page details,
+.home-shortcut,.home-services .service-card,.home-bottom-callout,
+.library-page .library-book-card,.library-page .library-external-book,
+.library-page .library-source-card,.library-page .library-offline-row,
+.library-page .library-empty-content,
+.community-compose,.community-question,.community-login-prompt,.community-empty,
+#advice-list article,.admin-records article{
+  background:#ad4d12!important;
+  color:#fff8f1!important;
+  border:1px solid #c16b32!important;
+  box-shadow:none!important;
+}
+.service-card :is(.service-title,.service-desc,strong,small),
+.home-shortcut :is(strong,small,b),.home-services .service-card :is(.service-title,.service-desc),
+.home-bottom-callout :is(strong,p),
+.library-page :is(.library-book-card,.library-external-book,.library-source-card,.library-offline-row,.library-empty-content) :is(h1,h2,h3,h4,p,span,strong,small,b,li),
+.community-compose :is(h2,p,label),.community-question :is(h3,p),
+#advice-list article :is(h2,p,small),.admin-records article :is(h2,h3,p,small){
+  color:#fff8f1!important;
+}
+.service-icon,.home-shortcut .shortcut-icon,.home-services .service-icon{
+  background:#873708!important;color:#fff1e2!important;
+}
+.back-button,.library-categories button,.reader-actions button,.admin-actions button{
+  background:#873708!important;color:#fff8f1!important;border-color:#c16b32!important;
+}
+.library-categories button.selected{
+  background:#6f2d08!important;color:#fff!important;border-color:#e0a071!important;
+}
+.section-page details summary{
+  background:#873708!important;color:#fff8f1!important;
+}
+.section-page details>div,.community-reply{
+  background:#873708!important;color:#fff8f1!important;border-color:#c16b32!important;
+}
+.community-meta,.community-meta strong,.community-reply p,
+.library-page .library-section-note,.library-page .library-license-note,
+.license-note,.section-page .license-note{
+  color:#f0d4bf!important;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea,
+#library-search,#learning-search,
+.section-page input,.section-page select,.section-page textarea{
+  background:#fff4e8!important;color:#542509!important;border-color:#d18a58!important;
+}
+input::placeholder,textarea::placeholder{
+  color:#87502f!important;opacity:1;
+}
+form button,button[type=submit],.bible-download-actions button,.bible-download-panel button{
+  background:#6f2d08!important;color:#fff8f1!important;border:1px solid #c16b32!important;
+}
+.offline-pill{
+  background:#873708!important;color:#fff4e8!important;
+}
+.bible-chapter-content,.section-page iframe{
+  background:#fff4e8!important;color:#542509!important;border-color:#d18a58!important;
+}
+.bible-text p{color:#542509!important}
+.bible-text sup{color:#9d430d!important}
+footer,body:has(.home-dashboard) footer,body:has(.section-page) footer{
+  background:#783208!important;color:#fff4e8!important;border-top:1px solid #c16b32!important;
+}
+.mobile-nav,body:has(.home-dashboard) .mobile-nav,body:has(.section-page) .mobile-nav{
+  background:rgba(120,50,8,.98)!important;border:1px solid #c16b32!important;
+}
+.mobile-nav button,.mobile-nav button.selected{
+  color:#fff4e8!important;
+}
+.mobile-nav button.selected{background:#ad4d12!important}
+a{color:#ffe0c4!important}
