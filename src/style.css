@@ -1754,3 +1754,156 @@ footer,body:has(.home-dashboard) footer,body:has(.section-page) footer{
 }
 .mobile-nav button.selected{background:#ad4d12!important}
 a{color:#ffe0c4!important}
+
+
+/* FINAL BRAND COLOR LAYOUT: ORANGE DASHBOARD + NAVY INNER SECTIONS */
+:root{
+  --gg-navy:#10243f;
+  --gg-navy-panel:#183452;
+  --gg-navy-raised:#214263;
+  --gg-navy-border:#365675;
+  --gg-orange:#b94f0d;
+  --gg-orange-deep:#873707;
+}
+
+/* Dashboard alone uses a rich, matte orange */
+:root:not([data-theme="dark"]) body:has(.home-dashboard){
+  background:#ad490d!important;
+  color:#fff8f1!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) main{
+  background:transparent!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard{
+  background:linear-gradient(135deg,#bd5814 0%,#ad490d 58%,#873707 100%)!important;
+  color:#fff8f1!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-dashboard :is(h1,h2,h3,h4,p,span,strong,small,li,.eyebrow,.home-greeting,.home-section-subtitle){
+  color:#fff8f1!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-hero{
+  background:transparent!important;border:0!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .topbar{
+  background:#873707!important;border-color:#bd6b36!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) footer{
+  background:#783208!important;color:#fff8f1!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .mobile-nav{
+  background:rgba(120,50,8,.98)!important;border-color:#bd6b36!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-card,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-bottom-callout{
+  background:#fffaf4!important;color:#263746!important;border:1px solid #e4d7ca!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut :is(strong,small,b),
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-card :is(.service-title,.service-desc),
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-bottom-callout :is(strong,p){
+  color:#263746!important;
+}
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-shortcut .shortcut-icon,
+:root:not([data-theme="dark"]) body:has(.home-dashboard) .home-services .service-icon{
+  background:#f5e5d6!important;color:#873707!important;
+}
+
+/* Every non-dashboard section uses navy as its page/background color */
+:root:not([data-theme="dark"]) body:has(.section-page){
+  background:var(--gg-navy)!important;color:#f4f7fb!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) #app,
+:root:not([data-theme="dark"]) body:has(.section-page) main{
+  background:var(--gg-navy)!important;color:#f4f7fb!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .topbar{
+  background:#0b1b31!important;border-bottom:1px solid var(--gg-navy-border)!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) :is(.brand,.brand-name,.brand-name b,.brand-name small,.desktop-nav button,.language-button,.theme-button){
+  color:#f4f7fb!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .brand-mark{
+  background:#24496d!important;color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .desktop-nav button:hover,
+:root:not([data-theme="dark"]) body:has(.section-page) .desktop-nav button.selected{
+  background:#24496d!important;color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .language-button,
+:root:not([data-theme="dark"]) body:has(.section-page) .theme-button{
+  background:#183452!important;border-color:#45617d!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .section-page,
+:root:not([data-theme="dark"]) body:has(.section-page) .section-page :is(h1,h2,h3,h4,p,li,label,.eyebrow,.section-description,.bible-heading p){
+  color:#f4f7fb!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .section-page .eyebrow{
+  color:#a9c4dc!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) :is(.building-panel,.panel,.card,.section-page details,.community-compose,.community-question,.community-login-prompt,.community-empty,#advice-list article,.admin-records article,.library-book-card,.library-external-book,.library-source-card,.library-offline-row,.library-empty-content,.library-reader-content,.external-reader-notice,.library-saved-external-list article){
+  background:var(--gg-navy-panel)!important;color:#f4f7fb!important;border:1px solid var(--gg-navy-border)!important;box-shadow:none!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) :is(.building-panel,.panel,.card,.section-page details,.community-compose,.community-question,.community-login-prompt,.community-empty,#advice-list article,.admin-records article,.library-book-card,.library-external-book,.library-source-card,.library-offline-row,.library-empty-content,.library-reader-content,.external-reader-notice,.library-saved-external-list article) :is(h1,h2,h3,h4,p,span,strong,small,b,li,label){
+  color:#f4f7fb!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .section-page details summary,
+:root:not([data-theme="dark"]) body:has(.section-page) .community-reply{
+  background:var(--gg-navy-raised)!important;color:#fff!important;border-color:var(--gg-navy-border)!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) :is(.back-button,.library-categories button,.reader-actions button,.admin-actions button,.section-page details summary){
+  background:var(--gg-navy-raised)!important;color:#f4f7fb!important;border-color:var(--gg-navy-border)!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .library-categories button.selected{
+  background:#315b80!important;color:#fff!important;border-color:#86a9c8!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .library-section-heading :is(h2,.library-section-note),
+:root:not([data-theme="dark"]) body:has(.section-page) .library-category-heading :is(h2,p),
+:root:not([data-theme="dark"]) body:has(.section-page) .community-meta,
+:root:not([data-theme="dark"]) body:has(.section-page) .license-note,
+:root:not([data-theme="dark"]) body:has(.section-page) .library-license-note{
+  color:#c4d4e3!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) input:not([type=checkbox]):not([type=radio]),
+:root:not([data-theme="dark"]) body:has(.section-page) select,
+:root:not([data-theme="dark"]) body:has(.section-page) textarea{
+  background:#f7f9fc!important;color:#172b40!important;border-color:#9aafc3!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) input::placeholder,
+:root:not([data-theme="dark"]) body:has(.section-page) textarea::placeholder{
+  color:#65788b!important;opacity:1;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) :is(form button,button[type=submit],.bible-download-actions button,.bible-download-panel button){
+  background:#315b80!important;color:#fff!important;border:1px solid #54799a!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .bible-chapter-content{
+  background:#f7f4ec!important;color:#263746!important;border-color:#9aafc3!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .bible-text p{
+  color:#263746!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .bible-text sup{
+  color:#315b80!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .library-hero{
+  background:linear-gradient(135deg,#183452,#24496d)!important;color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .library-hero :is(h1,p,.eyebrow){
+  color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) footer{
+  background:#0b1b31!important;color:#c4d4e3!important;border-top:1px solid var(--gg-navy-border)!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .mobile-nav{
+  background:rgba(11,27,49,.98)!important;border-color:var(--gg-navy-border)!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .mobile-nav button{
+  color:#dce8f2!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) .mobile-nav button.selected{
+  background:#24496d!important;color:#fff!important;
+}
+:root:not([data-theme="dark"]) body:has(.section-page) a{
+  color:#b8d8f3!important;
+}
