@@ -131,3 +131,64 @@ body:has(.section-page) a{color:#b8d8f3!important}
 :root[data-theme="dark"] body:has(.bible-page) .bible-page .reader-controls input{
   background:#fff!important;color:#172b40!important;
 }
+
+/* LIGHT MODE TEXT CONTRAST — keep the navy/orange brand and make every label readable */
+:root[data-theme="light"] body:has(.home-dashboard),
+:root[data-theme="light"] body:has(.home-dashboard) .home-dashboard {
+  color: #fff8f1 !important;
+}
+:root[data-theme="light"] body:has(.home-dashboard) .home-dashboard :is(h1,h2,h3,h4,p,span,strong,small,b,li,label,.eyebrow,.home-greeting,.home-section-subtitle) {
+  color: #fff8f1 !important;
+}
+:root[data-theme="light"] body:has(.home-dashboard) :is(.home-shortcut,.home-services .service-card,.home-bottom-callout) {
+  background: #fffaf4 !important;
+  color: #263746 !important;
+}
+:root[data-theme="light"] body:has(.home-dashboard) :is(.home-shortcut,.home-services .service-card,.home-bottom-callout) :is(h1,h2,h3,h4,p,span,strong,small,b,li,label,.service-title,.service-desc) {
+  color: #263746 !important;
+}
+
+/* Inner pages use navy surfaces in both themes: enforce a consistent readable text color. */
+:root[data-theme="light"] body:has(.section-page),
+:root[data-theme="light"] body:has(.section-page) #app,
+:root[data-theme="light"] body:has(.section-page) main,
+:root[data-theme="light"] body:has(.section-page) .section-page {
+  color: #f4f7fb !important;
+}
+:root[data-theme="light"] body:has(.section-page) .section-page :is(h1,h2,h3,h4,p,span,strong,small,b,li,label,summary,dt,dd,legend,.eyebrow,.section-description,.community-meta,.library-section-note,.library-license-note,.license-note) {
+  color: #f4f7fb !important;
+}
+:root[data-theme="light"] body:has(.section-page) .section-page .eyebrow,
+:root[data-theme="light"] body:has(.section-page) :is(.library-section-note,.library-license-note,.community-meta,.license-note) {
+  color: #c4d4e3 !important;
+}
+:root[data-theme="light"] body:has(.section-page) :is(.back-button,.library-categories button,.reader-actions button,.admin-actions button,.section-page details summary) {
+  background: #214263 !important;
+  color: #f4f7fb !important;
+  border-color: #365675 !important;
+}
+:root[data-theme="light"] body:has(.section-page) input:not([type=checkbox]):not([type=radio]),
+:root[data-theme="light"] body:has(.section-page) select,
+:root[data-theme="light"] body:has(.section-page) textarea {
+  background: #f7f9fc !important;
+  color: #172b40 !important;
+  border-color: #9aafc3 !important;
+}
+:root[data-theme="light"] body:has(.section-page) input::placeholder,
+:root[data-theme="light"] body:has(.section-page) textarea::placeholder {
+  color: #53677b !important;
+  opacity: 1;
+}
+:root[data-theme="light"] body:has(.section-page) .bible-chapter-content {
+  background: #fffaf0 !important;
+  color: #263746 !important;
+}
+:root[data-theme="light"] body:has(.section-page) .bible-chapter-content :is(h1,h2,h3,h4,p,span,strong,small,b,li,label,sup) {
+  color: #263746 !important;
+}
+:root[data-theme="light"] body:has(.section-page) .bible-chapter-content a {
+  color: #315b80 !important;
+}
+:root[data-theme="light"] body:has(.section-page) a {
+  color: #b8d8f3 !important;
+}
