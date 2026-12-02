@@ -41,3 +41,67 @@ body:has(.section-page) .mobile-nav{background:#0b1b31!important;border-color:va
 body:has(.section-page) .mobile-nav button{color:#dce8f2!important}
 body:has(.section-page) .mobile-nav button.selected{background:#24496d!important;color:#fff!important}
 body:has(.section-page) a{color:#b8d8f3!important}
+
+
+/* DARK MODE ACCESSIBILITY — keep every text readable */
+:root[data-theme="dark"] body:has(.home-dashboard){
+  background:#713006!important;color:#fff8f1!important;
+}
+:root[data-theme="dark"] body:has(.home-dashboard) .home-dashboard{
+  background:linear-gradient(135deg,#a9470c,#853707)!important;color:#fff!important;
+}
+:root[data-theme="dark"] body:has(.home-dashboard) .home-dashboard :is(h1,h2,h3,h4,p,span,strong,small,li,label,.eyebrow){
+  color:#fff8f1!important;
+}
+:root[data-theme="dark"] body:has(.home-dashboard) :is(.home-shortcut,.home-services .service-card,.home-bottom-callout){
+  background:#fffaf4!important;color:#263746!important;border:1px solid #e4d7ca!important;
+}
+:root[data-theme="dark"] body:has(.home-dashboard) :is(.home-shortcut,.home-services .service-card,.home-bottom-callout) :is(h1,h2,h3,p,span,strong,small,b,.service-title,.service-desc){
+  color:#263746!important;
+}
+:root[data-theme="dark"] body:has(.home-dashboard) .topbar{background:#713006!important;border-color:#a85a25!important}
+:root[data-theme="dark"] body:has(.home-dashboard) :is(.brand,.brand-name,.brand-name b,.brand-name small,.desktop-nav button,.language-button,.theme-button){color:#fff!important}
+:root[data-theme="dark"] body:has(.home-dashboard) .mobile-nav{background:#713006!important;border-color:#a85a25!important}
+:root[data-theme="dark"] body:has(.home-dashboard) .mobile-nav button{color:#fff4e8!important}
+:root[data-theme="dark"] body:has(.home-dashboard) footer{background:#713006!important;color:#fff4e8!important}
+
+/* Inner pages: dark navy surfaces with high-contrast text */
+:root[data-theme="dark"] body:has(.section-page),
+:root[data-theme="dark"] body:has(.section-page) #app,
+:root[data-theme="dark"] body:has(.section-page) main{
+  background:#0b1b31!important;color:#f7f9fc!important;
+}
+:root[data-theme="dark"] body:has(.section-page) .topbar,
+:root[data-theme="dark"] body:has(.section-page) footer,
+:root[data-theme="dark"] body:has(.section-page) .mobile-nav{
+  background:#071426!important;border-color:#365675!important;
+}
+:root[data-theme="dark"] body:has(.section-page) .section-page,
+:root[data-theme="dark"] body:has(.section-page) .section-page :is(h1,h2,h3,h4,p,li,label,span,strong,small,b,.eyebrow,.section-description,.community-meta){
+  color:#f4f7fb!important;
+}
+:root[data-theme="dark"] body:has(.section-page) :is(.building-panel,.panel,.card,.section-page details,.community-compose,.community-question,.community-reply,.admin-records article,.library-book-card,.library-external-book,.library-source-card,.library-offline-row,.library-empty-content,.library-reader-content,#advice-list article){
+  background:#183452!important;color:#f4f7fb!important;border:1px solid #45617d!important;
+}
+:root[data-theme="dark"] body:has(.section-page) :is(.building-panel,.panel,.card,.section-page details,.community-compose,.community-question,.community-reply,.admin-records article,#advice-list article) :is(h1,h2,h3,h4,p,span,strong,small,b,li,label){
+  color:#f4f7fb!important;
+}
+:root[data-theme="dark"] body:has(.section-page) :is(.back-button,.library-categories button,.reader-actions button,.admin-actions button,.section-page details summary){
+  background:#24496d!important;color:#fff!important;border-color:#54799a!important;
+}
+:root[data-theme="dark"] body:has(.section-page) input:not([type=checkbox]):not([type=radio]),
+:root[data-theme="dark"] body:has(.section-page) select,
+:root[data-theme="dark"] body:has(.section-page) textarea{
+  background:#f7f9fc!important;color:#172b40!important;border-color:#9aafc3!important;
+}
+:root[data-theme="dark"] body:has(.section-page) input::placeholder,
+:root[data-theme="dark"] body:has(.section-page) textarea::placeholder{color:#53677b!important;opacity:1}
+:root[data-theme="dark"] body:has(.section-page) .bible-chapter-content{
+  background:#fffaf0!important;color:#263746!important;border-color:#b9c8d6!important;
+}
+:root[data-theme="dark"] body:has(.section-page) .bible-chapter-content :is(h1,h2,h3,p,span,sup){
+  color:#263746!important;
+}
+:root[data-theme="dark"] body:has(.section-page) a{color:#c5e2ff!important}
+:root[data-theme="dark"] body:has(.section-page) .mobile-nav button{color:#e1ebf5!important}
+:root[data-theme="dark"] body:has(.section-page) .mobile-nav button.selected{background:#24496d!important;color:#fff!important}
